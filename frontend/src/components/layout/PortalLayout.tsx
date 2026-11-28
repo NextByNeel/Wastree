@@ -13,7 +13,7 @@ import { timeAgo } from "@/lib/format";
 import { Logo } from "@/components/common/Logo";
 import { RoleSwitcher } from "@/components/layout/RoleSwitcher";
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 
@@ -168,6 +168,7 @@ export function PortalLayout({ role }: { role: Role }) {
               )}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-80">
+              <DropdownMenuGroup>
               <DropdownMenuLabel className="flex items-center justify-between">
                 <span>Notifications</span>
                 {unread > 0 && (
@@ -184,6 +185,7 @@ export function PortalLayout({ role }: { role: Role }) {
                   <span className="text-[10px] font-semibold uppercase tracking-wide text-sand/60 text-forest/50">{timeAgo(n.date)}</span>
                 </DropdownMenuItem>
               ))}
+              </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
           <RoleSwitcher />

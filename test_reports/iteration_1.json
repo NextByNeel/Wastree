@@ -1,0 +1,53 @@
+{
+  "iteration": 1,
+  "summary": "Verified fix for reported Base UI 'MenuGroupContext is missing' runtime error on portal dropdown menus (notifications bell + role switcher). Tested across all 6 demo roles, mobile viewport, and the public preview URL from the customer's original bug report. All menus open cleanly with no pageerror/console error related to MenuGroupContext. Role switching, logout, and admin notification mark-all-read all function correctly.",
+  "passed": 5,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {
+      "type": "note",
+      "severity": "low",
+      "description": "Acceptance criterion states role-switcher-logout should return to '/', but actual app behavior navigates to '/login'. Root '/' does not auto-redirect to '/login' (confirmed separately), so this is a genuine, minor deviation from the written spec rather than equivalent behavior. Not a regression of the reported MenuGroupContext bug and does not block any flow (login page and '/' render the same public shell). Recommend either updating the spec or redirecting logout to '/' for strict conformance."
+    }
+  ],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Reported bug: 'Base UI: MenuGroupContext is missing' runtime error when opening portal dropdown menus",
+      "name": "notif-role-switcher-menus-all-roles",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Logged in via demo-role-<role> cards for customer, dealer, pickup, warehouse, treepartner, admin. For each role, opened notif-bell (menu titled 'Notifications' visible) and role-switcher-trigger (menu titled 'Demo role switcher' visible). No pageerror or console error containing 'MenuGroupContext'/'missing' captured across all 6 roles. Screenshot: notif-role-switcher-menus-all-roles-final-admin-state.png"
+    },
+    {
+      "criterion": "Reported bug verification on original customer preview URL",
+      "name": "preview-url-menus-no-error",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Ran against https://tree-trace-demo--0enmc2w5.preview.emergentagent.com/login (the exact URL from customer_case) as admin. Both bell and role-switcher menus opened without MenuGroupContext/missing errors. Screenshots: preview-url-menus-no-error-bell-open-preview.png, preview-url-menus-no-error-switcher-open-preview.png"
+    },
+    {
+      "criterion": "Role switcher switches roles",
+      "name": "role-switcher-navigates-and-logout",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "customer -> role-switcher-dealer navigated to /dealer; -> role-switcher-admin navigated to /admin (asserted via toHaveURL). role-switcher-logout navigated to /login (see action_items note: spec says '/', actual is '/login'). Screenshots: role-switcher-navigates-and-logout-admin-reached.png, role-switcher-navigates-and-logout-after-logout.png"
+    },
+    {
+      "criterion": "Notifications mark-all-read",
+      "name": "admin-notif-mark-all-read",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "As admin, bell badge showed '3' unread before opening menu. After clicking notif-mark-read ('Mark all read'), badge count element no longer present (toHaveCount(0) on numeric badge locator). Screenshots: admin-notif-mark-all-read-before-mark-read.png (badge '3' visible), admin-notif-mark-all-read-after-mark-read.png (badge cleared)"
+    },
+    {
+      "criterion": "Mobile viewport menus",
+      "name": "mobile-pickup-menus-open",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "At 390x800 viewport, logged in as pickup partner. notif-bell menu ('Notifications') and role-switcher-trigger menu ('Demo role switcher') both opened without MenuGroupContext/missing errors. Screenshots: mobile-pickup-menus-open-bell-open-mobile.png, mobile-pickup-menus-open-switcher-open-mobile.png"
+    }
+  ],
+  "backend_note": "Backend /api is unused by this frontend-only app per briefing spec_deviations; no backend test files added since there are no API-bearing criteria in the acceptance_matrix. Backend health confirmed reachable (200) at localhost:8001 but not otherwise exercised, consistent with the app being a front-end-only prototype."
+}

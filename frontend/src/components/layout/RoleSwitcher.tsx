@@ -6,7 +6,7 @@ import { useWastree } from "@/store/store";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
+  DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
@@ -36,6 +36,7 @@ export function RoleSwitcher({ dark = false }: { dark?: boolean }) {
         <ChevronDown size={13} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
+        <DropdownMenuGroup>
         <DropdownMenuLabel className="text-[11px] uppercase tracking-widest text-muted-foreground">
           Demo role switcher
         </DropdownMenuLabel>
@@ -51,6 +52,7 @@ export function RoleSwitcher({ dark = false }: { dark?: boolean }) {
             <span className="ml-auto text-[11px] text-muted-foreground">{u.name}</span>
           </DropdownMenuItem>
         ))}
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem data-testid="role-switcher-logout" onClick={() => { logout(); navigate("/"); }}>
           <LogOut size={14} /> Exit demo — view public site
