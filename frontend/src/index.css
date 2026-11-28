@@ -185,3 +185,5 @@
 @media (max-width: 640px) {
   [data-sonner-toast] { pointer-events: none; }
 }
+
+@media print { @page { size: A4 landscape; margin: 8mm; } }

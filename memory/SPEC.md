@@ -17,6 +17,12 @@ deterministically by `frontend/src/data/seed.ts` and persisted in localStorage k
   `RoleSwitcher`, `GuidedDemo` (floating 8-step launcher)
 - Pages: `pages/public/*`, `pages/customer`, `pages/dealer`, `pages/pickup`, `pages/warehouse`, `pages/treepartner`, `pages/admin`
 
+## Business model slide
+`/business-model` (public, no layout, Guided Demo hidden): one-page projector slide — KPIs, revenue split (B2C/B2B,
+by category), estimated unit economics per product, tree cost (₹120 + 3×₹30 − ₹60 = ₹150/tree), impact strip.
+All maths lives in `src/lib/economics.ts` (`unitEcon`, `businessModel`), shared with Admin → Reports
+(which links to the slide via data-testid open-business-model-slide). Print = A4 landscape.
+
 ## Routes
 Public: / /shop /shop/:id(P1–P10) /cart /track?id= /impact /request-pickup /about /b2b /partner /login
 Portals (role-gated, wrong role redirects to own home): /customer/* /dealer/* /pickup/* /warehouse/* /treepartner/* /admin/*

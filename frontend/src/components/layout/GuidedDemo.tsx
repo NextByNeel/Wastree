@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { CheckCircle2, ChevronDown, Route, X } from "lucide-react";
 import { GUIDED_STEPS, ROLE_LABEL } from "@/data/constants";
 import { useWastree } from "@/store/store";
@@ -11,6 +11,7 @@ export function GuidedDemo() {
   const [done, setDone] = useState<number[]>([]);
   const { loginAs } = useWastree();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const go = (n: number, role: Parameters<typeof loginAs>[0], route: string) => {
     loginAs(role);
@@ -18,6 +19,8 @@ export function GuidedDemo() {
     setOpen(false);
     navigate(route);
   };
+
+  if (pathname === "/business-model") return null; // keep the projected slide clean
 
   return (
     <>

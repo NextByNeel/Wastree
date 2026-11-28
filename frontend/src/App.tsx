@@ -6,6 +6,7 @@ import Home from "@/pages/Home";
 import { Shop, ProductDetail } from "@/pages/public/Shop";
 import Cart from "@/pages/public/Cart";
 import Track from "@/pages/public/Track";
+import BusinessModel from "@/pages/public/BusinessModel";
 import { About, B2BPage, Impact, Login, PartnerPage, RequestPickup } from "@/pages/public/Pages";
 import { CustomerForest, CustomerHome, CustomerImpact, CustomerOrders, CustomerProfile, CustomerWaste } from "@/pages/customer/Customer";
 import { DealerCatalogue, DealerDashboard, DealerForest, DealerOrders, DealerRFQ, DealerTools, DealerWaste } from "@/pages/dealer/Dealer";
@@ -83,6 +84,7 @@ export default function App() {
           <Route path="reports" element={<AdminReports />} />
           <Route path="settings" element={<AdminSettings />} />
         </Route>
+        <Route path="/business-model" element={<BusinessModel />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <GuidedDemo />
