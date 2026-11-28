@@ -1,0 +1,523 @@
+{
+  "theme": "light",
+  "archetype": "Organic & Earthy with Tactical Precision",
+  "project_name": "Wastree",
+  "brand_tagline": "One Sale, One Tree",
+  "domain": "wastree.com",
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#F4EFE6",
+        "on_bg": "#1E1E1E",
+        "on_bg_muted": "#524E48"
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#1E1E1E",
+        "on_bg_muted": "#524E48"
+      },
+      {
+        "name": "card_subtle",
+        "kind": "solid",
+        "bg": "#EFE8DC",
+        "on_bg": "#1E1E1E",
+        "on_bg_muted": "#524E48"
+      },
+      {
+        "name": "forest_dark",
+        "kind": "solid",
+        "bg": "#1F4D3A",
+        "on_bg": "#F4EFE6",
+        "on_bg_muted": "#C2D4CB"
+      },
+      {
+        "name": "hero",
+        "kind": "image",
+        "contrast_against": "#122A20",
+        "guarantee": "scrim: linear-gradient(135deg, rgba(31,77,58,0.92) 0%, rgba(18,42,32,0.88) 100%)",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#D6E4DD",
+        "roles": {
+          "link": "#9FE29D",
+          "error": "#FCA5A5",
+          "success": "#86EFAC"
+        }
+      },
+      {
+        "name": "glass_header",
+        "kind": "glass",
+        "contrast_against": "#F4EFE6",
+        "guarantee": "backdrop-blur-xl bg-[#F4EFE6]/85 border-b border-[#1F4D3A]/10 shadow-xs",
+        "on_bg": "#1E1E1E",
+        "on_bg_muted": "#524E48"
+      },
+      {
+        "name": "badge_allocated",
+        "kind": "solid",
+        "bg": "#E2E8F0",
+        "on_bg": "#334155",
+        "on_bg_muted": "#64748B"
+      },
+      {
+        "name": "badge_reported",
+        "kind": "solid",
+        "bg": "#FEF3C7",
+        "on_bg": "#92400E",
+        "on_bg_muted": "#B45309"
+      },
+      {
+        "name": "badge_verified",
+        "kind": "solid",
+        "bg": "#DCFCE7",
+        "on_bg": "#166534",
+        "on_bg_muted": "#15803D"
+      },
+      {
+        "name": "badge_audited",
+        "kind": "solid",
+        "bg": "#E0E7FF",
+        "on_bg": "#3730A3",
+        "on_bg_muted": "#4338CA"
+      },
+      {
+        "name": "badge_rejected",
+        "kind": "solid",
+        "bg": "#FEE2E2",
+        "on_bg": "#991B1B",
+        "on_bg_muted": "#B91C1C"
+      },
+      {
+        "name": "badge_terracotta",
+        "kind": "solid",
+        "bg": "#FBE9E2",
+        "on_bg": "#9C3C1C",
+        "on_bg_muted": "#C8643B"
+      }
+    ],
+    "palette": {
+      "primary_deep_forest": "#1F4D3A",
+      "primary_forest_hover": "#173B2C",
+      "accent_leaf_green": "#4CAF50",
+      "accent_leaf_hover": "#3E8E41",
+      "highlight_terracotta": "#C8643B",
+      "highlight_terracotta_hover": "#B04F2A",
+      "background_warm_sand": "#F4EFE6",
+      "background_sand_card": "#EFE8DC",
+      "text_charcoal": "#1E1E1E",
+      "text_muted": "#524E48",
+      "border_sand": "rgba(31, 77, 58, 0.12)",
+      "border_card": "rgba(31, 77, 58, 0.08)",
+      "white": "#FFFFFF"
+    },
+    "accent": "#1F4D3A",
+    "on_accent": "#FFFFFF",
+    "secondary_accent": "#C8643B",
+    "on_secondary_accent": "#FFFFFF"
+  },
+  "typography": {
+    "font_family_ui": "Plus Jakarta Sans Variable, sans-serif",
+    "font_family_heading": "Playfair Display Variable, serif",
+    "font_import_notes": "Use preinstalled variable fonts: @import '@fontsource-variable/plus-jakarta-sans'; and @import '@fontsource-variable/playfair-display'; in index.css",
+    "scale_px": {
+      "display": 56,
+      "h1": 44,
+      "h2": 32,
+      "h3": 22,
+      "h4": 18,
+      "body": 16,
+      "caption": 14
+    },
+    "rules": {
+      "headings": "font-serif tracking-tight text-[#1E1E1E] leading-tight",
+      "subheadings": "font-sans tracking-normal font-medium text-[#524E48]",
+      "body": "font-sans text-base leading-relaxed text-[#1E1E1E]",
+      "labels_overlines": "font-sans uppercase text-xs tracking-[0.18em] font-semibold text-[#1F4D3A]",
+      "numbers_currency": "font-sans font-bold tracking-tight"
+    }
+  },
+  "entry_surfaces": {
+    "/": "editorial split hero — brand promise 'One Sale, One Tree' + live impact counters left, interactive upcycled product spotlight & transformation journey right",
+    "/login": "warm sand dual-panel auth with quick 6-role demo selector card right and brand positioning left",
+    "/shop": "faceted catalogue with sustainability filters, waste-diverted tag, and interactive quick-preview drawer",
+    "/track": "interactive Leaflet tree & product traceability explorer with verification timeline and geo-coordinates badge",
+    "/impact": "holistic ESG & municipal waste diverted dashboard with live verified vs estimated counters",
+    "/portal/customer": "B2C dashboard with My Forest visual tree grid, live sapling growth stages, and printable tree certificate",
+    "/portal/b2b": "B2B dealer command center with MOQ tiered pricing, RFQ to PO tracker, and GST invoice preview",
+    "/portal/pickup": "mobile-first field app with online/offline toggle, GPS route dispatch, digital weighing & OTP sign-off",
+    "/portal/warehouse": "inbound verification slip, batch sorting stages (Received→Sorted→Cleaned→Ready) & QR code generator",
+    "/portal/tree-partner": "mobile-first plantation logger with geo-tagged photo upload, survival audit, and replacement queue",
+    "/portal/admin": "Wastree Control Tower with 360-degree traceability explorer and tree verification queue"
+  },
+  "role_architecture": {
+    "auth_contract": "All mock users log in with password 'demo123'. Permanent Top-Bar 'Role Switcher' pill + Floating 'Guided Demo (8 Steps)' widget available across all views.",
+    "roles": [
+      {
+        "id": "public",
+        "name": "Public Visitor",
+        "entry_url": "/",
+        "nav_style": "top_navbar"
+      },
+      {
+        "id": "b2c_customer",
+        "name": "B2C Customer (Aarav Sharma)",
+        "entry_url": "/portal/customer",
+        "nav_style": "desktop_sidebar_mobile_bottom_bar"
+      },
+      {
+        "id": "b2b_dealer",
+        "name": "B2B Dealer (EcoLiving Retailers Pvt Ltd)",
+        "entry_url": "/portal/b2b",
+        "nav_style": "desktop_sidebar"
+      },
+      {
+        "id": "pickup_partner",
+        "name": "Pickup Partner (Ramesh Kumar - GreenRiders)",
+        "entry_url": "/portal/pickup",
+        "nav_style": "mobile_first_app_shell"
+      },
+      {
+        "id": "warehouse_ops",
+        "name": "Warehouse & Ops (Bhiwandi Hub - Sanjay Verma)",
+        "entry_url": "/portal/warehouse",
+        "nav_style": "desktop_sidebar"
+      },
+      {
+        "id": "tree_partner",
+        "name": "Tree Partner (Sankalp Taru / VanRaksha Field - Priya Nair)",
+        "entry_url": "/portal/tree-partner",
+        "nav_style": "mobile_first_app_shell"
+      },
+      {
+        "id": "admin",
+        "name": "Wastree Admin (Control Tower - Ananya Sen)",
+        "entry_url": "/portal/admin",
+        "nav_style": "dense_dashboard_sidebar"
+      }
+    ]
+  },
+  "verification_status_system": {
+    "badges": {
+      "Allocated": {
+        "label": "Allocated",
+        "bg": "bg-slate-100",
+        "text": "text-slate-700",
+        "border": "border-slate-300",
+        "icon": "Clock",
+        "description": "Order placed; sapling species & target plantation zone reserved"
+      },
+      "Partner reported": {
+        "label": "Partner Reported",
+        "bg": "bg-amber-50",
+        "text": "text-amber-800",
+        "border": "border-amber-300",
+        "icon": "UploadCloud",
+        "description": "Field partner recorded geo-tagged photo & GPS coordinates"
+      },
+      "Wastree verified": {
+        "label": "Wastree Verified",
+        "bg": "bg-emerald-50",
+        "text": "text-emerald-800",
+        "border": "border-emerald-300",
+        "icon": "CheckCircle2",
+        "description": "Reviewed & approved by Wastree Forestry Operations team"
+      },
+      "Independently audited": {
+        "label": "Independently Audited",
+        "bg": "bg-indigo-50",
+        "text": "text-indigo-800",
+        "border": "border-indigo-300",
+        "icon": "ShieldCheck",
+        "description": "Satellite imagery & third-party agro-forestry audit confirmed"
+      },
+      "Rejected": {
+        "label": "Verification Flagged",
+        "bg": "bg-red-50",
+        "text": "text-red-800",
+        "border": "border-red-300",
+        "icon": "AlertTriangle",
+        "description": "Photo mismatch/GPS drift; sent back to replacement queue"
+      }
+    },
+    "impact_label_rule": "Every impact statistic must explicitly display 'Estimated' chip unless accompanied by a verified audit badge (#WT-TREE-XXXX)."
+  },
+  "locale_and_formatting": {
+    "country": "India",
+    "currency_symbol": "₹",
+    "currency_format": "Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 })",
+    "example_currency": "₹1,25,000",
+    "date_format": "dd MMM yyyy (e.g., 14 Nov 2026)",
+    "phone_prefix": "+91",
+    "address_samples": [
+      "Bhiwandi Sorting Hub, Thane, Maharashtra 421302",
+      "Sector 62, Noida, Uttar Pradesh 201309",
+      "Peenya Industrial Area, Bengaluru, Karnataka 560058",
+      "Aravali Reforestation Zone, Alwar District, Rajasthan 301001"
+    ]
+  },
+  "traceability_chain_contract": {
+    "flow_steps": [
+      {
+        "step": 1,
+        "name": "Waste Pickup",
+        "prefix": "PKP-",
+        "example": "PKP-MUM-8921",
+        "icon": "Truck"
+      },
+      {
+        "step": 2,
+        "name": "Warehouse Intake & Sort",
+        "prefix": "WB-",
+        "example": "WB-PET-2026-44",
+        "icon": "Boxes"
+      },
+      {
+        "step": 3,
+        "name": "Production Batch",
+        "prefix": "PB-",
+        "example": "PB-DESK-019",
+        "icon": "Hammer"
+      },
+      {
+        "step": 4,
+        "name": "Finished Product Unit",
+        "prefix": "WT-UNIT-",
+        "example": "WT-UNIT-98214",
+        "icon": "Sparkles"
+      },
+      {
+        "step": 5,
+        "name": "Customer/B2B Order",
+        "prefix": "ORD-",
+        "example": "ORD-2026-7842",
+        "icon": "ShoppingBag"
+      },
+      {
+        "step": 6,
+        "name": "Tree Allocation & Planting",
+        "prefix": "TREE-",
+        "example": "TREE-NEEM-4102",
+        "icon": "Trees"
+      },
+      {
+        "step": 7,
+        "name": "Growth Audit & Impact",
+        "prefix": "AUDIT-",
+        "example": "AUDIT-Q3-882",
+        "icon": "ShieldCheck"
+      }
+    ]
+  },
+  "guided_demo_steps": [
+    {
+      "step": 1,
+      "role": "public",
+      "title": "One Sale, One Tree Brand & Store",
+      "target_url": "/shop",
+      "summary": "Explore upcycled products with waste-diverted metrics and 'Plants 1 Tree' badges."
+    },
+    {
+      "step": 2,
+      "role": "b2c_customer",
+      "title": "B2C Purchase & Tree Allocation",
+      "target_url": "/portal/customer/orders",
+      "summary": "Checkout mock order with UPI/Card and immediately track tree allocation."
+    },
+    {
+      "step": 3,
+      "role": "pickup_partner",
+      "title": "Field Pickup & Digital Weighing",
+      "target_url": "/portal/pickup",
+      "summary": "Driver accepts waste pickup, weighs 18.5kg plastic, enters OTP, and logs slip."
+    },
+    {
+      "step": 4,
+      "role": "warehouse_ops",
+      "title": "Inbound Verification & Production Batching",
+      "target_url": "/portal/warehouse",
+      "summary": "Verify inbound weight variance and issue serialized QR product units."
+    },
+    {
+      "step": 5,
+      "role": "b2b_dealer",
+      "title": "B2B RFQ, GST Invoice & Corporate Forest",
+      "target_url": "/portal/b2b",
+      "summary": "Submit tiered RFQ for 200 desk organizers and download CSR ESG certificate."
+    },
+    {
+      "step": 6,
+      "role": "tree_partner",
+      "title": "Field Plantation & Geo-Tag Upload",
+      "target_url": "/portal/tree-partner",
+      "summary": "Ranger Priya Nair uploads live GPS + sapling photo for Tree #TREE-NEEM-4102."
+    },
+    {
+      "step": 7,
+      "role": "admin",
+      "title": "Admin Verification & Rejection Audit",
+      "target_url": "/portal/admin/tree-verification",
+      "summary": "Approve verified planting and review flagged replacement sapling with GPS drift."
+    },
+    {
+      "step": 8,
+      "role": "public",
+      "title": "End-to-End Traceability Explorer",
+      "target_url": "/track",
+      "summary": "Search Tree ID or Product QR to view the unbroken 7-step physical & digital chain."
+    }
+  ],
+  "image_urls": {
+    "products": [
+      {
+        "id": "prod_1",
+        "name": "Upcycled Handwoven Baskets",
+        "url": "https://images.unsplash.com/photo-1787422757796-5c8a62323739?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwyfHxyZWN5Y2xlZCUyMHN1c3RhaW5hYmxlJTIwZWNvJTIwY3JhZnQlMjBwcm9kdWN0c3xlbnwwfHx8fDE3OTU4NzAxNjN8MA&ixlib=rb-4.1.0&q=85",
+        "waste_material": "Reclaimed Plastic Twine & Jute",
+        "kg_diverted": 3.8,
+        "price": 1450
+      },
+      {
+        "id": "prod_2",
+        "name": "Artisan Desk Organizer & Stationery Pouch",
+        "url": "https://images.unsplash.com/photo-1790861286814-0fcb8ed0a4c9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwxfHxyZWN5Y2xlZCUyMHN1c3RhaW5hYmxlJTIwZWNvJTIwY3JhZnQlMjBwcm9kdWN0c3xlbnwwfHx8fDE3OTU4NzAxNjN8MA&ixlib=rb-4.1.0&q=85",
+        "waste_material": "Recycled Industrial Kraft & E-Waste Plastic",
+        "kg_diverted": 2.2,
+        "price": 890
+      },
+      {
+        "id": "prod_3",
+        "name": "Handmade Recycled Botanical Paper Kit",
+        "url": "https://images.unsplash.com/photo-1636609752885-cd83434b7c2d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwzfHxyZWN5Y2xlZCUyMHN1c3RhaW5hYmxlJTIwZWNvJTIwY3JhZnQlMjBwcm9kdWN0c3xlbnwwfHx8fDE3OTU4NzAxNjN8MA&ixlib=rb-4.1.0&q=85",
+        "waste_material": "Cotton Rag Pulp & Post-Consumer Cardboard",
+        "kg_diverted": 1.5,
+        "price": 650
+      },
+      {
+        "id": "prod_4",
+        "name": "Upcycled Colorful Storage Tote",
+        "url": "https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHxyZWN5Y2xlZCUyMHN1c3RhaW5hYmxlJTIwZWNvJTIwY3JhZnQlMjBwcm9kdWN0c3xlbnwwfHx8fDE3OTU4NzAxNjN8MA&ixlib=rb-4.1.0&q=85",
+        "waste_material": "Textile Mill Cut-offs & Ocean Plastic",
+        "kg_diverted": 4.5,
+        "price": 1850
+      }
+    ],
+    "artisan_and_crafting": [
+      {
+        "id": "artisan_loom",
+        "description": "Indian artisan master weaver converting upcycled yarn into fabric",
+        "url": "https://images.unsplash.com/photo-1640292343595-889db1c8262e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBhcnRpc2FuJTIwY3JhZnQlMjB1cGN5Y2xpbmd8ZW58MHx8fHwxNzk1ODcwMTYzfDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "id": "artisan_rug",
+        "description": "Hands tying fringe on upcycled textile rug",
+        "url": "https://images.unsplash.com/photo-1773847099204-238d283b2845?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBhcnRpc2FuJTIwY3JhZnQlMjB1cGN5Y2xpbmd8ZW58MHx8fHwxNzk1ODcwMTYzfDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "id": "artisan_leader",
+        "description": "Women cooperative craft lead managing quality inspection in workshop",
+        "url": "https://images.unsplash.com/photo-1763475945531-7241e0015363?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHw0fHxpbmRpYW4lMjBhcnRpc2FuJTIwY3JhZnQlMjB1cGN5Y2xpbmd8ZW58MHx8fHwxNzk1ODcwMTYzfDA&ixlib=rb-4.1.0&q=85"
+      }
+    ],
+    "tree_plantation": [
+      {
+        "id": "tree_planting_field",
+        "description": "Community plantation team planting saplings in Aravali green corridor",
+        "url": "https://images.unsplash.com/photo-1598335624134-5bceb5de202d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwxfHx0cmVlJTIwcGxhbnRhdGlvbiUyMHNhcGxpbmclMjBwbGFudGluZ3xlbnwwfHx8fDE3OTU4NzAxNjN8MA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "id": "tree_hands_sapling",
+        "description": "Close up hands planting young Neem sapling with geotag badge",
+        "url": "https://images.unsplash.com/photo-1661100545029-cc3fd140dbfa?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHw0fHx0cmVlJTIwcGxhbnRhdGlvbiUyMHNhcGxpbmclMjBwbGFudGluZ3xlbnwwfHx8fDE3OTU4NzAxNjN8MA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "id": "tree_growth_stage",
+        "description": "Established 6-month native sapling thriving in reforested agro-plot",
+        "url": "https://images.unsplash.com/photo-1584970184010-5d2fd31691ce?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwzfHx0cmVlJTIwcGxhbnRhdGlvbiUyMHNhcGxpbmclMjBwbGFudGluZ3xlbnwwfHx8fDE3OTU4NzAxNjN8MA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "id": "tree_sapling_soil",
+        "description": "Nursery sapling root inspection before allocation",
+        "url": "https://images.unsplash.com/photo-1625758476104-f2ed6c81248f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwyfHx0cmVlJTIwcGxhbnRhdGlvbiUyMHNhcGxpbmclMjBwbGFudGluZ3xlbnwwfHx8fDE3OTU4NzAxNjN8MA&ixlib=rb-4.1.0&q=85"
+      }
+    ]
+  },
+  "component_hierarchy_and_paths": {
+    "app_shell": "/app/frontend/src/App.tsx",
+    "theme_tokens_css": "/app/frontend/src/index.css",
+    "core_components": {
+      "Navbar": "/app/frontend/src/components/layout/Navbar.tsx",
+      "RoleSwitcherBar": "/app/frontend/src/components/layout/RoleSwitcherBar.tsx",
+      "GuidedDemoModal": "/app/frontend/src/components/layout/GuidedDemoModal.tsx",
+      "Footer": "/app/frontend/src/components/layout/Footer.tsx",
+      "Sidebar": "/app/frontend/src/components/layout/Sidebar.tsx",
+      "MobileBottomNav": "/app/frontend/src/components/layout/MobileBottomNav.tsx"
+    },
+    "feature_modules": {
+      "TraceabilityTimeline": "/app/frontend/src/components/traceability/TraceabilityTimeline.tsx",
+      "TreeGrowthTimeline": "/app/frontend/src/components/trees/TreeGrowthTimeline.tsx",
+      "TreeCertificateModal": "/app/frontend/src/components/trees/TreeCertificateModal.tsx",
+      "TransformationJourney": "/app/frontend/src/components/products/TransformationJourney.tsx",
+      "VerificationBadge": "/app/frontend/src/components/common/VerificationBadge.tsx",
+      "ImpactMetricCard": "/app/frontend/src/components/common/ImpactMetricCard.tsx",
+      "MapViewer": "/app/frontend/src/components/maps/MapViewer.tsx"
+    },
+    "pages": {
+      "Home": "/app/frontend/src/pages/Home.tsx",
+      "Shop": "/app/frontend/src/pages/Shop.tsx",
+      "ProductDetail": "/app/frontend/src/pages/ProductDetail.tsx",
+      "TrackTree": "/app/frontend/src/pages/TrackTree.tsx",
+      "ImpactDashboard": "/app/frontend/src/pages/ImpactDashboard.tsx",
+      "RequestPickup": "/app/frontend/src/pages/RequestPickup.tsx",
+      "AboutAndPartners": "/app/frontend/src/pages/AboutAndPartners.tsx",
+      "Login": "/app/frontend/src/pages/Login.tsx",
+      "B2CCustomerPortal": "/app/frontend/src/pages/portal/B2CCustomerPortal.tsx",
+      "B2BDealerPortal": "/app/frontend/src/pages/portal/B2BDealerPortal.tsx",
+      "PickupPartnerApp": "/app/frontend/src/pages/portal/PickupPartnerApp.tsx",
+      "WarehousePortal": "/app/frontend/src/pages/portal/WarehousePortal.tsx",
+      "TreePartnerApp": "/app/frontend/src/pages/portal/TreePartnerApp.tsx",
+      "AdminControlTower": "/app/frontend/src/pages/portal/AdminControlTower.tsx"
+    }
+  },
+  "mock_store_and_state": {
+    "storage_key": "wastree_demo_state_v1",
+    "persistence": "localStorage with automatic hydration and Reset Demo Data button in Admin settings and top bar",
+    "seed_collections": [
+      "users",
+      "products",
+      "pickups",
+      "waste_batches",
+      "production_batches",
+      "product_units",
+      "b2c_orders",
+      "b2b_rfqs_and_orders",
+      "trees",
+      "growth_audits",
+      "partner_payouts",
+      "global_kpis"
+    ]
+  },
+  "motion_and_micro_interactions": {
+    "rules": [
+      "Use framer-motion/motion for subtle stagger entrances on lists and cards",
+      "Interactive cards lift slightly (-translate-y-1) on hover with warm shadow transition",
+      "Timeline nodes glow with pulse animation on active state",
+      "Step wizards (Pickup Partner Flow & Tree Planting logger) have smooth horizontal slide transitions",
+      "Never use universal transition:all; use transition-transform and transition-colors with duration-200"
+    ]
+  },
+  "accessibility_and_testing": {
+    "data_testid_convention": "All interactive inputs, buttons, role switchers, demo steps, and metric cards MUST carry data-testid in kebab-case (e.g., data-testid='role-switcher-b2b', data-testid='guided-demo-trigger', data-testid='btn-request-pickup')",
+    "contrast_guarantee": "Text against warm sand (#F4EFE6) uses #1E1E1E (13.2:1 contrast ratio) or #1F4D3A (7.8:1 contrast ratio). Text against forest green uses #FFFFFF (8.5:1).",
+    "touch_targets": "Mobile field apps (Pickup Partner & Tree Ranger) use minimum 48px height touch buttons and large number entry pads"
+  },
+  "instructions_to_main_agent": [
+    "Install 'leaflet' and '@types/leaflet' via yarn for interactive map rendering with OpenStreetMap tiles.",
+    "Persist all mock data in localStorage so that creating an order, logging a pickup, verifying a batch, or recording a tree planting instantly updates the Traceability Explorer and persists across page reloads.",
+    "Ensure the floating 'Guided Demo' button is always accessible and provides 1-click jumps to the exact role and tab.",
+    "Display Indian Rupees ₹ with Indian number formatting (e.g. ₹1,25,000) and dates in DD MMM YYYY format across all tables and cards.",
+    "Include the 5-tier verification badge system on every tree and product unit record."
+  ]
+}
