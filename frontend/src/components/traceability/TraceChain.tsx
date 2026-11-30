@@ -48,7 +48,7 @@ export function TraceChain({ chain, compact = false }: { chain: Chain; compact?:
               </div>
               <div className="mt-1.5 space-y-1">
                 {empty ? (
-                  <p className="font-mono text-xs text-forest/30">—</p>
+                  <p className="font-mono text-xs text-forest/30">-</p>
                 ) : (
                   list.slice(0, compact ? 2 : 4).map((x) => (
                     <p key={x.id} className="truncate text-xs">

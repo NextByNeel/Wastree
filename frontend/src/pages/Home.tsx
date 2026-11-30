@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Factory, Leaf, Recycle, ShieldCheck, ShoppingBag, Sprout, Truck, Building2 } from "lucide-react";
+import { Store, Users, ArrowRight, Factory, Leaf, Recycle, ShieldCheck, ShoppingBag, Sprout, Truck, Building2 } from "lucide-react";
 import { useWastree } from "@/store/store";
 import { metrics } from "@/lib/metrics";
 import { PRODUCTS } from "@/data/products";
@@ -14,13 +14,13 @@ import { Button } from "@/components/ui/button";
 export default function Home() {
   const { s } = useWastree();
   const m = metrics(s);
-  const featured = ["P4", "P1", "P3", "P6"].map((id) => PRODUCTS.find((p) => p.id === id)!);
+  const featured = ["W22", "W01", "W02", "W18", "W17", "W29"].map((id) => PRODUCTS.find((p) => p.id === id)!);
 
   const counters = [
     { label: "Waste collected", value: Math.round(m.wasteKg), suffix: " kg", est: true, testid: "counter-waste" },
-    { label: "Products sold", value: m.productsSold, suffix: "", est: false, testid: "counter-products" },
-    { label: "Trees planted", value: m.planted, suffix: "", est: false, testid: "counter-planted" },
-    { label: "Trees verified", value: m.verified, suffix: "", est: false, testid: "counter-verified" },
+    { label: "Products sold", value: m.productsSold, suffix: "", est: true, testid: "counter-products" },
+    { label: "Trees planted", value: m.planted, suffix: "", est: true, testid: "counter-planted" },
+    { label: "Trees verified", value: m.verified, suffix: "", est: true, testid: "counter-verified" },
   ];
 
   return (
@@ -39,7 +39,8 @@ export default function Home() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/shop"><Button className="h-12 rounded-full bg-forest px-6 text-base hover:bg-forest-deep" data-testid="hero-shop-cta"><ShoppingBag size={17} className="mr-2" />Shop upcycled</Button></Link>
-              <Link to="/track"><Button variant="outline" className="h-12 rounded-full border-forest/30 bg-white px-6 text-base text-forest hover:bg-leaf-soft" data-testid="hero-track-cta">Track a tree <ArrowRight size={16} className="ml-1.5" /></Button></Link>
+              <Link to="/b2b"><Button variant="outline" className="h-12 rounded-full border-forest/30 bg-white px-6 text-base text-forest hover:bg-leaf-soft" data-testid="hero-b2b-cta">For Business <ArrowRight size={16} className="ml-1.5" /></Button></Link>
+              <Link to="/kabadi-point"><Button variant="outline" className="h-12 rounded-full border-terracotta/40 bg-white px-6 text-base text-terracotta hover:bg-terracotta-soft" data-testid="hero-kabadi-cta">Become a Kabadi Point</Button></Link>
             </div>
             <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4" data-testid="live-counters">
               {counters.map((c) => (
@@ -56,13 +57,13 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-forest-deep/10 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-sand">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-leaf">Live from the field</p>
-                <p className="font-heading text-2xl font-bold">{m.verified.toLocaleString("en-IN")} trees verified across 6 sites</p>
+                <p className="font-heading text-2xl font-bold">{m.verified.toLocaleString("en-IN")} trees verified across 6 sites (simulated)</p>
               </div>
             </div>
             <div className="animate-float absolute -left-4 top-8 w-52 rounded-2xl border border-forest/10 bg-white p-3 shadow-warm-lg max-sm:hidden">
-              <Img src={PRODUCTS[3].image} alt="Tyre Ottoman Seat" className="h-28 w-full rounded-xl object-cover" />
-              <p className="mt-2 text-xs font-bold text-forest">Tyre Ottoman Seat</p>
-              <p className="text-[11px] text-muted-foreground">1 truck tyre → 1 seat → 1 tree</p>
+              <Img src={featured[0].image} alt="Upcycled Tyre Ottoman" className="h-28 w-full rounded-xl object-cover" />
+              <p className="mt-2 text-xs font-bold text-forest">Upcycled Tyre Ottoman</p>
+              <p className="text-[11px] text-muted-foreground">1 car tyre, 1 seat, 1 tree per order</p>
             </div>
           </div>
         </div>
@@ -81,49 +82,57 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-12 md:px-6">
-        <SectionHeading overline="How it works" title="From your bin to a verified forest" sub="One unbroken, traceable chain — every ID in it is public." />
-        <div className="grid gap-4 md:grid-cols-4">
+      {/* Integrate, don't compete */}
+      <section className="mx-auto w-full max-w-7xl px-4 py-12 md:px-6" data-testid="integrate-section">
+        <SectionHeading overline="Integrate, don't compete" title="We plug into the people already doing this work" />
+        <div className="grid gap-4 md:grid-cols-3">
           {[
-            { icon: Truck, t: "We collect", d: "Pickup partners collect sorted waste from homes, offices and corporates — weighed and logged at the doorstep." },
-            { icon: Factory, t: "We upcycle", d: "At our Bhiwandi hub, waste is batched, cleaned and crafted into serialised designer products." },
-            { icon: ShoppingBag, t: "You buy", d: "Each product carries a QR code that traces back to the exact waste batches and pickups it came from." },
-            { icon: Sprout, t: "We plant & verify", d: "A partner plants your tree with a geo-tagged photo; Wastree verifies it and you watch it grow." },
-          ].map((x, i) => (
-            <div key={x.t} className="relative rounded-2xl border border-forest/10 bg-white p-5 shadow-warm">
-              <span className="absolute right-4 top-4 font-heading text-4xl font-bold text-forest/10">0{i + 1}</span>
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-forest text-leaf"><x.icon size={20} /></span>
-              <p className="mt-4 font-heading text-xl font-bold text-forest">{x.t}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{x.d}</p>
+            { icon: Store, t: "Kabadiwalas", d: "Already buy scrap in every ward.", w: "Wastree adds posted rates for clean grades, weekly pickup and same-day UPI." },
+            { icon: Users, t: "Waste-picker collectives", d: "Run dry waste centres and door-to-door collection.", w: "Wastree adds floor prices and NAMASTE enrolment help." },
+            { icon: Building2, t: "Bulk waste generators", d: "Societies, campuses and hotels with new SWM 2026 duties.", w: "Wastree adds compliant pickup, handover records and reports." },
+            { icon: Factory, t: "Registered recyclers", d: "Process plastics, PET and e-waste legally.", w: "Wastree buys their output (rHDPE, rPET, de-hazarded parts) with invoices." },
+            { icon: Recycle, t: "Artisan partners", d: "Weave, stitch and patch by hand.", w: "Wastree adds design, job-work orders and AQL inspection." },
+            { icon: Sprout, t: "Tree partners", d: "Plant and care for saplings.", w: "Wastree adds a tree-per-order ledger and public verification." },
+          ].map((x) => (
+            <div key={x.t} className="rounded-2xl border border-forest/10 bg-white p-5 shadow-warm">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-forest text-leaf"><x.icon size={18} /></span>
+              <p className="mt-3 font-heading text-lg font-bold text-forest">{x.t}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{x.d}</p>
+              <p className="mt-1 text-sm font-semibold text-forest">{x.w}</p>
             </div>
           ))}
         </div>
       </section>
 
+      {/* How it works: 8 stages */}
+      <section className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6">
+        <SectionHeading overline="How it works" title="Eight stages, one traceable chain" right={<Link to="/how-it-works" className="text-sm font-bold text-forest underline decoration-leaf underline-offset-4" data-testid="home-how-it-works">See every stage</Link>} />
+        <ol className="grid grid-cols-2 gap-3 md:grid-cols-4" data-testid="home-stages">
+          {["Collection", "Aggregation and sorting", "Processing", "Design and manufacturing", "Sales", "Logistics", "Tree planting", "Verification"].map((t, i) => (
+            <li key={t}><Link to="/how-it-works" className="flex items-center gap-3 rounded-2xl border border-forest/10 bg-white p-4 shadow-warm transition-transform duration-200 hover:-translate-y-0.5"><span className="font-heading text-3xl font-bold text-forest/20">0{i + 1}</span><span className="font-bold text-forest">{t}</span></Link></li>
+          ))}
+        </ol>
+      </section>
+
       {/* Featured */}
       <section className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6">
-        <SectionHeading overline="Featured" title="Designer goods with a past" right={<Link to="/shop" className="text-sm font-bold text-forest underline decoration-leaf underline-offset-4">View all 10 products</Link>} />
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <SectionHeading overline="Featured" title="Designer goods with a past" right={<Link to="/shop" className="text-sm font-bold text-forest underline decoration-leaf underline-offset-4">View all 30 products</Link>} />
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
           {featured.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       </section>
 
-      {/* CTAs */}
-      <section className="mx-auto grid w-full max-w-7xl gap-4 px-4 py-10 md:grid-cols-2 md:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-forest p-8 text-sand shadow-warm-lg">
-          <Recycle className="absolute -right-6 -top-6 text-white/5" size={180} />
-          <p className="overline-label !text-leaf">Earn with Wastree</p>
-          <h3 className="mt-2 font-heading text-3xl font-bold">Become a Pickup Partner</h3>
-          <p className="mt-2 max-w-sm text-sm text-sand/75">Transparent per-kg rates (e-waste ₹45/kg), weekly UPI payouts, streak bonuses and a simple phone app.</p>
-          <Link to="/partner"><Button className="mt-5 rounded-full bg-leaf text-forest-deep hover:bg-[#3E8E41] hover:text-white" data-testid="cta-become-pickup-partner">Apply as partner</Button></Link>
-        </div>
-        <div className="relative overflow-hidden rounded-3xl bg-terracotta p-8 text-white shadow-warm-lg">
+      {/* B2B strip */}
+      <section className="mx-auto w-full max-w-7xl px-4 py-6 md:px-6">
+        <div className="relative overflow-hidden rounded-3xl bg-terracotta p-8 text-white shadow-warm-lg" data-testid="home-b2b-strip">
           <Building2 className="absolute -right-6 -top-6 text-white/10" size={180} />
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/80">For business</p>
-          <h3 className="mt-2 font-heading text-3xl font-bold">Become a Dealer</h3>
-          <p className="mt-2 max-w-sm text-sm text-white/85">Bulk pricing, MOQ slabs, logo branding, GST invoicing — and a corporate forest with a CSR / ESG report.</p>
-          <Link to="/b2b"><Button className="mt-5 rounded-full bg-white text-terracotta hover:bg-sand" data-testid="cta-become-dealer">Explore B2B</Button></Link>
+          <h3 className="mt-2 font-heading text-3xl font-bold">Gift kits, benches, SWM-ready bin stations and tree guards</h3>
+          <p className="mt-2 max-w-xl text-sm text-white/85">A tracked tree per gift kit, recycled-plastic infrastructure for societies and campuses, and Collection Services for bulk waste generators.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link to="/b2b"><Button className="rounded-full bg-white text-terracotta hover:bg-sand" data-testid="cta-explore-b2b">Explore For Business</Button></Link>
+            <Link to="/collection-services"><Button variant="outline" className="rounded-full border-white/50 bg-transparent text-white hover:bg-white/10" data-testid="cta-collection-services">Collection Services</Button></Link>
+          </div>
         </div>
       </section>
 
@@ -135,7 +144,7 @@ export default function Home() {
             <p className="overline-label"><ShieldCheck size={13} className="mr-1 inline text-leaf" />Verification, not vibes</p>
             <h3 className="mt-2 font-heading text-3xl font-bold text-forest">Every tree has a status you can check</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Allocated → Partner reported → Wastree verified → Independently audited. Impact numbers are labelled
+              Allocated, Partner reported, Wastree verified, Independently audited. Impact numbers are labelled
               "Estimated" unless backed by a verified field record.
             </p>
             <Link to="/impact" className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-forest underline decoration-leaf underline-offset-4">

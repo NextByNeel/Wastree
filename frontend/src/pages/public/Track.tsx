@@ -47,7 +47,7 @@ export default function Track({ embedded = false }: { embedded?: boolean }) {
 
   return (
     <div className={embedded ? "" : "mx-auto w-full max-w-7xl px-4 py-8 md:px-6"}>
-      <PageTitle title={embedded ? "Traceability Explorer" : "Track a Tree / Product"} sub="Enter any Tree, Product, Order, Batch or Pickup ID — or simulate scanning the QR on your product." />
+      <PageTitle title={embedded ? "Traceability Explorer" : "Track a Tree / Product"} sub="Enter any Tree, Product, Order, Batch or Pickup ID, or simulate scanning the QR on your product." />
       <form onSubmit={(e) => { e.preventDefault(); submit(q); }} className="flex flex-wrap gap-2 rounded-2xl border border-forest/10 bg-white p-3 shadow-warm">
         <div className="relative min-w-[220px] flex-1">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
@@ -93,10 +93,10 @@ export default function Track({ embedded = false }: { embedded?: boolean }) {
                     <div className="mt-2" data-testid="track-verification"><VerificationBadge status={tree.verification} /></div>
                     <div className="mt-3 divide-y divide-forest/8">
                       <KV k="Funded by" v={unit ? `${PRODUCT_MAP[unit.productId].name} (${unit.id})` : tree.orderId} />
-                      <KV k="Partner" v={partner?.org ?? "—"} />
+                      <KV k="Partner" v={partner?.org ?? "-"} />
                       <KV k="Site" v={`${site?.name}, ${site?.state}`} />
                       <KV k="Planted" v={fmtDate(tree.plantedDate)} />
-                      <KV k="Height" v={tree.heightCm ? `${tree.heightCm} cm` : "—"} />
+                      <KV k="Height" v={tree.heightCm ? `${tree.heightCm} cm` : "-"} />
                       {tree.gps && <KV k="GPS" v={<span className="font-mono text-xs">{tree.gps.lat.toFixed(4)}, {tree.gps.lng.toFixed(4)} ±{tree.gps.accuracy}m</span>} />}
                     </div>
                   </div>

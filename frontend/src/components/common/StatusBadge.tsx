@@ -9,7 +9,7 @@ const MAP: Record<string, string> = {
   "Healthy": "bg-emerald-50 text-emerald-900 border-emerald-200",
   "Accepted": "bg-emerald-50 text-emerald-900 border-emerald-200",
   "Converted to PO": "bg-emerald-50 text-emerald-900 border-emerald-200",
-  "Verified — planted": "bg-emerald-50 text-emerald-900 border-emerald-200",
+  "Verified, planted": "bg-emerald-50 text-emerald-900 border-emerald-200",
   // ambers
   "Packed": "bg-amber-50 text-amber-800 border-amber-200",
   "In production": "bg-amber-50 text-amber-800 border-amber-200",

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-/** Human-readable IDs are clickable everywhere — they open the public trace page. */
+/** Human-readable IDs are clickable everywhere, they open the public trace page. */
 export function IdLink({ id, className = "" }: { id: string; className?: string }) {
   return (
     <Link

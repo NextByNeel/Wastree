@@ -6,11 +6,11 @@ import { IdLink } from "@/components/common/IdLink";
 import { Img } from "@/components/common/Img";
 import { StatusBadge } from "@/components/common/StatusBadge";
 
-/** Allocated → Sapling planted → 3-month → 6-month → 12-month → Established. */
+/** Allocated → Sapling planted → 6, 12, 24 and 36 month checks → Established. */
 export function TreeGrowthTimeline({ tree, className = "" }: { tree: Tree; className?: string }) {
   const planted = Boolean(tree.plantedDate);
   const stages: { label: string; date?: string; state: "done" | "current" | "pending" | "dead"; note?: string; photo?: string }[] = [
-    { label: "Allocated — funded by a sale", date: tree.allocatedAt, state: "done" },
+    { label: "Allocated, funded by a sale", date: tree.allocatedAt, state: "done" },
     planted
       ? { label: "Sapling planted", date: tree.plantedDate, state: tree.verification === "Rejected" ? "dead" : "done", photo: tree.photo }
       : { label: "Sapling planted", state: "current", note: "Awaiting plantation partner" },
@@ -29,7 +29,7 @@ export function TreeGrowthTimeline({ tree, className = "" }: { tree: Tree; class
   stages.push({
     label: "Established",
     state: verified && tree.checks.every((c) => c.doneDate) ? "done" : "pending",
-    note: verified ? "Growth verified — impact counts towards verified totals" : "Verifiable after verified growth checks",
+    note: verified ? "Growth verified, impact counts towards verified totals" : "Verifiable after verified growth checks",
   });
 
   const iconFor = (st: string) =>
@@ -74,7 +74,7 @@ export function TreeGrowthTimeline({ tree, className = "" }: { tree: Tree; class
       </ol>
       {tree.health === "Needs care" && (
         <p className="mt-3 flex items-center gap-1.5 text-xs font-bold text-amber-700">
-          <TrendingUp size={13} /> Latest field note: needs care — the plantation partner has a follow-up task.
+          <TrendingUp size={13} /> Latest field note: needs care, the plantation partner has a follow-up task.
         </p>
       )}
       {tree.auditId && (

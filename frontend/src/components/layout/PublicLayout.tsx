@@ -9,14 +9,14 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/s
 
 const LINKS = [
   { to: "/shop", label: "Shop" },
-  { to: "/track", label: "Track a Tree" },
-  { to: "/impact", label: "Impact" },
-  { to: "/about", label: "About" },
   { to: "/b2b", label: "For Business" },
+  { to: "/how-it-works", label: "How it Works" },
+  { to: "/partners", label: "Partners" },
+  { to: "/impact", label: "Impact" },
   { to: "/research", label: "Research" },
 ];
 
-const PARTNER_LOGOS = ["GreenRoots Foundation", "VanRaksha Trust", "Himalaya Green Mission", "Mumbai Recyclers Assn.", "Swachh Co."];
+const PARTNER_LOGOS = ["SankalpTaru (Proposed partner)", "Grow Billion Trees (Proposed partner)", "Grow-Trees (Proposed partner)", "SWaCH (Benchmark)", "Phool (Benchmark)"];
 
 export function PublicLayout() {
   const { s, me } = useWastree();
@@ -108,15 +108,15 @@ export function PublicLayout() {
           <div>
             <Logo dark />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-sand/70">
-              Wastree collects India's waste through pickup partners, upcycles it into designer products, and plants one
-              tracked, verified tree for every product sold.
+              Wastree integrates kabadiwalas, collectives and registered recyclers, designs products from India's waste,
+              and funds one tree planted and monitored for three years for every order.
             </p>
-            <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-leaf">wastree.com • One Sale, One Tree</p>
+            <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-leaf">wastree.com • A tree for every order</p>
           </div>
           {[
-            { h: "Shop", items: [["All products", "/shop"], ["Home décor", "/shop?c=Home+décor"], ["Tech", "/shop?c=Tech"], ["For business (B2B)", "/b2b"]] },
-            { h: "Platform", items: [["Track a tree / product", "/track"], ["Impact dashboard", "/impact"], ["Request a pickup", "/request-pickup"], ["Partner with us", "/partner"], ["Research & References", "/research"]] },
-            { h: "Company", items: [["About Wastree", "/about"], ["B2B enquiries", "/b2b"], ["Become a pickup partner", "/partner"], ["Login / demo roles", "/login"]] },
+            { h: "Shop", items: [["All products", "/shop"], ["Cart", "/cart"], ["For Business", "/b2b"], ["Collection Services", "/collection-services"], ["CSR and ESG", "/csr"]] },
+            { h: "Platform", items: [["How it Works", "/how-it-works"], ["Partners", "/partners"], ["Become a Kabadi Point", "/kabadi-point"], ["Track a tree / product", "/track"], ["Impact", "/impact"], ["Request a pickup", "/request-pickup"]] },
+            { h: "Company", items: [["About Wastree", "/about"], ["Research and References", "/research"], ["Funding Roadmap", "/funding"], ["Business Model", "/business-model"], ["Business model slide", "/business-model/slide"], ["Compliance", "/compliance"], ["FAQ", "/faq"], ["Login / demo roles", "/login"]] },
           ].map((col) => (
             <div key={col.h}>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-leaf">{col.h}</p>
@@ -132,7 +132,7 @@ export function PublicLayout() {
         </div>
         <div className="border-t border-white/10">
           <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-3 px-4 py-4 md:px-6">
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sand/60">Planting partners</span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sand/60">Proposed partners and benchmarks (text only, not signed)</span>
             {PARTNER_LOGOS.map((p) => (
               <span key={p} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-sand/75">
                 <TreeDeciduous size={11} className="text-leaf" /> {p}

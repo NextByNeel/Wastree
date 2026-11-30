@@ -6,7 +6,7 @@ import { Logo } from "@/components/common/Logo";
 import { VerificationBadge } from "@/components/common/VerificationBadge";
 import { Button } from "@/components/ui/button";
 
-/** Printable Tree Certificate — print via the .print-area rule in index.css. */
+/** Printable Tree Certificate, print via the .print-area rule in index.css. */
 export function TreeCertificate({
   tree, ownerName, site, partner, productName,
 }: { tree: Tree; ownerName: string; site?: Site; partner?: TreePartner; productName: string }) {
@@ -21,7 +21,7 @@ export function TreeCertificate({
       <div className="print-area rounded-3xl border-[3px] border-forest bg-white p-2 shadow-warm">
         <div className="rounded-2xl border border-forest/30 px-6 py-8 text-center md:px-12">
           <div className="flex justify-center"><Logo compact={false} /></div>
-          <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.28em] text-terracotta">One Sale, One Tree</p>
+          <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.28em] text-terracotta">A tree for every order</p>
           <h2 className="mt-1 font-heading text-3xl font-bold tracking-tight text-forest">Certificate of Tree Planting</h2>
           <p className="mt-4 text-sm text-muted-foreground">This certifies that</p>
           <p className="font-heading text-2xl font-bold text-forest" data-testid="certificate-owner">{ownerName}</p>
@@ -30,8 +30,8 @@ export function TreeCertificate({
             {tree.species} tree <span className="text-leaf">{tree.id}</span>
           </p>
           <div className="mx-auto mt-5 grid max-w-lg gap-1 border-y border-forest/15 py-4 text-sm">
-            <p><span className="font-semibold text-muted-foreground">Plantation site: </span>{site?.name ?? "—"}, {site?.district ?? ""}, {site?.state ?? ""}</p>
-            <p><span className="font-semibold text-muted-foreground">Planting partner: </span>{partner?.org ?? "—"}</p>
+            <p><span className="font-semibold text-muted-foreground">Plantation site: </span>{site?.name ?? "-"}, {site?.district ?? ""}, {site?.state ?? ""}</p>
+            <p><span className="font-semibold text-muted-foreground">Planting partner: </span>{partner?.org ?? "-"}</p>
             <p><span className="font-semibold text-muted-foreground">Planted on: </span>{planted}</p>
             <p><span className="font-semibold text-muted-foreground">Verification: </span>
               <VerificationBadge status={tree.verification} className="align-middle" />

@@ -55,7 +55,7 @@ export function RoleSwitcher({ dark = false }: { dark?: boolean }) {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem data-testid="role-switcher-logout" onClick={() => { logout(); navigate("/"); }}>
-          <LogOut size={14} /> Exit demo — view public site
+          <LogOut size={14} /> Exit demo, view public site
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

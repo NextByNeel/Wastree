@@ -5,7 +5,7 @@ import { GUIDED_STEPS, ROLE_LABEL } from "@/data/constants";
 import { useWastree } from "@/store/store";
 import { cn } from "@/lib/utils";
 
-/** Floating 8-step walkthrough launcher — visible on every screen. */
+/** Floating 8-step walkthrough launcher, visible on every screen. */
 export function GuidedDemo() {
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState<number[]>([]);
@@ -32,7 +32,7 @@ export function GuidedDemo() {
           <div className="flex items-center justify-between bg-forest px-4 py-3">
             <div>
               <p className="font-heading text-base font-bold text-sand">Guided Demo</p>
-              <p className="text-[11px] text-sand/70">The full chain in 8 steps — click a step to jump in as the right role</p>
+              <p className="text-[11px] text-sand/70">The full chain in 8 steps, click a step to jump in as the right role</p>
             </div>
             <button aria-label="Close guided demo" onClick={() => setOpen(false)} className="rounded-full p-1 text-sand/80 hover:bg-white/10">
               <X size={16} />

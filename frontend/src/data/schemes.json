@@ -1,0 +1,31 @@
+{
+  "verified": [
+    { "id": "seedfund", "scheme": "Startup India Seed Fund Scheme", "agency": "DPIIT via incubators", "benefit": "Grant up to ₹20 lakh (PoC, prototype); up to ₹50 lakh debt/convertible for market entry", "eligibility": "DPIIT-recognised, incorporated within 2 years, not more than ₹10 lakh from other govt schemes", "stage": "Processing, prototyping", "status": "Active", "refs": ["R42"] },
+    { "id": "cgss", "scheme": "Credit Guarantee Scheme for Startups", "agency": "DPIIT / NCGTC", "benefit": "Guarantee cover up to ₹20 crore per borrower (from 9 May 2025)", "eligibility": "DPIIT startup", "stage": "Working capital", "status": "Active", "refs": ["R44"] },
+    { "id": "cgtmse", "scheme": "CGTMSE", "agency": "MoMSME / SIDBI", "benefit": "Collateral-free credit, ceiling ₹10 crore from 1 April 2025; 90% cover for women", "eligibility": "Udyam MSE", "stage": "Hub capex, working capital", "status": "Active", "refs": ["R43"] },
+    { "id": "mudra", "scheme": "PM MUDRA Yojana", "agency": "MoF", "benefit": "Shishu ₹50k; Kishor ₹5L; Tarun ₹10L; Tarun Plus up to ₹20L (repeat borrowers)", "eligibility": "Micro enterprise", "stage": "Early working capital", "status": "Active", "refs": ["R44"] },
+    { "id": "pmegp", "scheme": "PMEGP", "agency": "KVIC", "benefit": "15% to 35% margin-money subsidy, projects up to ₹50 lakh", "eligibility": "New units; not combinable with other subsidy", "stage": "Hub capex", "status": "Check extension beyond 2025-26", "refs": ["R54"] },
+    { "id": "standup", "scheme": "Stand-Up India", "agency": "DFS / SIDBI", "benefit": "₹10 lakh to ₹1 crore loans", "eligibility": "Women or SC/ST majority founder", "stage": "Greenfield unit", "status": "Active, conditional", "refs": [] },
+    { "id": "mhpolicy", "scheme": "Maharashtra Startup, Entrepreneurship and Innovation Policy 2025", "agency": "MSInS", "benefit": "Pilot work orders up to ₹25 lakh; patent reimbursement up to ₹5L domestic / ₹20L international; quality and exhibition reimbursements; ₹500 crore Maha-Fund", "eligibility": "DPIIT startups in Maharashtra", "stage": "Validation, govt sales", "status": "Active (approved 5 Aug 2025)", "refs": ["R45"] },
+    { "id": "miips", "scheme": "Maharashtra MIIPS 2025", "agency": "Industries Dept, GoM", "benefit": "SGST-linked industrial promotion subsidy; interest subsidy up to 5%/yr; stamp duty and electricity duty benefits by zone; ZED support", "eligibility": "MSMEs in eligible talukas (confirm Bhiwandi zone)", "stage": "Hub capex, opex", "status": "Active", "refs": ["R46"] },
+    { "id": "namaste", "scheme": "NAMASTE (waste-picker component)", "agency": "MoSJE", "benefit": "ID cards, PPE, Ayushman Bharat-PMJAY, vehicle subsidy up to ₹5 lakh for collectives running DWCCs", "eligibility": "Waste pickers via ULB-engaged CSOs", "stage": "Collection (for partners)", "status": "Active, check extension", "refs": ["R40", "R41"] },
+    { "id": "swm2026", "scheme": "SWM Rules 2026", "agency": "MoEFCC", "benefit": "Demand driver, not a grant", "eligibility": "-", "stage": "Collection", "status": "In force 1 Apr 2026", "refs": ["R33"] },
+    { "id": "gcp", "scheme": "Green Credit Programme", "agency": "MoEFCC / ICFRE", "benefit": "Credits after 5 yrs at 40%+ canopy on degraded forest land; non-tradable", "eligibility": "Corporates restoring land", "stage": "Trees (for clients only)", "status": "Active, narrowed Aug 2025", "refs": ["R47"] },
+    { "id": "epr", "scheme": "Plastic EPR certificates", "agency": "CPCB", "benefit": "~1 certificate/tonne processed; rigid plastic ₹500-750/t (CSE) vs other quotes higher", "eligibility": "Registered processor", "stage": "Processing", "status": "Active, minor revenue", "refs": ["R48", "R49"] }
+  ],
+  "toVerify": ["SBM-Urban 2.0 MRF partnerships", "SBM-Gramin Phase II plastic units", "GOBARdhan", "Mission LiFE", "Fund of Funds and Section 80-IAC", "SIDBI green finance", "MSME ZED/Lean/Innovative", "DST NIDHI-PRAYAS (paver R&D)", "Atal Innovation Mission incubators", "Ministry of Textiles and handicraft schemes (for artisan partners)", "SFURTI", "PM Vishwakarma", "DAY-NULM/NRLM SEP loans for SHGs", "Waste to Wealth Mission", "GeM listing", "Indian Plastics Pact", "UNDP India plastic programme", "Incubators (SINE IIT Bombay, Riidl Somaiya, CIIE.co, Social Alpha, Villgro, Climate Collective, Tata Social Enterprise Challenge)"],
+  "sequence": [
+    { "when": "Months 0-3", "what": "Incorporate Pvt Ltd, Udyam, DPIIT, GST; register Wastree Foundation; apply to two Seed Fund incubators." },
+    { "when": "Months 3-9", "what": "Seed Fund grant for bench, tree guard, bin station prototypes and moulds; CGTMSE-covered loan for machines." },
+    { "when": "Months 6-12", "what": "Maharashtra Startup Week pilot proposal (tree guards, SWM bin stations); design registrations; MIIPS interest subsidy." },
+    { "when": "Year 2+", "what": "Seed Fund debt or CGSS-backed venture debt; angel round only after B2B repeat revenue." }
+  ],
+  "stackingRule": "Startup India Seed Fund excludes startups that already got more than ₹10 lakh from other government schemes, and PMEGP excludes other government subsidies, so Wastree chooses the Seed Fund (Pvt Ltd) route.",
+  "tracker": [
+    { "id": "dpiit", "name": "DPIIT recognition", "status": "Sanctioned", "amountLakh": 0, "nextAction": "Use certificate in Seed Fund applications" },
+    { "id": "seedfund", "name": "Startup India Seed Fund", "status": "Applied", "amountLakh": 20, "nextAction": "Incubator pitch round" },
+    { "id": "cgtmse", "name": "CGTMSE loan", "status": "Preparing", "amountLakh": 27.5, "nextAction": "Get machine quotations for the bank" },
+    { "id": "mhweek", "name": "Maharashtra Startup Week", "status": "Not applied", "amountLakh": 25, "nextAction": "Draft tree guard and bin station pilot proposal" },
+    { "id": "miips", "name": "MIIPS 2025", "status": "Not applied", "amountLakh": 1.5, "nextAction": "Confirm Bhiwandi zone eligibility" }
+  ]
+}

@@ -1,225 +1,49 @@
-import type { Product } from "./types";
+import type { Product, WasteCatKey } from "./types";
+import RAW from "./products.json";
 
-export const PRODUCTS: Product[] = [
-  {
-    id: "P1",
-    name: "Circuit Board Desk Clock",
-    category: "Tech",
-    wasteSource: "PCBs from old laptops & phones",
-    wasteCats: ["EWASTE"],
-    b2cPrice: 1499, b2bPrice: 950, moq: 25,
-    kgDiverted: 0.9, co2Kg: 2.1, leadDays: 2,
-    story:
-      "Every desk clock carries the memory of a machine that once ran a business. We rescue circuit boards from dead laptops and phones, clean and lacquer each board, and mount it on a brass stand — proof that tech never really dies.",
-    transformation: {
-      waste: "Dead laptops and phones arrive at the Bhiwandi hub from corporate pickups and drop boxes.",
-      sorting: "Technicians strip boards, test components and grade PCBs by condition.",
-      processing: "Boards are ultrasonic-cleaned, lacquered for finish and fitted with clock movements.",
-      product: "Mounted on a brass stand, boxed with the tree certificate for your purchase.",
-    },
-    image: "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/961abfb4894691071cf881c281025130f3ed42a0e151868f6c8384abafbc5295.jpeg",
-    serialised: true,
-    slabs: [{ minQty: 25, discount: 0 }, { minQty: 100, discount: 8 }, { minQty: 250, discount: 12 }],
-    customisation: ["Logo engraving on the brass stand", "Custom board colourways", "Branded gift-box packaging"],
-  },
-  {
-    id: "P2",
-    name: "Keycap Coaster Set (4 pcs)",
-    category: "Home décor",
-    wasteSource: "Old keyboards",
-    wasteCats: ["EWASTE", "MLP"],
-    b2cPrice: 399, b2bPrice: 240, moq: 50,
-    kgDiverted: 1.6, co2Kg: 1.2, leadDays: 2,
-    story:
-      "Four coasters, one rescued keyboard each. Keycaps are popped, sanitised and set in food-safe resin — every set has a different letter lottery, so no two desks celebrate QWERTY the same way.",
-    transformation: {
-      waste: "Cracked and gummed keyboards from office e-waste drives would normally be shredded.",
-      sorting: "Keycaps are removed, washed at 80°C and sorted into colour families.",
-      processing: "Caps are hand-laid in moulds and cast in food-safe recycled resin.",
-      product: "Cured, sanded and corked — a four-piece set boxed for gifting.",
-    },
-    image: "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/e2510ca6b77565f63843dcd6e982b608a1d00e29f6b85041ff986f660693ac97.jpeg",
-    serialised: true,
-    slabs: [{ minQty: 50, discount: 0 }, { minQty: 200, discount: 8 }, { minQty: 500, discount: 12 }],
-    customisation: ["Company logo keycaps on request", "Custom resin tints", "Bulk gift boxing"],
-  },
-  {
-    id: "P3",
-    name: "Recycled HDPE Planter",
-    category: "Home décor",
-    wasteSource: "HDPE bottles & containers",
-    wasteCats: ["HDPE"],
-    b2cPrice: 599, b2bPrice: 360, moq: 50,
-    kgDiverted: 2.4, co2Kg: 3.0, leadDays: 2,
-    story:
-      "Detergent bottles and milk cans from Mumbai's homes are shredded, melted and marbled into planters — no two swirls of forest green and cream are alike. UV-stabilised for Indian balconies.",
-    transformation: {
-      waste: "Household HDPE bottles collected by pickup partners across Mumbai and Thane.",
-      sorting: "Bottles are de-capped, washed and sorted by resin grade (2 = HDPE).",
-      processing: "Shredded flakes are melted at 160°C and marbled in rotating moulds.",
-      product: "Each planter is hand-finished, drilled with drainage and potted-ready.",
-    },
-    image: "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/3d4a452461eb46d49e41ce4c5d76b84d3adf4d53e3ca20874999c3996b7ccd6f.jpeg",
-    serialised: true,
-    slabs: [{ minQty: 50, discount: 0 }, { minQty: 250, discount: 8 }, { minQty: 500, discount: 12 }],
-    customisation: ["Pantone-matched marble tones", "Debossed logo on base", "Combo sets for retail shelves"],
-  },
-  {
-    id: "P4",
-    name: "Tyre Ottoman Seat",
-    category: "Home décor",
-    wasteSource: "Discarded tyres",
-    wasteCats: ["TYRES", "TEXTILES"],
-    b2cPrice: 2999, b2bPrice: 1950, moq: 10,
-    kgDiverted: 7.5, co2Kg: 12.0, leadDays: 7,
-    story:
-      "A truck tyre that ran 2,00,000 km gets a second life as the sturdiest seat in your home. Wrapped in hand-woven jute with a terracotta cushion, it holds 150 kg and all your dinner-party stories.",
-    transformation: {
-      waste: "Scrap tyres from transporters and workshops — dumped, burned or landfilled otherwise.",
-      sorting: "Tyres are pressure-checked and cleaned; only sound carcasses become furniture.",
-      processing: "Steel-free sidewalls are wrapped in jute rope; cushions are stitched from textile offcuts.",
-      product: "Assembled by our partner unit, cured and quality-tested at 150 kg.",
-    },
-    image: "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/18cbc01c22e46bd5eafb79ef14d775b6c4176f1081c5b9f45528fd4b7192b7b8.jpeg",
-    serialised: true,
-    slabs: [{ minQty: 10, discount: 0 }, { minQty: 40, discount: 10 }, { minQty: 100, discount: 15 }],
-    customisation: ["Cushion fabric from our swatch library", "Embroidered brand cushion tops", "Hotel & café bulk pricing"],
-  },
-  {
-    id: "P5",
-    name: "rPET Fabric Tote Bag",
-    category: "Accessories",
-    wasteSource: "PET bottles (~8 bottles per bag)",
-    wasteCats: ["PET"],
-    b2cPrice: 449, b2bPrice: 220, moq: 100,
-    kgDiverted: 0.4, co2Kg: 0.9, leadDays: 10,
-    story:
-      "About eight PET bottles become 900D rPET canvas — then this tote. Leaf-embroidered, gusseted and built for weekly market runs that replace 200 plastic bags a year.",
-    transformation: {
-      waste: "Clear PET bottles from kabadiwalas and our household pickup network.",
-      sorting: "Bottles are sorted by colour, de-labeled and baled at the hub.",
-      processing: "Flakes are melted into chips, spun into yarn and woven on powerlooms in Bhiwandi.",
-      product: "Cut, stitched and embroidered in our Thane partner unit.",
-    },
-    image: "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/43c84fece055c6be76f108edf53003ebc41539c8cd34b21a9b4b00d3039e5968.jpeg",
-    serialised: false,
-    slabs: [{ minQty: 100, discount: 0 }, { minQty: 500, discount: 10 }, { minQty: 2000, discount: 15 }],
-    customisation: ["Screen print or embroidery of your logo", "Custom colours (1000+)", "Hangtags with your sustainability copy"],
-  },
-  {
-    id: "P6",
-    name: "Glass Bottle Table Lamp",
-    category: "Home décor",
-    wasteSource: "Glass bottles",
-    wasteCats: ["GLASS"],
-    b2cPrice: 1299, b2bPrice: 820, moq: 20,
-    kgDiverted: 1.2, co2Kg: 2.4, leadDays: 4,
-    story:
-      "Wine and kombucha bottles from Mumbai's restaurants, frosted and rewired with BIS-approved fittings and a handloom linen shade. Warm, low light with a very clear conscience.",
-    transformation: {
-      waste: "Bottles from restaurant bar collections and housing-society drives.",
-      sorting: "Glass is sorted by colour and checked for chips and stress lines.",
-      processing: "Bottles are cut, kiln-frosted and rewired with new BIS-approved kits.",
-      product: "Topped with a handloom linen shade and tested for 48 hours before dispatch.",
-    },
-    image: "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/2f31b9fcb1f42548cefb2b3aa4dc9ee772c8ce43ec72ef0d8f61b1bac32e00be.jpeg",
-    serialised: true,
-    slabs: [{ minQty: 20, discount: 0 }, { minQty: 100, discount: 8 }, { minQty: 250, discount: 12 }],
-    customisation: ["Frosted or clear finish", "Shade fabric of choice", "Café & resort bulk orders"],
-  },
-  {
-    id: "P7",
-    name: "Plastic Paver Tiles",
-    category: "Construction",
-    wasteSource: "Multi-layer plastic (chips packets, wrappers)",
-    wasteCats: ["MLP"],
-    b2cPrice: 65, b2bPrice: 42, moq: 500,
-    kgDiverted: 1.8, co2Kg: 2.2, leadDays: 14,
-    story:
-      "The unrecyclable villain of Indian waste — multi-layer plastic — compressed at 180°C into paver tiles that shrug off monsoons. Used in our pilot with a Pune real-estate developer's landscape paths.",
-    transformation: {
-      waste: "MLP from dry-waste collection drives — chips packets, wrappers, sachets.",
-      sorting: "MLP is separated from recyclable streams and shredded into fluffy mix.",
-      processing: "Shreds are hot-pressed at 180°C with sand into moulded interlocking tiles.",
-      product: "Tiles are load-tested to 3 tonnes and stacked for site delivery.",
-    },
-    image: "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/d18e7b8d78d788a5d3ff973f2a8feec839a52cd2cb87d3f9d9313d1fafd7b890.jpeg",
-    serialised: false,
-    slabs: [{ minQty: 500, discount: 0 }, { minQty: 1000, discount: 7 }, { minQty: 2500, discount: 12 }],
-    customisation: ["Terracotta, charcoal or sand colourways", "Site-specific load specs", "Bulk site delivery with GST invoice"],
-  },
-  {
-    id: "P8",
-    name: "Upcycled Cell Power Bank",
-    category: "Tech",
-    wasteSource: "Tested Li-ion cells from old laptops",
-    wasteCats: ["EWASTE"],
-    b2cPrice: 1199, b2bPrice: 780, moq: 25,
-    kgDiverted: 1.1, co2Kg: 3.4, leadDays: 3,
-    story:
-      "Laptop battery packs hold 6–9 good cells even when the pack 'dies'. We test every cell above 80% health, spot-weld them into 10,000 mAh banks in a recycled-laptop-plastic shell.",
-    transformation: {
-      waste: "Laptop battery packs from corporate IT-refresh pickups.",
-      sorting: "Packs are opened; every cell is voltage- and health-tested above 80%.",
-      processing: "Good cells are spot-welded into packs with BMS protection circuits.",
-      product: "Encased in recycled laptop-plastic shells, cycle-tested and certified.",
-    },
-    image: "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/7c73534707a6ccc1aca6216e52925328d7264671e87acba7272a9912c869e027.jpeg",
-    serialised: true,
-    slabs: [{ minQty: 25, discount: 0 }, { minQty: 100, discount: 8 }, { minQty: 250, discount: 12 }],
-    customisation: ["Company logo pad-print", "Custom cable bundles", "Corporate gifting sleeve"],
-  },
-  {
-    id: "P9",
-    name: "Tech Jewellery Pendant",
-    category: "Accessories",
-    wasteSource: "Chips & copper from e-waste",
-    wasteCats: ["EWASTE"],
-    b2cPrice: 799, b2bPrice: 480, moq: 25,
-    kgDiverted: 0.3, co2Kg: 0.7, leadDays: 3,
-    story:
-      "A gold-pin chip and hand-pulled copper wire, bezelled like a gemstone. Our Karimnagar women's collective sets e-waste in hand-cast frames — miniature monuments to the machines before.",
-    transformation: {
-      waste: "Memory chips, CPUs and copper coils from circuit-board sorting.",
-      sorting: "Visually striking chips and clean copper strands are hand-picked.",
-      processing: "Pieces are tumbled and set in hand-cast recycled-brass frames.",
-      product: "Polished, strung on adjustable cord and finished with a leaf charm.",
-    },
-    image: "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/bb8b47cf608496d5431279ec861322232f58ab6a3eb24b1104527b8853746381.jpeg",
-    serialised: true,
-    slabs: [{ minQty: 25, discount: 0 }, { minQty: 100, discount: 8 }, { minQty: 250, discount: 12 }],
-    customisation: ["Chip selection (RAM/CPU/GPU)", "Cord colour", "Retail-ready branded cards"],
-  },
-  {
-    id: "P10",
-    name: "Recycled Office-Paper Notebook",
-    category: "Stationery",
-    wasteSource: "Office paper waste",
-    wasteCats: ["PAPER"],
-    b2cPrice: 249, b2bPrice: 140, moq: 100,
-    kgDiverted: 1.2, co2Kg: 0.8, leadDays: 10,
-    story:
-      "One-side-printed A4 from Pune's offices becomes speckled-cream A5 pages. 160 pages, lay-flat binding, elastic closure — the guilt-free notebook your desk will hold.",
-    transformation: {
-      waste: "Confidential office paper, shredded by our certified partner.",
-      sorting: "Paper is graded by fibre length and de-inked in a closed-loop process.",
-      processing: "Pulp is cast into 90 GSM speckled sheets and sun-dried.",
-      product: "Cut to A5, lay-flat bound with kraft covers and elastic closure.",
-    },
-    image: "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/8ce9e5e54c8e698ecf5c69d3fc8f32db556f046d78899e251a8bd1a16a3e713b.jpeg",
-    serialised: false,
-    slabs: [{ minQty: 100, discount: 0 }, { minQty: 500, discount: 10 }, { minQty: 2000, discount: 15 }],
-    customisation: ["Logo foil-stamp on cover (500+)", "Custom page rules", "Conference bulk packs"],
-  },
+type Raw = (typeof RAW)[number];
+const num = (s: string) => { const m = s.match(/[\d,]+/); return m ? parseInt(m[0].replace(/,/g, ""), 10) : 0; };
+
+function toProduct(r: Raw): Product {
+  const b2b = num(r.b2bPrice);
+  const t = r.transformationSteps;
+  return {
+    ...r,
+    wasteStream: r.wasteStream as WasteCatKey,
+    marketBenchmark: { text: r.marketBenchmark.text, ref: Array.isArray(r.marketBenchmark.ref) ? r.marketBenchmark.ref : "Estimate" },
+    b2cPriceLabel: r.b2cPrice, b2bPriceLabel: r.b2bPrice,
+    b2cPrice: r.b2cPrice === "-" ? b2b : num(r.b2cPrice), b2bPrice: b2b,
+    wasteSource: r.wasteInput, wasteCats: [r.wasteStream as WasteCatKey],
+    kgDiverted: r.wasteKgEst,
+    leadDays: r.category === "Infrastructure" || r.category === "Furniture" ? 21 : r.category === "Corporate Gifting" ? 14 : 5,
+    story: `${r.differentiation}. Made from ${r.wasteInput.toLowerCase()} through: ${r.process.toLowerCase()}.`,
+    image: r.images[0],
+    transformation: { waste: t[0], sorting: t[1], processing: t[2], product: t[3] },
+    slabs: [{ minQty: r.moq, discount: 0 }, { minQty: r.moq * 4, discount: 8 }, { minQty: r.moq * 10, discount: 12 }],
+    customisation: r.category === "Infrastructure" ? ["Logo plaque", "Colour choice", "Installation on site"] : ["Logo engraving or inlay", "Branded recycled-board box", "Custom impact card"],
+  };
+}
+
+export const PRODUCTS: Product[] = RAW.map(toProduct);
+
+export const PRODUCT_MAP: Record<string, Product> = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
+export const PRODUCT_BY_SLUG: Record<string, Product> = Object.fromEntries(PRODUCTS.map((p) => [p.slug, p]));
+
+/** Products whose tree is per kit for B2B orders. */
+export const KIT_PRODUCT = "W14";
+/** B2B lines the seed and B2B portal weight towards. */
+export const B2B_HEROES = ["W14", "W07", "W08", "W09"];
+
+export const IDEA_BANK = [
+  "HDPE lampshades", "Terrazzo trivets", "Phone stands", "Laptop risers", "Bookends", "Magazine racks", "Tyre swings",
+  "Denim aprons", "Event-flex bags", "Bicycle-tube belts and wallets", "MLP-woven yoga mats", "Chip-packet baskets",
+  "HDPE building blocks for kids", "Recycled rulers and geometry sets", "Waste-sorting game kits for schools", "Rope dog toys",
+  "Bird feeders", "Society compost bins", "Tree-name plaques", "Event décor rentals", "Upcycling workshop kits",
 ];
-
-export const PRODUCT_MAP: Record<string, Product> = Object.fromEntries(
-  PRODUCTS.map((p) => [p.id, p]),
-);
 
 const PRODUCT_BASELINE: Product[] = JSON.parse(JSON.stringify(PRODUCTS)) as Product[];
 
-/** Restore catalogue rows edited by the admin pricing editor — used by Reset demo data. */
+/** Restore catalogue rows edited by the admin pricing editor, used by Reset demo data. */
 export function restoreProductBaseline() {
   for (let i = 0; i < PRODUCTS.length; i++) Object.assign(PRODUCTS[i], PRODUCT_BASELINE[i]);
 }

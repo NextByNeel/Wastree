@@ -25,7 +25,7 @@ export default function BusinessModel() {
   const bm = businessModel(s);
   const m = metrics(s);
   const split = [{ name: "B2C", value: bm.b2c, color: CHART.forest }, { name: "B2B", value: bm.b2b, color: CHART.terracotta }];
-  const econ = bm.byProduct.filter((r) => r.product.id !== "P7").map((r) => ({
+  const econ = bm.byProduct.filter((r) => !r.product.pilot).map((r) => ({
     name: short(r.product.name), waste: r.waste, processing: r.processing, packaging: r.packaging,
     tree: r.tree, logistics: r.logistics, margin: Math.max(0, r.margin),
   }));
@@ -48,7 +48,7 @@ export default function BusinessModel() {
           <div>
             <Logo />
             <h1 className="mt-2 font-heading text-4xl font-bold tracking-tight text-forest xl:text-5xl">The Wastree Business Model</h1>
-            <p className="text-sm text-muted-foreground">Waste in → designer products out → one verified tree per sale. Figures as of {fmtDate(new Date())}.</p>
+            <p className="text-sm text-muted-foreground">Waste in → designer products out → one tree per order, planted and monitored for three years. Figures as of {fmtDate(new Date())}.</p>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="bm-kpis">
             {[
@@ -113,7 +113,7 @@ export default function BusinessModel() {
 
           {/* Tree cost */}
           <section className="rounded-2xl border border-forest/10 bg-white p-4 shadow-warm" data-testid="bm-tree-cost">
-            <p className="overline-label">3 · Cost of "One Sale, One Tree"</p>
+            <p className="overline-label">3 · Cost of "A tree for every order"</p>
             <div className="mt-2 rounded-2xl bg-leaf-soft p-3">
               <div className="flex items-center gap-2"><TreeDeciduous className="text-forest" size={22} /><p className="text-3xl font-extrabold text-forest" data-testid="bm-tree-unit-cost">{inr(TREE_COST_TOTAL)}<span className="text-sm font-semibold text-muted-foreground"> / tree</span></p></div>
               <div className="mt-2 space-y-0.5 text-xs">
@@ -130,7 +130,7 @@ export default function BusinessModel() {
               <div className="flex justify-between"><span className="text-muted-foreground">Replacements (dead / rejected)</span><b>{bm.tree.replacements}</b></div>
             </div>
             <p className="mt-3 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Tree as % of price</p>
-            {bm.byProduct.filter((r) => r.product.id !== "P7").sort((a, b) => b.tree / b.price - a.tree / a.price).slice(0, 5).map((r) => (
+            {bm.byProduct.filter((r) => !r.product.pilot).sort((a, b) => b.tree / b.price - a.tree / a.price).slice(0, 5).map((r) => (
               <div key={r.product.id} className="mt-1 flex items-center gap-2 text-xs"><span className="w-28 shrink-0 truncate">{short(r.product.name)}</span><div className="h-2 flex-1 overflow-hidden rounded-full bg-forest/10"><div className="h-full rounded-full bg-leaf" style={{ width: `${Math.min(100, (r.tree / r.price) * 100 * 1.6)}%` }} /></div><span className="w-10 text-right font-bold">{((r.tree / r.price) * 100).toFixed(0)}%</span></div>
             ))}
             <p className="mt-2 text-[10px] text-muted-foreground">Partners are paid only for Wastree-verified records.</p>
@@ -149,7 +149,7 @@ export default function BusinessModel() {
             <div key={k as string}><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-leaf">{k as string}{est ? " · est." : ""}</p><p className="text-xl font-extrabold">{v as string}</p></div>
           ))}
         </div>
-        <p className="text-center text-[10px] text-muted-foreground">Cost components and CO₂/waste-diverted figures are estimates; tree counts are backed by geo-tagged records. wastree.com · One Sale, One Tree</p>
+        <p className="text-center text-[10px] text-muted-foreground">Cost components and waste-per-unit figures are estimates; tree counts are backed by geo-tagged records. wastree.com · One Sale, One Tree</p>
       </div>
     </div>
   );

@@ -1,0 +1,87 @@
+{
+  "label": "Estimate",
+  "note": "Built from cited input prices; validate with supplier quotes",
+  "stretchNote": "Year 4-5 is a stretch case. For comparison, Phool reached a small profit on ₹77.2 crore revenue in FY25",
+  "stretchRef": "R53",
+  "capex": [
+    { "item": "Security deposit", "min": 3.6, "max": 6, "ref": "R58" },
+    { "item": "Mini shredder", "min": 1, "max": 1.5, "ref": "R55" },
+    { "item": "Sheet press", "min": 4, "max": 5.3, "ref": "R57" },
+    { "item": "2 hand moulders + moulds", "min": 1.5, "max": 2.5, "ref": "R56" },
+    { "item": "Washing/drying/sorting", "min": 1, "max": 1.5, "ref": "" },
+    { "item": "3 industrial sewing machines + cutting table", "min": 1.2, "max": 1.8, "ref": "" },
+    { "item": "Glass, resin, hand tools", "min": 1, "max": 1.5, "ref": "" },
+    { "item": "Electrical, fire safety, MPCB, registrations", "min": 2, "max": 3, "ref": "" },
+    { "item": "Website, branding, packaging, photography", "min": 2, "max": 3, "ref": "" }
+  ],
+  "capexTotal": "about ₹18-26 lakh",
+  "capexYear2": "Extrusion and moulds ₹10-15 lakh",
+  "opex": [
+    { "item": "Rent 3,000 sq ft", "range": "48,000-66,000", "ref": "R58" },
+    { "item": "7 unskilled", "range": "1.05-1.12 lakh", "ref": "R59" },
+    { "item": "3 skilled", "range": "60,000-75,000", "ref": "" },
+    { "item": "Power", "range": "24,000-26,000", "ref": "R60" },
+    { "item": "Pickup logistics", "range": "40,000-60,000", "ref": "" },
+    { "item": "Marketing/platform", "range": "50,000-1,00,000", "ref": "" }
+  ],
+  "opexTotal": "about ₹3.3-4.4 lakh",
+  "years": ["Y1", "Y2", "Y3", "Y4", "Y5"],
+  "streams": [
+    { "key": "b2c", "name": "B2C products", "values": [37.5, 90, 155, 240, 320] },
+    { "key": "gifting", "name": "B2B corporate gifting", "values": [30, 80, 150, 230, 320] },
+    { "key": "infra", "name": "B2B infra (benches, bins, tree guards, signage)", "values": [15, 50, 110, 190, 290] },
+    { "key": "collection", "name": "Collection service fees", "values": [9.6, 28.8, 57.6, 96, 144] },
+    { "key": "scrap", "name": "Scrap resale (non-usable fractions)", "values": [6, 12, 20, 30, 40] },
+    { "key": "csr", "name": "CSR-linked vendor projects", "values": [10, 30, 60, 90, 120] },
+    { "key": "workshops", "name": "Workshops and experiences", "values": [4, 10, 18, 25, 30] },
+    { "key": "epr", "name": "Brand take-back / EPR services", "values": [0, 10, 30, 50, 75] },
+    { "key": "green", "name": "Green credits", "values": [0, 0, 0, 0, 0] }
+  ],
+  "totalRevenue": [112, 311, 601, 951, 1339],
+  "grossMarginPct": [42, 45, 47, 48, 49],
+  "grossProfit": [47, 140, 282, 457, 656],
+  "fixedOpex": [48, 80, 140, 210, 290],
+  "marketing": [20, 45, 80, 115, 150],
+  "ebitda": [-21, 15, 62, 132, 216],
+  "ebitdaMarginPct": [-19, 5, 10, 14, 16],
+  "heroUnits": [
+    { "product": "Tyre ottoman", "landed": "930-1,310", "b2c": "2,999-4,499", "b2b": "1,800-2,200", "gm": "45-55%" },
+    { "product": "HDPE coaster set", "landed": "185-225", "b2c": "499-899", "b2b": "300-499", "gm": "~60%" },
+    { "product": "Tote", "landed": "190-230", "b2c": "399-599", "b2b": "249-350", "gm": "35-50%" },
+    { "product": "Glass lamp", "landed": "525-710", "b2c": "1,499-2,499", "b2b": "999-1,299", "gm": "45-55%" }
+  ],
+  "breakEven": [
+    "Product-only: about 1,100 units/month at ~₹350 blended contribution.",
+    "With B2B infra and services: EBITDA break-even around month 16-20."
+  ],
+  "fundingNeed": [
+    { "item": "Hub capex", "lakh": 22 },
+    { "item": "Year 2 extrusion", "lakh": 12 },
+    { "item": "Year 1 loss", "lakh": 21 },
+    { "item": "Working capital", "lakh": 20 },
+    { "item": "Contingency", "lakh": 5 }
+  ],
+  "fundingTotal": 80,
+  "fundingSources": [
+    { "source": "Seed Fund grant", "range": "up to 20", "mid": 20 },
+    { "source": "CGTMSE loan", "range": "25-30", "mid": 27.5 },
+    { "source": "Maharashtra pilot/reimbursements (not guaranteed)", "range": "5-25", "mid": 7.5 },
+    { "source": "MIIPS interest subsidy", "range": "1-2/yr", "mid": 1.5 },
+    { "source": "Founder equity", "range": "10", "mid": 10 },
+    { "source": "Angels", "range": "10-20", "mid": 13.5 }
+  ],
+  "fundingNote": "About 40-60% non-dilutive or government-backed. Donut uses illustrative midpoints that sum to ₹80 lakh.",
+  "sensitivity": [
+    { "case": "B2B gifting -30%", "impact": "Y2 EBITDA about -9, break-even +6 months" },
+    { "case": "GM -5 pts", "impact": "Y3 EBITDA 62 to ~32" },
+    { "case": "CAC ₹600 vs ₹400", "impact": "Keep D2C below 30%" },
+    { "case": "Contamination above 20%", "impact": "Yield drops, enforce grade premiums" },
+    { "case": "EPR at ₹5,000/t on 100 t", "impact": "Only ₹5 lakh" },
+    { "case": "Government/CSR receivables 90+ days", "impact": "+₹10-15 lakh working capital" }
+  ],
+  "assumptions": [
+    ["B2C net price", "₹750-800"], ["CAC", "₹350-500"], ["Repeat", "~25% by Y3"],
+    ["B2B gift order", "₹75,000-1,50,000, 6-10 week cycle, Diwali peak"], ["Infra order", "₹1.5-5 lakh, 3-6 month cycle"],
+    ["Collection fee", "₹3,000-8,000/month"], ["Tree", "₹149 retail, ₹299 premium"]
+  ]
+}

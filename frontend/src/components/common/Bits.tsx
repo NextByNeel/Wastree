@@ -102,7 +102,7 @@ export function KV({ k, v }: { k: string; v: ReactNode }) {
   );
 }
 
-/** Lightweight CSS tooltip — no portalled component needed. */
+/** Lightweight CSS tooltip, no portalled component needed. */
 export function Tooltip({ tip, children }: { tip: string; children: ReactNode }) {
   return (
     <span className="group/tt relative inline-flex cursor-help items-center" tabIndex={0}>

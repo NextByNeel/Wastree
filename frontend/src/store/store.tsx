@@ -1,14 +1,15 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { DEMO_USERS, PASSWORD, WASTE_CATS } from "@/data/constants";
+import { DEMO_USERS, PASSWORD } from "@/data/constants";
+import { RATE_ROWS, catRate, gradeFor } from "@/data/ratecard";
 import { PRODUCT_MAP, restoreProductBaseline } from "@/data/products";
 import { buildSeed, STATE_CODE } from "@/data/seed";
 import type {
-  AppState, CheckStage, GrowthCheck, Order, OrderItem, PickupRequest,
-  Product, ProductUnit, RFQ, Role, Tree, TreeHealth, WasteCatKey,
+  AppState, CheckStage, GrowthCheck, InboundSource, Order, OrderItem, PartnerApplication, PickupRequest,
+  Product, ProductUnit, RFQ, Role, SchemeStatus, Tree, TreeHealth, WasteCatKey,
 } from "@/data/types";
 
 const KEY = "wastree_demo_state_v1";
-const STATE_VERSION = 3;
+const STATE_VERSION = 4;
 
 export function loadState(): AppState {
   try {
@@ -17,7 +18,7 @@ export function loadState(): AppState {
       const parsed = JSON.parse(raw) as AppState;
       if (parsed && parsed.v === STATE_VERSION) return parsed;
     }
-  } catch { /* corrupted storage — reseed below */ }
+  } catch { /* corrupted storage, reseed below */ }
   return buildSeed();
 }
 
@@ -60,31 +61,44 @@ function takeUnit(d: AppState, productId: string, orderId: string): ProductUnit 
 
 function pad(n: number, w: number) { return String(n).padStart(w, "0"); }
 
-/** Allocate one tree for an order line (the "one sale, one tree" rule). */
-function allocTree(d: AppState, order: Order, productId: string, opts?: { replacementOf?: string; allocatedAt?: string }): Tree {
-  // New demo allocations go to GreenRoots' Maharashtra sites (the demo tree partner).
-  const mh = d.sites.filter((x) => x.partnerId === "TP-001");
-  const site = mh[d.trees.length % mh.length] ?? d.sites[0];
+/** Allocate one tree for an order (one per kit for B2B gift-kit orders). */
+function allocTree(d: AppState, order: Order, opts?: { replacementOf?: string; allocatedAt?: string; productId?: string }): Tree {
+  const partnerId = order.channel === "B2C" ? "TP-001" : order.kind === "infra" ? "TP-003" : "TP-002";
+  const ps = d.sites.filter((x) => x.partnerId === partnerId);
+  const site = ps[d.trees.length % Math.max(1, ps.length)] ?? d.sites[0];
   const serial = Math.max(401, nextNum(d.trees.map((t) => t.id), () => true));
   const nowIso = new Date().toISOString();
-  const unit = takeUnit(d, productId, order.id);
-  order.unitIds.push(unit.id);
-  const checks: GrowthCheck[] = ([["3-month", 90], ["6-month", 180], ["12-month", 365]] as [CheckStage, number][])
+  const checks: GrowthCheck[] = ([["6-month", 180], ["12-month", 365], ["24-month", 730], ["36-month", 1095]] as [CheckStage, number][])
     .map(([stage, days]) => ({ stage, dueDate: addDaysIso(nowIso, days) }));
   const tree: Tree = {
     id: `TREE-${STATE_CODE[site.state] ?? "IN"}-${pad(serial, 6)}`,
     orderId: order.id, customerId: order.customerId, dealerId: order.dealerId,
-    productUnitId: unit.id, productId,
-    partnerId: site.partnerId, siteId: site.id,
+    productUnitId: order.unitIds[0] ?? "", productId: opts?.productId ?? order.items[0]?.productId ?? "",
+    partnerId: site.partnerId, siteId: site.id, tier: order.channel === "B2B" ? 299 : 149,
     species: opts?.replacementOf ? "Neem" : site.species[d.trees.length % site.species.length],
     verification: "Allocated", health: "Healthy",
     allocatedAt: opts?.allocatedAt ?? nowIso, checks,
     replacementOf: opts?.replacementOf,
   };
-  unit.treeId = tree.id;
   d.trees.push(tree);
   order.treeIds.push(tree.id);
   return tree;
+}
+
+/** Take units for every order line, then allocate the order's tree(s) and link units to the first tree. */
+function fulfil(d: AppState, order: Order, maxUnitsPerLine = 999) {
+  for (const line of order.items) {
+    const prod = PRODUCT_MAP[line.productId];
+    if (prod.serialised) {
+      for (let k = 0; k < Math.min(line.qty, maxUnitsPerLine); k++) { const u = takeUnit(d, line.productId, order.id); order.unitIds.push(u.id); }
+    } else {
+      d.bulkStock[line.productId] = Math.max(0, (d.bulkStock[line.productId] ?? 0) - line.qty);
+      const u = takeUnit(d, line.productId, order.id); order.unitIds.push(u.id);
+    }
+  }
+  const n = order.kind === "gift-kit" ? Math.max(1, order.kitCount ?? 1) : 1;
+  for (let k = 0; k < n; k++) allocTree(d, order);
+  for (const id of order.unitIds) { const u = d.units.find((x) => x.id === id); if (u) u.treeId = order.treeIds[0]; }
 }
 
 export interface WastreeStore {
@@ -102,7 +116,17 @@ export interface WastreeStore {
   schedulePickup(opts: { name: string; phone: string; address: string; city: string; categories: WasteCatKey[]; slot: string; customerId?: string; dealerId?: string; source?: PickupRequest["source"] }): PickupRequest;
   assignPickup(id: string, partnerId: string): void;
   pickupStep(id: string, status: "Accepted" | "En route" | "Arrived"): void;
-  weighPickup(id: string, weights: Partial<Record<WasteCatKey, number>>): void;
+  weighPickup(id: string, weights: Partial<Record<WasteCatKey, number>>, contamination?: number): void;
+  createLot(opts: { cat: WasteCatKey; kg: number; contamination: number }): PickupRequest;
+  createB2BOrder(opts: { kind: "gift-kit" | "infra"; items: { productId: string; qty: number }[]; kitCount?: number; logo?: string; site?: string; installDate?: string }): Order;
+  subscribeCollection(opts: { name: string; type: "Housing society" | "IT park" | "Hotel" | "School" | "Campus"; area: string; kgPerDay: number }): string;
+  setScheme(id: string, status: SchemeStatus): void;
+  submitApplication(a: Omit<PartnerApplication, "id" | "date" | "status">): string;
+  setApplicationStatus(id: string, status: PartnerApplication["status"]): void;
+  editResearch(refId: string, patch: { status?: "S" | "SS" | "NV"; note?: string }): void;
+  createJobWork(artisanId: string, productId: string, qty: number): void;
+  inspectJobWork(id: string, defects: number, sampled: number): void;
+  recordRecyclerPurchase(supplierId: string, invoiceNo: string, kg: number, cat: WasteCatKey): boolean;
   completePickup(id: string, otp: string, photo: string): boolean;
   dropAtWarehouse(ids: string[]): number;
   createWasteBatch(pickupIds: string[]): string;
@@ -122,7 +146,7 @@ export interface WastreeStore {
   rfqNegotiate(rfqId: string, note: string): void;
   acceptRFQ(rfqId: string): void;
   updateProduct(id: string, patch: Partial<Product>): void;
-  updateRate(cat: WasteCatKey, rate: number): void;
+  updateRate(key: string, rate: number): void;
   markNotifsRead(role: Role): void;
   toggleRoleSwitcher(): void;
   resetDemo(): void;
@@ -136,7 +160,7 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
   ref.current = state;
 
   useEffect(() => {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* quota — ignore */ }
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* quota, ignore */ }
   }, [state]);
 
   function mutate(fn: (d: AppState) => void): AppState {
@@ -224,21 +248,13 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
           payment: opts.payment, unitIds: [], treeIds: [],
           pointsRedeemed: discount > 0 ? discount : undefined,
         };
-        for (const line of items) {
-          const prod = PRODUCT_MAP[line.productId];
-          if (prod.serialised) {
-            for (let k = 0; k < line.qty; k++) { const u = takeUnit(d, line.productId, order.id); order.unitIds.push(u.id); }
-          } else {
-            d.bulkStock[line.productId] = Math.max(0, (d.bulkStock[line.productId] ?? 0) - line.qty);
-          }
-          allocTree(d, order, line.productId);
-        }
+        fulfil(d, order);
         const c = d.customers.find((x) => x.id === cust.id);
         if (c) c.points = Math.max(0, c.points - discount) + Math.floor(total / 100);
         d.cart = [];
         d.orders.push(order);
-        pushNotif(d, "customer", "Order placed — tree allocated", `${order.id}: your tree ${order.treeIds[0] ?? ""} has been allocated.`);
-        pushNotif(d, "admin", "New B2C order", `${order.id} from ${cust.name} (${cust.city}) — ₹${total.toLocaleString("en-IN")}.`);
+        pushNotif(d, "customer", "Order placed, tree allocated", `${order.id}: this order plants 1 tree (${order.treeIds[0] ?? ""}), planted and monitored for three years.`);
+        pushNotif(d, "admin", "New B2C order", `${order.id} from ${cust.name} (${cust.city}), ₹${total.toLocaleString("en-IN")}.`);
         out.o = order;
       });
       return out.o as Order;
@@ -259,7 +275,7 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
           createdAt: new Date().toISOString(), status: "Requested",
         };
         d.pickups.unshift(p);
-        pushNotif(d, "admin", "New pickup request", `${p.id} from ${p.name} (${p.city}) — assign a pickup partner.`);
+        pushNotif(d, "admin", "New pickup request", `${p.id} from ${p.name} (${p.city}), assign a pickup partner.`);
         out.o = p;
       });
       return out.o as PickupRequest;
@@ -271,7 +287,7 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
         if (!p) return;
         p.partnerId = partnerId; p.status = "Assigned";
         const partner = d.pickupPartners.find((x) => x.id === partnerId);
-        pushNotif(d, "pickup", "Pickup assigned", `${p.id} — ${p.name}, ${p.city}. Slot ${p.slot}.`);
+        pushNotif(d, "pickup", "Pickup assigned", `${p.id}, ${p.name}, ${p.city}. Slot ${p.slot}.`);
         void partner;
       });
     },
@@ -280,14 +296,42 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
       mutate((d) => { const p = d.pickups.find((x) => x.id === id); if (p) p.status = status; });
     },
 
-    weighPickup(id, weights) {
+    weighPickup(id, weights, contamination = 2) {
       mutate((d) => {
         const p = d.pickups.find((x) => x.id === id);
         if (!p) return;
-        p.weights = weights; p.status = "Weighed";
-        p.earnings = Math.round(Object.entries(weights).reduce((s, [k, kg]) => s + (kg ?? 0) * (d.rateCard[k] ?? 0), 0) + 15);
-        void p;
+        p.weights = weights; p.status = "Weighed"; p.contamination = contamination; p.grade = gradeFor(contamination);
+        const base = Object.entries(weights).reduce((s, [k, kg]) => s + (kg ?? 0) * catRate(d.rateCard, k as WasteCatKey), 0);
+        p.qualityBonus = p.grade === "Accepted" ? 25 : 0;
+        p.earnings = p.grade === "Rejected" ? 0 : Math.round(base * (p.grade === "Discounted" ? 1 - contamination / 100 : 1) + p.qualityBonus);
+        p.lotTag = `LOT-${p.id.slice(3)}`;
       });
+    },
+
+    createLot({ cat, kg, contamination }) {
+      const out: { p: PickupRequest | null } = { p: null };
+      mutate((d) => {
+        const partner = d.pickupPartners.find((x) => x.id === "PKP-001") ?? d.pickupPartners[0];
+        const n = nextNum(d.pickups.map((x) => x.id), (id) => id.startsWith("PK-"));
+        const id = `PK-${new Date().getFullYear()}-${pad(n, 4)}`;
+        const grade = gradeFor(contamination);
+        const bonus = grade === "Accepted" ? 25 : 0;
+        const base = kg * catRate(d.rateCard, cat);
+        const earnings = grade === "Rejected" ? 0 : Math.round(base * (grade === "Discounted" ? 1 - contamination / 100 : 1) + bonus);
+        const p: PickupRequest = {
+          id, source: "Kabadi Point", name: partner.name, phone: partner.phone, address: `${partner.area}, ${partner.city}`, city: partner.city,
+          lat: 19.13, lng: 72.83, categories: [cat], slot: "Walk-in lot", scheduledFor: new Date().toISOString(), createdAt: new Date().toISOString(),
+          partnerId: partner.id, status: grade === "Rejected" ? "Weighed" : "Completed", weights: { [cat]: kg }, contamination, grade,
+          lotTag: `LOT-${id.slice(3)}`, qualityBonus: bonus, earnings, paidUpi: grade !== "Rejected",
+        };
+        d.pickups.unshift(p);
+        if (grade !== "Rejected") {
+          d.payouts.unshift({ id: `PAY-${pad(nextNum(d.payouts.map((x) => x.id), () => true), 3)}`, partnerId: partner.id, type: "UPI payout", amount: earnings, date: new Date().toISOString(), status: "Paid", ref: `Same-day UPI to ${partner.upi} for ${p.lotTag}` });
+          pushNotif(d, "warehouse", "Clean lot ready", `${p.lotTag}: ${kg} kg ${cat} from ${partner.name}, grade ${grade}.`);
+        }
+        out.p = p;
+      });
+      return out.p as PickupRequest;
     },
 
     completePickup(id, otp, photo) {
@@ -295,14 +339,16 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
       mutate((d) => {
         const p = d.pickups.find((x) => x.id === id);
         if (!p) return;
-        p.status = "Completed"; p.photo = photo;
+        p.status = "Completed"; p.photo = photo; p.paidUpi = true;
+        const partner = d.pickupPartners.find((x) => x.id === p.partnerId);
+        if (partner && (p.earnings ?? 0) > 0) d.payouts.unshift({ id: `PAY-${pad(nextNum(d.payouts.map((x) => x.id), () => true), 3)}`, partnerId: partner.id, type: "UPI payout", amount: p.earnings ?? 0, date: new Date().toISOString(), status: "Paid", ref: `Same-day UPI to ${partner.upi} for ${p.lotTag ?? p.id}` });
         const cust = d.customers.find((c) => c.id === p.customerId);
         if (cust) {
           p.pointsAwarded = Math.max(10, Math.floor((p.earnings ?? 100) / 5));
           cust.points += p.pointsAwarded;
           pushNotif(d, "customer", "Reward points earned", `${p.pointsAwarded} points credited for your ${p.categories.join(", ")} pickup (${p.id}).`);
         }
-        pushNotif(d, "warehouse", "Pickup completed", `${p.id} completed by partner — awaiting hub drop-off.`);
+        pushNotif(d, "warehouse", "Pickup completed", `${p.id} completed by partner, awaiting hub drop-off.`);
       });
       return true;
     },
@@ -314,7 +360,7 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
           const p = d.pickups.find((x) => x.id === id);
           if (p && p.status === "Completed") { p.status = "Dropped at hub"; count++; }
         }
-        if (count) pushNotif(d, "warehouse", "Handover at hub", `${count} pickup(s) dropped by partner — verify intake weight and create waste batch.`);
+        if (count) pushNotif(d, "warehouse", "Handover at hub", `${count} pickup(s) dropped by partner, verify intake weight and create waste batch.`);
       });
       return count;
     },
@@ -334,7 +380,10 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
         d.wasteBatches.unshift({
           id: batchId, intakeDate: new Date().toISOString(), sourcePickupIds: src.map((p) => p.id),
           mix, partnerKg: Math.round(partnerKg * 10) / 10, hubKg: Math.round(partnerKg * 0.97 * 10) / 10,
-          status: "Received",
+          status: "Received", inboundSource: (src.some((p) => p.source === "Bulk generator") ? "Bulk generator" : src.some((p) => p.source === "Kabadi Point") ? "Kabadi Point" : "Collective") as InboundSource,
+          contamination: Math.round(src.reduce((n, p) => n + (p.contamination ?? 3), 0) / src.length),
+          sortYield: Math.max(70, 94 - Math.round(src.reduce((n, p) => n + (p.contamination ?? 3), 0) / src.length)),
+          residueKg: Math.round(partnerKg * 0.06 * 10) / 10, residueRevenue: Math.round(partnerKg * 0.06 * 6),
         });
         for (const p of src) p.wasteBatchId = batchId;
         id = batchId;
@@ -415,7 +464,7 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
         if (o.channel === "B2C" && o.customerId) {
           const cust = d.customers.find((c) => c.id === o.customerId);
           if (cust) cust.points += Math.floor(o.total / 100);
-          pushNotif(d, "customer", "Order delivered", `${o.id} delivered — thanks for feeding a forest.`);
+          pushNotif(d, "customer", "Order delivered", `${o.id} delivered, thanks for feeding a forest.`);
         }
       });
     },
@@ -427,7 +476,7 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
         t.verification = "Partner reported";
         t.plantedDate = data.date; t.photo = data.photo; t.officer = data.officer; t.gps = data.gps;
         t.heightCm = 25;
-        pushNotif(d, "admin", "Planting upload awaiting verification", `${t.id} — ${t.species}, planted ${data.officer ? `by ${data.officer}` : ""}. Review GPS + photo in the Verification Queue.`);
+        pushNotif(d, "admin", "Planting upload awaiting verification", `${t.id}, ${t.species}, planted ${data.officer ? `by ${data.officer}` : ""}. Review GPS + photo in the Verification Queue.`);
       });
     },
 
@@ -446,15 +495,15 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
           t.health = "Dead";
           const order = d.orders.find((o) => o.id === t.orderId);
           if (order) {
-            const rep = allocTree(d, order, t.productId, { replacementOf: t.id });
+            const rep = allocTree(d, order, { replacementOf: t.id, productId: t.productId });
             t.replacedBy = rep.id;
-            pushNotif(d, "treepartner", "Replacement task created", `${rep.id} allocated to replace ${t.id} — same customer link.`);
+            pushNotif(d, "treepartner", "Replacement task created", `${rep.id} allocated to replace ${t.id}, same customer link.`);
             pushNotif(d, "customer", "Replacement tree allocated", `Your tree ${t.id} did not survive. A replacement (${rep.id}) has been allocated to you at no cost.`);
           }
         } else if (data.health !== "Dead") {
           t.health = data.health;
         }
-        pushNotif(d, "admin", "Growth check recorded", `${t.id} — ${stage} check: ${data.health}, ${data.heightCm} cm.`);
+        pushNotif(d, "admin", "Growth check recorded", `${t.id}, ${stage} check: ${data.health}, ${data.heightCm} cm.`);
       });
     },
 
@@ -463,10 +512,9 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
         const t = d.trees.find((x) => x.id === treeId);
         if (!t) return;
         t.verification = "Wastree verified";
-        const c = t.checks.find((x) => x.stage === "3-month");
-        if (c && c.doneDate) c.verified = true;
-        pushNotif(d, "customer", "Tree verified", `Your tree ${t.id} has been verified by Wastree — photo and GPS approved.`);
-        pushNotif(d, "treepartner", "Planting approved", `${t.id} approved. Payout of ₹${d.treePartners.find((p) => p.id === t.partnerId)?.feePlanting ?? 120} scheduled.`);
+        for (const c of t.checks) if (c.doneDate) c.verified = true;
+        pushNotif(d, "customer", "Tree verified", `Your tree ${t.id} has been verified by Wastree, photo and GPS approved.`);
+        pushNotif(d, "treepartner", "Planting approved", `${t.id} approved. Payout of ₹${d.treePartners.find((p) => p.id === t.partnerId)?.feePlanting ?? 149} scheduled.`);
       });
     },
 
@@ -477,8 +525,9 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
         t.verification = "Rejected"; t.rejectedReason = reason;
         const order = d.orders.find((o) => o.id === t.orderId);
         if (order) {
-          const rep = allocTree(d, order, t.productId, { replacementOf: t.id });
-          pushNotif(d, "treepartner", "Upload rejected — replant", `${t.id} rejected (${reason}). Replacement ${rep.id} allocated.`);
+          const rep = allocTree(d, order, { replacementOf: t.id, productId: t.productId });
+          t.replacedBy = rep.id;
+          pushNotif(d, "treepartner", "Upload rejected, replant", `${t.id} rejected (${reason}). Replacement ${rep.id} allocated.`);
         }
       });
     },
@@ -528,7 +577,7 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
         if (!r) return;
         r.status = "Negotiation";
         if (r.quote) r.quote.note = `${r.quote.note} | Dealer: ${note}`;
-        pushNotif(d, "admin", "RFQ in negotiation", `${r.id}: dealer requests better terms — ${note}`);
+        pushNotif(d, "admin", "RFQ in negotiation", `${r.id}: dealer requests better terms, ${note}`);
       });
     },
 
@@ -543,18 +592,14 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
         const subtotal = r.quote.total;
         const o: Order = {
           id: `ORD-B2B-${n}`, channel: "B2B", dealerId: dealer.id, items,
-          subtotal, discount: 0, delivery: items.some((l) => l.productId === "P7") ? 1500 : 0,
-          total: subtotal + (items.some((l) => l.productId === "P7") ? 1500 : 0),
+          subtotal, discount: 0, delivery: 0, total: subtotal,
+          kind: items.some((l) => l.productId === "W14") ? "gift-kit" : items.some((l) => PRODUCT_MAP[l.productId].category === "Infrastructure") ? "infra" : "standard",
+          kitCount: items.find((l) => l.productId === "W14")?.qty,
           status: "PO Placed", placedAt: new Date().toISOString(),
           address: `${dealer.company}, ${dealer.city}`, city: r.deliveryCity,
           payment: dealer.paymentTerms, unitIds: [], treeIds: [],
         };
-        for (const line of items) {
-          const prod = PRODUCT_MAP[line.productId];
-          if (prod.serialised) { const u = takeUnit(d, line.productId, o.id); o.unitIds.push(u.id); }
-          else d.bulkStock[line.productId] = Math.max(0, (d.bulkStock[line.productId] ?? 0) - Math.min(line.qty, 25));
-          allocTree(d, o, line.productId);
-        }
+        fulfil(d, o, 3);
         d.orders.push(o);
         r.status = "Converted to PO"; r.orderId = o.id;
         dealer.creditUsed += dealer.paymentTerms === "Net 30 credit" ? o.total : 0;
@@ -568,8 +613,98 @@ export function WastreeProvider({ children }: { children: ReactNode }) {
       if (prod) Object.assign(prod, patch);
     },
 
-    updateRate(cat, rate) {
-      mutate((d) => { d.rateCard[cat] = rate; });
+    updateRate(key, rate) {
+      mutate((d) => { d.rateCard[key] = rate; });
+    },
+
+    createB2BOrder(opts) {
+      const out: { o: Order | null } = { o: null };
+      mutate((d) => {
+        const dealer = d.dealers.find((x) => x.email === d.session.email) ?? d.dealers[0];
+        const n = nextNum(d.orders.map((o) => o.id), (id) => id.startsWith("ORD-B2B-"));
+        const items: OrderItem[] = opts.kind === "gift-kit"
+          ? [{ productId: "W14", qty: opts.kitCount ?? 25, price: Math.round(opts.items.reduce((s, it) => s + PRODUCT_MAP[it.productId].b2bPrice, 0) * 1.1 + 299) }]
+          : opts.items.map((it) => ({ productId: it.productId, qty: it.qty, price: PRODUCT_MAP[it.productId].b2bPrice }));
+        const subtotal = items.reduce((s, l) => s + l.price * l.qty, 0);
+        const o: Order = {
+          id: `ORD-B2B-${n}`, channel: "B2B", dealerId: dealer.id, items, kind: opts.kind,
+          kitCount: opts.kind === "gift-kit" ? opts.kitCount : undefined, kitItems: opts.kind === "gift-kit" ? opts.items.map((i) => i.productId) : undefined,
+          logo: opts.logo, site: opts.site, installDate: opts.installDate,
+          subtotal, discount: 0, delivery: opts.kind === "infra" ? 1500 : 0, total: subtotal + (opts.kind === "infra" ? 1500 : 0),
+          status: "PO Placed", placedAt: new Date().toISOString(), address: opts.site ?? `${dealer.company}, ${dealer.city}`, city: dealer.city,
+          payment: dealer.paymentTerms, unitIds: [], treeIds: [],
+        };
+        fulfil(d, o, 3);
+        d.orders.push(o);
+        pushNotif(d, "admin", opts.kind === "gift-kit" ? "Gift-kit order" : "Infra order", `${o.id} from ${dealer.company}: ₹${o.total.toLocaleString("en-IN")}, ${o.treeIds.length} tree(s) allocated.`);
+        out.o = o;
+      });
+      return out.o as Order;
+    },
+
+    subscribeCollection(opts) {
+      let id = "";
+      mutate((d) => {
+        const dealer = d.dealers.find((x) => x.email === d.session.email);
+        id = `BGC-${pad(nextNum(d.bulkClients.map((c) => c.id), () => true), 3)}`;
+        const fee = opts.kgPerDay >= 150 ? 8000 : opts.kgPerDay >= 100 ? 5000 : 3000;
+        d.bulkClients.unshift({ id, name: opts.name, type: opts.type, area: opts.area, city: "Mumbai", kgPerDay: opts.kgPerDay, monthlyFee: fee, since: new Date().toISOString(), dealerId: dealer?.id });
+        const n = nextNum(d.serviceInvoices.map((x) => x.id), () => true);
+        d.serviceInvoices.unshift({ id: `SVC-${new Date().getFullYear()}-${pad(n, 4)}`, clientId: id, month: new Date().toLocaleString("en-IN", { month: "short", year: "numeric" }), amount: fee, kgCollected: 0, status: "Due", handoverId: `HO-${new Date().getFullYear()}-${pad(n, 4)}` });
+        pushNotif(d, "admin", "New Collection Services client", `${opts.name} (${opts.type}) subscribed at ₹${fee.toLocaleString("en-IN")}/month.`);
+      });
+      return id;
+    },
+
+    setScheme(id, status) {
+      mutate((d) => { const x = d.schemes.find((s0) => s0.id === id); if (x) { x.status = status; x.updatedAt = new Date().toISOString(); } });
+    },
+
+    submitApplication(a) {
+      let id = "";
+      mutate((d) => {
+        id = `APP-${pad(nextNum(d.applications.map((x) => x.id), () => true), 3)}`;
+        d.applications.unshift({ ...a, id, date: new Date().toISOString(), status: "New" });
+        pushNotif(d, "admin", `New ${a.type} application`, `${a.name} (${a.area}). Review in Partner Applications.`);
+      });
+      return id;
+    },
+
+    setApplicationStatus(id, status) {
+      mutate((d) => { const x = d.applications.find((a) => a.id === id); if (x) x.status = status; });
+    },
+
+    editResearch(refId, patch) {
+      mutate((d) => { d.researchEdits[refId] = { ...d.researchEdits[refId], ...patch, lastChecked: new Date().toISOString() }; });
+    },
+
+    createJobWork(artisanId, productId, qty) {
+      mutate((d) => {
+        const n = nextNum(d.jobWorks.map((j) => j.id), () => true);
+        d.jobWorks.unshift({ id: `JW-${new Date().getFullYear()}-${pad(n, 4)}`, artisanId, productId, qty, issuedAt: new Date().toISOString(), status: "Issued" });
+      });
+    },
+
+    inspectJobWork(id, defects, sampled) {
+      mutate((d) => {
+        const j = d.jobWorks.find((x) => x.id === id);
+        if (!j) return;
+        j.status = "Inspected"; j.defects = defects; j.sampled = sampled; j.aql = defects / Math.max(1, sampled) <= 0.15 ? "Pass" : "Fail";
+      });
+    },
+
+    recordRecyclerPurchase(supplierId, invoiceNo, kg, cat) {
+      if (!invoiceNo.trim()) return false;
+      mutate((d) => {
+        const n = nextNum(d.wasteBatches.map((b) => b.id), () => true);
+        d.supplierInvoices.unshift({ id: `SINV-${pad(nextNum(d.supplierInvoices.map((x) => x.id), () => true), 3)}`, supplierId, invoiceNo, date: new Date().toISOString(), material: cat === "EWASTE" ? "De-hazarded e-waste parts" : "rPET fabric", kg, amount: kg * (cat === "EWASTE" ? 220 : 180) });
+        d.wasteBatches.unshift({
+          id: `WB-${new Date().getFullYear()}-${pad(n, 4)}`, intakeDate: new Date().toISOString(), sourcePickupIds: [], mix: { [cat]: kg },
+          partnerKg: kg, hubKg: kg, status: "Ready for production", inboundSource: "Registered recycler purchase",
+          contamination: 0, sortYield: 100, residueKg: 0, residueRevenue: 0, recyclerInvoice: invoiceNo, supplierId,
+        });
+      });
+      return true;
     },
 
     markNotifsRead(role) {
@@ -599,4 +734,4 @@ export function useWastree(): WastreeStore {
   return ctx;
 }
 
-export const RATE_KEYS = WASTE_CATS.map((c) => c.key);
+export const RATE_KEYS = RATE_ROWS.map((r) => r.key);

@@ -42,7 +42,7 @@ export function TPDashboard() {
   const survival = planted.length ? ((planted.length - dead) / planted.length) * 100 : 100;
   return (
     <div>
-      <PageTitle title={partner.org} sub="Field dashboard — plant, update, get verified, get paid." />
+      <PageTitle title={partner.org} sub="Field dashboard, plant, update, get verified, get paid." />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         <StatCard label="Allocated to you" value={trees.length} icon={TreeDeciduous} />
         <StatCard label="Planted" value={planted.length} tone="leaf" />
@@ -70,7 +70,7 @@ export function TPAssignments() {
   const submit = () => {
     if (!sel || !gps || !photo) { toast.error("Capture a geo-tagged photo first"); return; }
     recordPlanting(sel.id, { photo, officer, gps, date: new Date(date).toISOString() });
-    toast.success(`${sel.id} reported as planted — sent to Wastree for verification`);
+    toast.success(`${sel.id} reported as planted, sent to Wastree for verification`);
     setSel(null); setPhoto(null);
   };
   return (
@@ -81,7 +81,7 @@ export function TPAssignments() {
           {list.map((t) => { const st = s.sites.find((x) => x.id === t.siteId); const due = new Date(t.allocatedAt); due.setDate(due.getDate() + 14); return (
             <div key={t.id} data-testid={`assignment-${t.id}`} className="flex flex-wrap items-center gap-3 rounded-2xl border border-forest/10 bg-white p-4 shadow-warm">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-leaf-soft text-forest"><Sprout size={20} /></span>
-              <div className="min-w-0 flex-1"><IdLink id={t.id} /><p className="text-sm font-bold text-forest">{t.species} • {st?.name}</p><p className="text-xs text-muted-foreground">Funded by <IdLink id={t.orderId} /> • due {fmtDate(due)}{t.replacementOf && <> • <b className="text-terracotta">Replacement for {t.replacementOf}</b></>}</p></div>
+              <div className="min-w-0 flex-1"><IdLink id={t.id} /><p className="text-sm font-bold text-forest">{t.species} • {st?.name} • ₹{t.tier} tier</p><p className="text-xs text-muted-foreground">Funded by <IdLink id={t.orderId} /> • due {fmtDate(due)}{t.replacementOf && <> • <b className="text-terracotta">Replacement for {t.replacementOf}</b></>}</p></div>
               <Button className="h-11 rounded-full bg-forest px-5" onClick={() => { setSel(t); setPhoto(null); }} data-testid={`record-planting-${t.id}`}>Record planting</Button>
             </div>); })}
         </div>)}
@@ -117,7 +117,7 @@ export function TPUpdates() {
   const submit = () => {
     if (!sel) return;
     recordCheck(sel.t.id, sel.stage, { photo: TREE_PHOTOS[2], heightCm: Number(height) || 0, health, notes: notes || "Routine check" });
-    toast.success(health === "Dead" ? `Dead tree recorded — replacement task created for ${sel.t.id}` : `${sel.stage} check saved for ${sel.t.id}`);
+    toast.success(health === "Dead" ? `Dead tree recorded, replacement task created for ${sel.t.id}` : `${sel.stage} check saved for ${sel.t.id}`);
     setSel(null); setNotes(""); setHealth("Healthy");
   };
   return (
@@ -128,7 +128,7 @@ export function TPUpdates() {
         <TabsContent value="due" className="mt-3 space-y-2">
           {due.map(({ t, c }) => { const od = new Date(c.dueDate).getTime() < now(); return (
             <div key={t.id + c.stage} className="flex flex-wrap items-center gap-3 rounded-2xl border border-forest/10 bg-white p-3.5 shadow-warm">
-              <div className="min-w-0 flex-1"><IdLink id={t.id} /><p className="text-sm font-bold text-forest">{t.species} — {c.stage} check</p><p className="text-xs text-muted-foreground">Due {fmtDate(c.dueDate)}</p></div>
+              <div className="min-w-0 flex-1"><IdLink id={t.id} /><p className="text-sm font-bold text-forest">{t.species}, {c.stage} check</p><p className="text-xs text-muted-foreground">Due {fmtDate(c.dueDate)}</p></div>
               {od && <StatusBadge status="Overdue" />}
               <Button className="rounded-full bg-forest" onClick={() => setSel({ t, stage: c.stage })} data-testid={`growth-update-${t.id}`}>Record check</Button>
             </div>); })}
@@ -183,7 +183,7 @@ export function TPPayouts() {
     <div>
       <PageTitle title="Payouts" sub="Fees are earned only on Wastree-verified records." />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <StatCard label="Planting fee" value={inr(partner.feePlanting)} sub="per verified tree" icon={IndianRupee} />
+        <StatCard label="Planting fee" value={inr(partner.feePlanting)} sub="per verified tree. Tiers: ₹149 retail, ₹299 premium B2B (3-yr care)" icon={IndianRupee} />
         <StatCard label="Growth check fee" value={inr(partner.feeCheck)} sub="per verified check" />
         <StatCard label="Earned to date" value={inr(earned)} tone="leaf" sub={`${verifiedPlantings} plantings • ${verifiedChecks} checks`} />
         <StatCard label="Outstanding" value={inr(Math.max(0, earned - paid))} tone="terracotta" />

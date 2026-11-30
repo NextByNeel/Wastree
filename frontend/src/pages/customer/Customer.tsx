@@ -98,7 +98,7 @@ export function CustomerOrders() {
             <p className="mt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">Trees funded</p>
             {o.treeIds.map((t) => { const tr = s.trees.find((x) => x.id === t); return <div key={t} className="mt-2 flex items-center justify-between"><IdLink id={t} />{tr && <VerificationBadge status={tr.verification} />}</div>; })}
             <p className="mt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">Product units</p>
-            <div className="mt-1 flex flex-wrap gap-2">{o.unitIds.map((u) => <IdLink key={u} id={u} />)}{o.unitIds.length === 0 && <span className="text-xs text-muted-foreground">Bulk item — batch tracked</span>}</div>
+            <div className="mt-1 flex flex-wrap gap-2">{o.unitIds.map((u) => <IdLink key={u} id={u} />)}{o.unitIds.length === 0 && <span className="text-xs text-muted-foreground">Bulk item, batch tracked</span>}</div>
           </div>)}
         </SheetContent>
       </Sheet>
@@ -112,7 +112,7 @@ export function CustomerForest() {
   const [cert, setCert] = useState<Tree | null>(null);
   const visible = trees;
   const markers = visible.map((t) => { const site = s.sites.find((x) => x.id === t.siteId)!; return { lat: t.gps?.lat ?? site.lat, lng: t.gps?.lng ?? site.lng, label: t.id, sub: `${t.species} • ${t.verification}`, kind: "tree" as const }; });
-  const stage = (t: Tree) => t.health === "Dead" ? "Dead — replaced" : !t.plantedDate ? "Allocated" : t.checks.filter((c) => c.doneDate).length === 0 ? "Sapling planted" : `${t.checks.filter((c) => c.doneDate).at(-1)?.stage} check done`;
+  const stage = (t: Tree) => t.health === "Dead" ? "Dead, replaced" : !t.plantedDate ? "Allocated" : t.checks.filter((c) => c.doneDate).length === 0 ? "Sapling planted" : `${t.checks.filter((c) => c.doneDate).at(-1)?.stage} check done`;
   return (
     <div>
       <PageTitle title="My Forest" sub={`${trees.length} trees funded by your purchases. Each card shows its live verification level.`} />
@@ -138,16 +138,15 @@ export function CustomerForest() {
 export function CustomerImpact() {
   const { cust, trees, kgDiv, orders, pickups } = useCustomer();
   const verified = trees.filter((t) => t.verification === "Wastree verified" || t.verification === "Independently audited").length;
-  const co2 = orders.reduce((n, o) => n + o.items.reduce((m, l) => m + l.qty * PRODUCT_MAP[l.productId].co2Kg, 0), 0);
   const given = pickups.reduce((n, p) => n + Object.values(p.weights ?? {}).reduce((a, b) => a + (b ?? 0), 0), 0);
-  const share = () => { navigator.clipboard?.writeText(`I've funded ${trees.length} trees and diverted ~${Math.round(kgDiv)} kg of waste with @Wastree — One Sale, One Tree 🌳 wastree.com`).catch(() => undefined); toast.success("Impact card text copied — share it on social media"); };
+  const share = () => { navigator.clipboard?.writeText(`I've funded ${trees.length} trees and diverted ~${Math.round(kgDiv)} kg of waste with @Wastree, A tree for every order 🌳 wastree.com`).catch(() => undefined); toast.success("Impact card text copied, share it on social media"); };
   return (
     <div>
       <PageTitle title="My Impact" sub="Personal stats from your orders and pickups." />
       <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
         <div className="grid grid-cols-2 gap-3">
           <StatCard label="Waste diverted" value={kg(kgDiv)} estimated icon={Recycle} />
-          <StatCard label="CO₂ avoided" value={kg(co2)} estimated icon={Leaf} />
+          <StatCard label="Trees funded" value={String(trees.length)} icon={Leaf} />
           <StatCard label="Trees funded" value={trees.length} icon={TreeDeciduous} tone="leaf" />
           <StatCard label="Trees verified" value={verified} icon={Award} tone="forest" />
           <StatCard label="Waste you gave us" value={kg(given)} sub="Partner-weighed at your door" />
@@ -161,7 +160,7 @@ export function CustomerImpact() {
             <p className="font-heading text-5xl font-bold">{trees.length} trees</p>
             <p className="text-sm text-sand/80">funded • <b className="text-leaf">{verified} verified</b></p>
             <p className="mt-3 text-lg font-bold">~{Math.round(kgDiv)} kg waste diverted <span className="rounded bg-white/10 px-1.5 text-[10px] uppercase tracking-wider">Estimated</span></p>
-            <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.2em] text-leaf">One Sale, One Tree • wastree.com</p>
+            <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.2em] text-leaf">A tree for every order • wastree.com</p>
           </div>
           <Button className="mt-3 w-full rounded-full bg-terracotta hover:bg-[#B04F2A]" onClick={share} data-testid="impact-share-button"><Share2 size={15} className="mr-2" />Share my impact card</Button>
         </div>

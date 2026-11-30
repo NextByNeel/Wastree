@@ -14,7 +14,7 @@ export function Logo({ dark = false, compact = false }: { dark?: boolean; compac
             Wastree
           </span>
           <span className={`block text-[9px] font-bold uppercase tracking-[0.22em] ${dark ? "text-leaf" : "text-terracotta"}`}>
-            One Sale, One Tree
+            A tree for every order
           </span>
         </span>
       )}

@@ -1,5 +1,7 @@
 // Research references, used exactly as supplied in the v2 brief (research date November 2026).
 // status: S = Sourced, SS = Secondary source, NV = Needs verification.
+import CLAIMS from "./claims.json";
+
 export type RefStatus = "S" | "SS" | "NV";
 export interface Reference { id: string; section: string; claim: string; source: string; urls: string[]; status: RefStatus; note?: string; usedOn?: string[] }
 
@@ -103,6 +105,7 @@ const USED_ON: Record<string, string[]> = {
   R29: ["Impact", "How it Works"], R30: ["Impact"], R31: ["Impact"], R32: ["Impact"], R33: ["Collection Services", "Compliance"],
   R18: ["CSR"], R19: ["CSR"], R20: ["CSR"], R21: ["CSR"], R40: ["Kabadi Point", "Funding"], R42: ["Funding"], R53: ["Business Model"],
 };
+for (const c of CLAIMS) for (const id of c.refs) USED_ON[id] = Array.from(new Set([...(USED_ON[id] ?? []), ...c.pages]));
 for (const ref of REFERENCES) ref.usedOn = USED_ON[ref.id] ?? ["Research"];
 
 export const REF_MAP: Record<string, Reference> = Object.fromEntries(REFERENCES.map((x) => [x.id, x]));

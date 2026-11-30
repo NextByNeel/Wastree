@@ -1,0 +1,90 @@
+{
+  "iteration": 2,
+  "summary": "Verified the /business-model crash fix plus the full new feature set (30-product catalogue/shop, power bank discontinuation, 9 new public pages with citations, one-tree-per-order checkout, Collection Partner lot + B2B services, Admin schemes/applications tools, and the 12-step Guided Demo). All 10 browser checks passed, including one run against the public preview URL. Backend API is template-only and unused per spec_deviations, so no backend test files were added (no API-bearing criteria exist in this front-end-only app).",
+  "passed": 10,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "User-reported runtime crash on /business-model ('Expected ref to be a function...') is fixed",
+      "name": "business-model-renders-no-crash",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "/business-model loaded with no pageerror/console error; 'Year 4-5 is a stretch case' note and a table (projection table) both visible. /business-model/slide also loaded cleanly. Screenshots: business-model-renders-no-crash-business-model-main.png, -full.png, -business-model-slide.png"
+    },
+    {
+      "criterion": "User-reported runtime crash fix, re-verified via public preview URL (ingress path)",
+      "name": "preview-url-business-model-renders",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Ran against https://tree-trace-demo--0enmc2w5.preview.emergentagent.com/business-model: 'Year 4-5 is a stretch case' note visible, zero pageerror events captured. Screenshot: preview-url-business-model-renders-preview-business-model.png"
+    },
+    {
+      "criterion": "30-product catalogue and shop (filters + Idea Bank section)",
+      "name": "shop-catalogue-30-products-and-filters",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "/shop shows >=30 distinct /product/ links; filter groups 'All waste streams', 'All categories', 'B2C and B2B' (segment) and 'Any price' all visible; 'Coming next' (Idea Bank) heading visible after scroll. Screenshots: shop-catalogue-30-products-and-filters-shop-page.png, -shop-filters-visible.png"
+    },
+    {
+      "criterion": "Product pages: pilot badge / no add-to-cart, e-waste note, tree note",
+      "name": "product-pages-pilot-ewaste-tree-notes",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "/product/plastic-sand-paver-tile shows 'Pilot / coming soon' badge and 0 Add to cart buttons. /product/keycap-pcb-coaster-frame shows data-testid=ewaste-note ('de-hazarded ... does not dismantle') and body text 'This order plants 1 tree'. Screenshots: -paver-tile-pilot-badge.png, -keycap-ewaste-note.png"
+    },
+    {
+      "criterion": "Power bank removed (P8 discontinued, no power bank in shop)",
+      "name": "power-bank-discontinued",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "/shop/P8 body text contains 'This product has been discontinued' plus a visible link mentioning Keycap/PCB/Frame; /shop listing body text contains no occurrence of 'power bank'. Screenshot: power-bank-discontinued-p8-discontinued.png"
+    },
+    {
+      "criterion": "New public pages render with citations; header nav; citation -> /research#ref-Rxx",
+      "name": "public-pages-render-with-citations",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "/how-it-works, /partners, /kabadi-point, /collection-services, /b2b, /csr, /funding, /compliance, /faq all rendered non-empty bodies. Header nav testids public-nav-shop/b2b/how-it-works/partners/impact/research all visible. /funding has a table plus 'stack' text; /compliance contains 'Planned'; /kabadi-point has a rate-card table. Clicked a [data-testid^=citation-] element and page.waitForURL matched /\\/research#ref-R\\d+/. Screenshots: -header-nav.png, -how-it-works.png, -funding-page.png, -compliance-page.png, -citation-navigated.png"
+    },
+    {
+      "criterion": "Checkout plants exactly one tree per order (customer, two different products)",
+      "name": "checkout-plants-one-tree-per-order",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Logged in via demo-role-customer, added 2 distinct products to cart (cart page confirmed 'This order plants 1 tree (one per order, not per item)'), clicked checkout-pay-button, and the confirmation dialog showed exactly 1 element with data-testid=confirmation-tree-allocated. Screenshots: -cart-before-pay.png, -order-confirmation.png"
+    },
+    {
+      "criterion": "Collection Partner lot: HDPE 30kg/2% contamination -> Accepted, QR tag, UPI paid",
+      "name": "pickup-lot-hdpe-accepted-upi-paid",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Logged in as demo-role-pickup, /pickup/lot: selected HDPE, kg=30, contamination=2%; lot-grade showed 'Accepted'; after lot-submit, lot-success and lot-qr (QR code) both visible, and UPI-paid confirmation text present on page. Screenshots: -lot-before-submit.png, -lot-success-qr.png"
+    },
+    {
+      "criterion": "B2B services: dealer subscribes a site -> invoice + handover record; gift-kit PO",
+      "name": "dealer-services-subscribe-and-giftkit-po",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Logged in as demo-role-dealer, /dealer/services: created tscheck-site-<ts>, new subscription card [data-testid^=sub-] appeared containing the site name, an invoice row and a clickable [data-testid^=handover-] record. /dealer/giftkit: filled kit-qty=25, kit-logo, clicked kit-order (uses pre-selected 3 default items) and PO placed (toast/no error). Screenshots: -subscription-created.png, -handover-record.png, -giftkit-po-placed.png"
+    },
+    {
+      "criterion": "Admin tools: /admin/schemes Seed Fund Sanctioned updates funding dashboard; /admin/applications lists Kabadi Point submission; /admin/research, /admin/kpi, /admin/incentives, /admin/catalogue render",
+      "name": "admin-schemes-applications-pages-render",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Submitted a tscheck-kabadi-<ts> application on /kabadi-point (kabadi-form-success shown). As demo-role-admin, /admin/applications 'applications' list contained that name. /admin/schemes: clicked scheme-<seedfund-id>-sanctioned; screenshot confirms 'Sanctioned/Disbursed' KPI card updated to ₹20 lakh and the Startup India Seed Fund row highlights 'Sanctioned' (dashboard and row both update on the same page). /admin/research, /admin/kpi, /admin/incentives, /admin/catalogue all rendered non-empty bodies. Screenshots: -kabadi-application-submitted.png, -admin-applications-list.png, -scheme-seed-fund-sanctioned.png, -admin-catalogue-render.png"
+    },
+    {
+      "criterion": "Guided Demo launcher lists 12 steps (Kabadi Point HDPE lot, Collection Services subscription, Seed Fund Sanctioned, research citation); none mention power bank",
+      "name": "guided-demo-lists-12-steps-no-power-bank",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Opened guided-demo-trigger on '/'; guided-demo-panel visible with exactly 12 [data-testid^=guided-demo-step-] elements. Panel text contains 'HDPE lot', 'Collection Services', 'Sanctioned' and 'research'; regex /power\\s*bank/i found 0 matches in panel text. Screenshots: -guided-demo-open.png, -guided-demo-steps-visible.png"
+    }
+  ],
+  "backend_note": "Backend FastAPI service is template-only and unused by this front-end-only prototype (data lives in localStorage key wastree_demo_state_v1, per briefing spec_deviations and SPEC.md). Backend health confirmed reachable (curl :8001 and :3000 both 200) but no backend test files were added since the acceptance_matrix has no API-bearing criteria.",
+  "carryover_note": "iteration_1.json covered an earlier, unrelated bug report (Base UI MenuGroupContext dropdown crash) and remains valid; its 5 checks (notif-role-switcher-menus-all-roles, preview-url-menus-no-error, role-switcher-navigates-and-logout, admin-notif-mark-all-read, mobile-pickup-menus-open) were left untouched/not re-run this iteration since the new briefing's acceptance_matrix did not reference them."
+}

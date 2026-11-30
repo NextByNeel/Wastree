@@ -3,7 +3,7 @@ import { PRODUCT_MAP } from "@/data/products";
 import { WASTE_CATS } from "@/data/constants";
 import { fmtMonth } from "./format";
 
-/** All dashboard totals are derived from records — never hard-coded. */
+/** All dashboard totals are derived from records, never hard-coded. */
 export function metrics(s: AppState) {
   const collected = s.pickups.filter((p) => p.weights && (p.status === "Completed" || p.status === "Dropped at hub"));
   const byCat: Record<string, number> = {};
@@ -11,7 +11,6 @@ export function metrics(s: AppState) {
   const wasteKg = Object.values(byCat).reduce((a, b) => a + b, 0);
   const productsSold = s.orders.reduce((n, o) => n + o.items.reduce((m, l) => m + l.qty, 0), 0);
   const kgDiverted = s.orders.reduce((n, o) => n + o.items.reduce((m, l) => m + l.qty * PRODUCT_MAP[l.productId].kgDiverted, 0), 0);
-  const co2 = s.orders.reduce((n, o) => n + o.items.reduce((m, l) => m + l.qty * PRODUCT_MAP[l.productId].co2Kg, 0), 0);
   const trees = s.trees;
   const allocated = trees.length;
   const planted = trees.filter((t) => t.plantedDate && t.verification !== "Rejected").length;
@@ -21,7 +20,7 @@ export function metrics(s: AppState) {
   const surviving = planted - dead;
   const b2c = s.orders.filter((o) => o.channel === "B2C").reduce((n, o) => n + o.total, 0);
   const b2b = s.orders.filter((o) => o.channel === "B2B").reduce((n, o) => n + o.total, 0);
-  return { byCat, wasteKg, productsSold, kgDiverted, co2, allocated, planted, verified, audited, dead, surviving, b2c, b2b, collected };
+  return { byCat, wasteKg, productsSold, kgDiverted, allocated, planted, verified, audited, dead, surviving, b2c, b2b, collected };
 }
 
 /** Last 6 months series: waste kg, revenue split, trees. */

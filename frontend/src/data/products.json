@@ -1,0 +1,1307 @@
+[
+ {
+  "id": "W01",
+  "slug": "terrazzo-coaster-set",
+  "name": "Terrazzo Coaster Set (4)",
+  "category": "Home & Dining",
+  "wasteStream": "HDPE",
+  "wasteInput": "HDPE/PP caps",
+  "wastePerUnit": "0.15 kg",
+  "wasteKgEst": 0.15,
+  "process": "Shred, press into terrazzo sheet, CNC cut, edge finish",
+  "machines": [
+   "Mini shredder",
+   "Sheet press"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "499",
+  "b2bPrice": "300",
+  "moq": 50,
+  "estUnitCost": "200",
+  "estGrossMargin": "55-60%",
+  "segment": "Both",
+  "feasibility": "High",
+  "marketBenchmark": {
+   "text": "Similar coasters sell at ₹350",
+   "ref": [
+    "R26"
+   ]
+  },
+  "differentiation": "Terrazzo look from caps, batch-numbered",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/abf9ceab9419451944d66bc13b4f3f16a65ced9db5b2859518a13d8cb69dc352.jpeg"
+  ],
+  "transformationSteps": [
+   "Caps, containers and hard plastic come in from Kabadi Points and collectives, weighed with a QR lot tag.",
+   "Hub sorts by polymer and colour, washes and dries the flakes.",
+   "Shred, press into terrazzo sheet, CNC cut, edge finish.",
+   "Finished as the Terrazzo Coaster Set (4), QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W02",
+  "slug": "recycled-planter-pots",
+  "name": "Recycled Planter Pots (S/M/L)",
+  "category": "Garden",
+  "wasteStream": "HDPE",
+  "wasteInput": "HDPE/PP",
+  "wastePerUnit": "0.4-1.5 kg",
+  "wasteKgEst": 0.9,
+  "process": "Shred, hand-injection or sheet-form, assemble self-watering insert",
+  "machines": [
+   "Mini shredder",
+   "Sheet press"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "449-1,199",
+  "b2bPrice": "300-800",
+  "moq": 50,
+  "estUnitCost": "180-450",
+  "estGrossMargin": "55%",
+  "segment": "Both",
+  "feasibility": "High",
+  "marketBenchmark": {
+   "text": "Pots ₹350, planter ₹1,050; self-watering insert",
+   "ref": [
+    "R26"
+   ]
+  },
+  "differentiation": "Self-watering insert",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/3d4a452461eb46d49e41ce4c5d76b84d3adf4d53e3ca20874999c3996b7ccd6f.jpeg"
+  ],
+  "transformationSteps": [
+   "Caps, containers and hard plastic come in from Kabadi Points and collectives, weighed with a QR lot tag.",
+   "Hub sorts by polymer and colour, washes and dries the flakes.",
+   "Shred, hand-injection or sheet-form, assemble self-watering insert.",
+   "Finished as the Recycled Planter Pots (S/M/L), QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W03",
+  "slug": "modular-desk-organiser",
+  "name": "Modular Desk Organiser",
+  "category": "Office",
+  "wasteStream": "HDPE",
+  "wasteInput": "HDPE sheet",
+  "wastePerUnit": "0.5 kg",
+  "wasteKgEst": 0.5,
+  "process": "Sheet press, CNC cut, modular assembly",
+  "machines": [
+   "Mini shredder",
+   "Sheet press"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "699",
+  "b2bPrice": "450",
+  "moq": 50,
+  "estUnitCost": "230",
+  "estGrossMargin": "60%",
+  "segment": "Both",
+  "feasibility": "High",
+  "marketBenchmark": {
+   "text": "Estimate; logo inlay option",
+   "ref": "Estimate"
+  },
+  "differentiation": "Logo inlay option",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/fa75cb2a84bb9d9d3ab5d15d36bc6bf7c19e5769ccc112b48435d1f5d07f9d3b.jpeg"
+  ],
+  "transformationSteps": [
+   "Caps, containers and hard plastic come in from Kabadi Points and collectives, weighed with a QR lot tag.",
+   "Hub sorts by polymer and colour, washes and dries the flakes.",
+   "Sheet press, CNC cut, modular assembly.",
+   "Finished as the Modular Desk Organiser, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W04",
+  "slug": "bottle-cap-keychain",
+  "name": "Bottle-Cap Keychain / Bag Tag",
+  "category": "Accessories",
+  "wasteStream": "HDPE",
+  "wasteInput": "Bottle caps",
+  "wastePerUnit": "0.03 kg",
+  "wasteKgEst": 0.03,
+  "process": "Shred caps, hand-injection mould, ring fit",
+  "machines": [
+   "Mini shredder",
+   "Sheet press"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "199",
+  "b2bPrice": "90",
+  "moq": 200,
+  "estUnitCost": "50",
+  "estGrossMargin": "55-75%",
+  "segment": "B2B merch",
+  "feasibility": "High",
+  "marketBenchmark": {
+   "text": "Hand injection moulder",
+   "ref": "Estimate"
+  },
+  "differentiation": "Custom shapes and colours for merch",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/4ee2380b04fc953e78b5d95a6aa1d7c5e67b306d20fdca003e65cd8f586c6d21.jpeg"
+  ],
+  "transformationSteps": [
+   "Caps, containers and hard plastic come in from Kabadi Points and collectives, weighed with a QR lot tag.",
+   "Hub sorts by polymer and colour, washes and dries the flakes.",
+   "Shred caps, hand-injection mould, ring fit.",
+   "Finished as the Bottle-Cap Keychain / Bag Tag, QC checked and given a serial or batch ID."
+  ],
+  "serialised": false,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W05",
+  "slug": "designer-wall-clock",
+  "name": "Designer Wall Clock",
+  "category": "Home Decor",
+  "wasteStream": "HDPE",
+  "wasteInput": "HDPE sheet",
+  "wastePerUnit": "0.8 kg",
+  "wasteKgEst": 0.8,
+  "process": "Sheet press, CNC cut, fit movement",
+  "machines": [
+   "Mini shredder",
+   "Sheet press"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "1,499",
+  "b2bPrice": "950",
+  "moq": 25,
+  "estUnitCost": "450",
+  "estGrossMargin": "65%",
+  "segment": "Both",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "Estimate",
+   "ref": "Estimate"
+  },
+  "differentiation": "Marbled one-of-a-kind faces",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/db2a5ed387ebb683ae5e1251dfbd424dd64c104d991e5a5c3da7708df8a35284.jpeg"
+  ],
+  "transformationSteps": [
+   "Caps, containers and hard plastic come in from Kabadi Points and collectives, weighed with a QR lot tag.",
+   "Hub sorts by polymer and colour, washes and dries the flakes.",
+   "Sheet press, CNC cut, fit movement.",
+   "Finished as the Designer Wall Clock, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W06",
+  "slug": "serving-tray",
+  "name": "Serving Tray (not for direct food)",
+  "category": "Home & Dining",
+  "wasteStream": "HDPE",
+  "wasteInput": "HDPE sheet",
+  "wastePerUnit": "0.7 kg",
+  "wasteKgEst": 0.7,
+  "process": "Sheet press, CNC cut, edge rounding",
+  "machines": [
+   "Mini shredder",
+   "Sheet press"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "999",
+  "b2bPrice": "650",
+  "moq": 25,
+  "estUnitCost": "350",
+  "estGrossMargin": "60%",
+  "segment": "Both",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "Food-contact liner only",
+   "ref": "Estimate"
+  },
+  "differentiation": "Speckled finish with food-contact liner",
+  "safetyNote": "Not for direct food contact. Use the food-contact liner supplied.",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/9ff4de9b39b91f7feef4d8150d74d17efab246689b26e7aa94578dfbf034e251.jpeg"
+  ],
+  "transformationSteps": [
+   "Caps, containers and hard plastic come in from Kabadi Points and collectives, weighed with a QR lot tag.",
+   "Hub sorts by polymer and colour, washes and dries the flakes.",
+   "Sheet press, CNC cut, edge rounding.",
+   "Finished as the Serving Tray (not for direct food), QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W07",
+  "slug": "3-seater-recycled-plastic-bench",
+  "name": "3-Seater Recycled Plastic Bench",
+  "category": "Infrastructure",
+  "wasteStream": "MLP",
+  "wasteInput": "HDPE/MLP lumber",
+  "wastePerUnit": "40-45 kg",
+  "wasteKgEst": 42.5,
+  "process": "Plastic lumber profiles, cut, bolt-assemble",
+  "machines": [
+   "Mini shredder",
+   "Extrusion (Year 2) or partner lumber mill"
+  ],
+  "inHouseOrPartner": "In-house + partner",
+  "b2cPrice": "12,000",
+  "b2bPrice": "9,500",
+  "moq": 5,
+  "estUnitCost": "6,000",
+  "estGrossMargin": "35-50%",
+  "segment": "B2B / CSR / Govt",
+  "feasibility": "High",
+  "marketBenchmark": {
+   "text": "Market ₹8,200 to ₹15,000, 40-45 kg plastic",
+   "ref": [
+    "R51",
+    "R52"
+   ]
+  },
+  "differentiation": "Rot-proof, no repainting",
+  "safetyNote": "",
+  "treeTier": "₹299 Grow Billion Trees",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/f0b52d34027ad7fa9bf5cd29901c21aec080289961f7ff416ba9fdc92446ef75.jpeg"
+  ],
+  "transformationSteps": [
+   "Multi-layer and mixed plastic arrives from bulk-generator pickups and collectives.",
+   "Sorted, washed and shredded into a mixed feedstock.",
+   "Plastic lumber profiles, cut, bolt-assemble.",
+   "Finished as the 3-Seater Recycled Plastic Bench, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W08",
+  "slug": "4-stream-segregation-bin-station",
+  "name": "4-Stream Segregation Bin Station (SWM 2026 ready)",
+  "category": "Infrastructure",
+  "wasteStream": "MLP",
+  "wasteInput": "HDPE lumber + bins",
+  "wastePerUnit": "25 kg",
+  "wasteKgEst": 25,
+  "process": "Lumber frame, four colour-coded bins, signage",
+  "machines": [
+   "Mini shredder",
+   "Extrusion (Year 2) or partner lumber mill"
+  ],
+  "inHouseOrPartner": "In-house + partner",
+  "b2cPrice": "14,000",
+  "b2bPrice": "11,000",
+  "moq": 5,
+  "estUnitCost": "6,500",
+  "estGrossMargin": "40%",
+  "segment": "B2B societies, campuses",
+  "feasibility": "High",
+  "marketBenchmark": {
+   "text": "Matches four-stream segregation",
+   "ref": [
+    "R33"
+   ]
+  },
+  "differentiation": "Matches SWM Rules 2026 four-stream segregation",
+  "safetyNote": "",
+  "treeTier": "₹299 Grow Billion Trees",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/a48d65ccbc6f285942ea3d22011f47c29f2a975e2901f15e6317f07a61ea85db.jpeg"
+  ],
+  "transformationSteps": [
+   "Multi-layer and mixed plastic arrives from bulk-generator pickups and collectives.",
+   "Sorted, washed and shredded into a mixed feedstock.",
+   "Lumber frame, four colour-coded bins, signage.",
+   "Finished as the 4-Stream Segregation Bin Station (SWM 2026 ready), QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W09",
+  "slug": "recycled-plastic-tree-guard",
+  "name": "Recycled Plastic Tree Guard",
+  "category": "Infrastructure",
+  "wasteStream": "MLP",
+  "wasteInput": "HDPE/PP lumber",
+  "wastePerUnit": "8-10 kg",
+  "wasteKgEst": 9,
+  "process": "Lumber slats, cut, rivet",
+  "machines": [
+   "Mini shredder",
+   "Extrusion (Year 2) or partner lumber mill"
+  ],
+  "inHouseOrPartner": "In-house + partner",
+  "b2cPrice": "1,200",
+  "b2bPrice": "900",
+  "moq": 50,
+  "estUnitCost": "550",
+  "estGrossMargin": "40%",
+  "segment": "Own plantations, CSR, municipal",
+  "feasibility": "High",
+  "marketBenchmark": {
+   "text": "Closes the loop: used in Wastree plantations",
+   "ref": "Estimate"
+  },
+  "differentiation": "Closes the loop: used in Wastree plantations",
+  "safetyNote": "",
+  "treeTier": "₹299 Grow Billion Trees",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/8559ac6a7ff23bf260c6b320ec775b968e4b6fbcb160632e56d843fcad77c6d6.jpeg"
+  ],
+  "transformationSteps": [
+   "Multi-layer and mixed plastic arrives from bulk-generator pickups and collectives.",
+   "Sorted, washed and shredded into a mixed feedstock.",
+   "Lumber slats, cut, rivet.",
+   "Finished as the Recycled Plastic Tree Guard, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W10",
+  "slug": "raised-garden-bed-kit",
+  "name": "Raised Garden Bed / Plank Kit",
+  "category": "Garden",
+  "wasteStream": "MLP",
+  "wasteInput": "HDPE/MLP",
+  "wastePerUnit": "30 kg",
+  "wasteKgEst": 30,
+  "process": "Plank profiles, cut, flat-pack",
+  "machines": [
+   "Mini shredder",
+   "Extrusion (Year 2) or partner lumber mill"
+  ],
+  "inHouseOrPartner": "In-house + partner",
+  "b2cPrice": "4,500",
+  "b2bPrice": "3,500",
+  "moq": 10,
+  "estUnitCost": "2,200",
+  "estGrossMargin": "40%",
+  "segment": "Both",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "Rot-proof terrace kits",
+   "ref": "Estimate"
+  },
+  "differentiation": "Rot-proof terrace kits",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/f4d8369c77dae2c836fe17cdb54cfe1969b2f9f5c94efffa6660b18086d92ebe.jpeg"
+  ],
+  "transformationSteps": [
+   "Multi-layer and mixed plastic arrives from bulk-generator pickups and collectives.",
+   "Sorted, washed and shredded into a mixed feedstock.",
+   "Plank profiles, cut, flat-pack.",
+   "Finished as the Raised Garden Bed / Plank Kit, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W11",
+  "slug": "plastic-sand-paver-tile",
+  "name": "Plastic-Sand Paver Tile (R&D, coming soon)",
+  "category": "Construction",
+  "wasteStream": "MLP",
+  "wasteInput": "Mixed plastic",
+  "wastePerUnit": "1-1.5 kg",
+  "wasteKgEst": 1.25,
+  "process": "Melt-mix with sand, mould (R&D)",
+  "machines": [
+   "Mini shredder",
+   "Extrusion (Year 2) or partner lumber mill"
+  ],
+  "inHouseOrPartner": "In-house + partner",
+  "b2cPrice": "-",
+  "b2bPrice": "60-90/tile",
+  "moq": 1000,
+  "estUnitCost": "35",
+  "estGrossMargin": "35%",
+  "segment": "B2B",
+  "feasibility": "Phase-gated",
+  "marketBenchmark": {
+   "text": "Only after load testing; show \"Pilot\" badge",
+   "ref": "Estimate"
+  },
+  "differentiation": "Only sold after load testing",
+  "safetyNote": "Pilot only: not sold until load testing is complete.",
+  "treeTier": "₹299 Grow Billion Trees",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/d18e7b8d78d788a5d3ff973f2a8feec839a52cd2cb87d3f9d9313d1fafd7b890.jpeg"
+  ],
+  "transformationSteps": [
+   "Multi-layer and mixed plastic arrives from bulk-generator pickups and collectives.",
+   "Sorted, washed and shredded into a mixed feedstock.",
+   "Melt-mix with sand, mould (R&D).",
+   "Finished as the Plastic-Sand Paver Tile (R&D, coming soon), QC checked and given a serial or batch ID."
+  ],
+  "serialised": false,
+  "buyable": false,
+  "b2bOnly": false,
+  "pilot": true
+ },
+ {
+  "id": "W12",
+  "slug": "signage-wayfinding-board",
+  "name": "Signage & Wayfinding Board",
+  "category": "Infrastructure",
+  "wasteStream": "HDPE",
+  "wasteInput": "HDPE sheet",
+  "wastePerUnit": "3 kg",
+  "wasteKgEst": 3,
+  "process": "Sheet press, CNC cut and engrave",
+  "machines": [
+   "Mini shredder",
+   "Sheet press"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "2,500",
+  "b2bPrice": "1,800",
+  "moq": 10,
+  "estUnitCost": "900",
+  "estGrossMargin": "50%",
+  "segment": "B2B developers, parks",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "CNC-cut, UV-stable",
+   "ref": "Estimate"
+  },
+  "differentiation": "CNC-cut, UV-stable",
+  "safetyNote": "",
+  "treeTier": "₹299 Grow Billion Trees",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/0b9e218e2baba14ba05c705002b7497dc02c346f4aac221b6295138f3a1033a9.jpeg"
+  ],
+  "transformationSteps": [
+   "Caps, containers and hard plastic come in from Kabadi Points and collectives, weighed with a QR lot tag.",
+   "Hub sorts by polymer and colour, washes and dries the flakes.",
+   "Sheet press, CNC cut and engrave.",
+   "Finished as the Signage & Wayfinding Board, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W13",
+  "slug": "kids-bench-stool",
+  "name": "Kids' Bench / Stool",
+  "category": "Kids & Education",
+  "wasteStream": "HDPE",
+  "wasteInput": "HDPE",
+  "wastePerUnit": "12 kg",
+  "wasteKgEst": 12,
+  "process": "Sheet press, CNC cut, rounded edges",
+  "machines": [
+   "Mini shredder",
+   "Sheet press"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "3,499",
+  "b2bPrice": "2,800",
+  "moq": 10,
+  "estUnitCost": "1,500",
+  "estGrossMargin": "50%",
+  "segment": "Schools via CSR",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "Pre-school recycled bench ₹3,599 on IndiaMART (Estimate, add URL)",
+   "ref": "Estimate"
+  },
+  "differentiation": "Rounded, splinter-free",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/d0582b28293fc34aab90b9cc1b40db8c39c07c118eb86fa9d62aa1d9a13fa90e.jpeg"
+  ],
+  "transformationSteps": [
+   "Caps, containers and hard plastic come in from Kabadi Points and collectives, weighed with a QR lot tag.",
+   "Hub sorts by polymer and colour, washes and dries the flakes.",
+   "Sheet press, CNC cut, rounded edges.",
+   "Finished as the Kids' Bench / Stool, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W14",
+  "slug": "corporate-gift-kit",
+  "name": "Corporate Gift Kit (3-5 items)",
+  "category": "Corporate Gifting",
+  "wasteStream": "MLP",
+  "wasteInput": "Mixed",
+  "wastePerUnit": "0.5-1.5 kg",
+  "wasteKgEst": 1.0,
+  "process": "Curate 3-5 items, logo, recycled-board box",
+  "machines": [
+   "Mini shredder",
+   "Extrusion (Year 2) or partner lumber mill"
+  ],
+  "inHouseOrPartner": "In-house + partner",
+  "b2cPrice": "1,500-3,500",
+  "b2bPrice": "1,200-2,800",
+  "moq": 25,
+  "estUnitCost": "700-1,500",
+  "estGrossMargin": "45-50%",
+  "segment": "B2B",
+  "feasibility": "Very high",
+  "marketBenchmark": {
+   "text": "Tracked tree per kit + impact card",
+   "ref": "Estimate"
+  },
+  "differentiation": "Tracked tree per kit + impact card",
+  "safetyNote": "",
+  "treeTier": "₹299 Grow Billion Trees",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/b61c6c465532ce46ff1292fa74b4efca77e1713f8bacfe08044e7c72915722a3.jpeg"
+  ],
+  "transformationSteps": [
+   "Multi-layer and mixed plastic arrives from bulk-generator pickups and collectives.",
+   "Sorted, washed and shredded into a mixed feedstock.",
+   "Curate 3-5 items, logo, recycled-board box.",
+   "Finished as the Corporate Gift Kit (3-5 items), QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W15",
+  "slug": "handwoven-tote-laptop-sleeve",
+  "name": "Handwoven Tote / Laptop Sleeve",
+  "category": "Fashion",
+  "wasteStream": "MLP",
+  "wasteInput": "LDPE/MLP bags (artisan partner)",
+  "wastePerUnit": "0.3 kg",
+  "wasteKgEst": 0.3,
+  "process": "Cut into strips, spin, handloom weave, stitch",
+  "machines": [
+   "Mini shredder",
+   "Extrusion (Year 2) or partner lumber mill"
+  ],
+  "inHouseOrPartner": "In-house + partner",
+  "b2cPrice": "1,299",
+  "b2bPrice": "950",
+  "moq": 50,
+  "estUnitCost": "600",
+  "estGrossMargin": "50%",
+  "segment": "Both",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "EcoKaari bags from ₹1,200",
+   "ref": [
+    "R25"
+   ]
+  },
+  "differentiation": "Handwoven by artisan partners",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/2de3e093419ea81bf899296eab140aeccb76ddf125bc91e7fa2b8640c43ec23c.jpeg"
+  ],
+  "transformationSteps": [
+   "Multi-layer and mixed plastic arrives from bulk-generator pickups and collectives.",
+   "Sorted, washed and shredded into a mixed feedstock.",
+   "Cut into strips, spin, handloom weave, stitch.",
+   "Finished as the Handwoven Tote / Laptop Sleeve, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W16",
+  "slug": "rpet-tote-notebook-cover",
+  "name": "rPET Tote / Notebook Cover",
+  "category": "Accessories",
+  "wasteStream": "PET",
+  "wasteInput": "PET via rPET fabric mill",
+  "wastePerUnit": "Bottle count shown only after supplier certificate",
+  "wasteKgEst": 0.2,
+  "process": "rPET fabric from mill, cut and stitch",
+  "machines": [
+   "Partner rPET mill",
+   "Industrial sewing machines"
+  ],
+  "inHouseOrPartner": "Partner",
+  "b2cPrice": "599",
+  "b2bPrice": "350",
+  "moq": 100,
+  "estUnitCost": "280",
+  "estGrossMargin": "50%",
+  "segment": "Both",
+  "feasibility": "High",
+  "marketBenchmark": {
+   "text": "Basic rPET totes ₹149-349, wholesale ₹44-98",
+   "ref": [
+    "R23",
+    "R24"
+   ]
+  },
+  "differentiation": "Bottle count published only with supplier certificate",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/43c84fece055c6be76f108edf53003ebc41539c8cd34b21a9b4b00d3039e5968.jpeg"
+  ],
+  "transformationSteps": [
+   "Clean, capless PET bottles are bought at the posted rate.",
+   "Bales go to an rPET fabric mill (registered recycler).",
+   "rPET fabric from mill, cut and stitch.",
+   "Finished as the rPET Tote / Notebook Cover, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W17",
+  "slug": "bar-bottle-glass-tumblers",
+  "name": "Bar-Bottle Glass Tumblers (4)",
+  "category": "Home & Dining",
+  "wasteStream": "GLASS",
+  "wasteInput": "Wine/liquor bottles",
+  "wastePerUnit": "4 bottles",
+  "wasteKgEst": 2.0,
+  "process": "Score, separate, grind and polish rims",
+  "machines": [
+   "Glass cutter",
+   "Grinding and polishing kit"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "1,199",
+  "b2bPrice": "800",
+  "moq": 25,
+  "estUnitCost": "450",
+  "estGrossMargin": "60%",
+  "segment": "Both, hotels, bars",
+  "feasibility": "High",
+  "marketBenchmark": {
+   "text": "Edge and food-safety QC",
+   "ref": "Estimate"
+  },
+  "differentiation": "Hotels get tumblers from their own bottles",
+  "safetyNote": "Edges ground and food-safety checked.",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/25dbf02cde959ccf633174efe45241afbd72d7b3e14086a1157d7bd5f003132c.jpeg"
+  ],
+  "transformationSteps": [
+   "Bar-grade wine and liquor bottles come from hotels, bars and collectors.",
+   "Labels soaked off, bottles graded by colour and wall thickness.",
+   "Score, separate, grind and polish rims.",
+   "Finished as the Bar-Bottle Glass Tumblers (4), QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W18",
+  "slug": "bottle-lamp-candle-holder",
+  "name": "Bottle Lamp / Candle Holder",
+  "category": "Home Decor",
+  "wasteStream": "GLASS",
+  "wasteInput": "Glass bottle",
+  "wastePerUnit": "1 bottle",
+  "wasteKgEst": 0.5,
+  "process": "Cut, polish, fit BIS-registered LED kit",
+  "machines": [
+   "Glass cutter",
+   "Grinding and polishing kit"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "1,499",
+  "b2bPrice": "1,000",
+  "moq": 20,
+  "estUnitCost": "500",
+  "estGrossMargin": "65%",
+  "segment": "Both",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "BIS-registered LED kit only",
+   "ref": "Estimate"
+  },
+  "differentiation": "BIS-registered LED kit only",
+  "safetyNote": "Uses only BIS-registered LED kits.",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/2f31b9fcb1f42548cefb2b3aa4dc9ee772c8ce43ec72ef0d8f61b1bac32e00be.jpeg"
+  ],
+  "transformationSteps": [
+   "Bar-grade wine and liquor bottles come from hotels, bars and collectors.",
+   "Labels soaked off, bottles graded by colour and wall thickness.",
+   "Cut, polish, fit BIS-registered LED kit.",
+   "Finished as the Bottle Lamp / Candle Holder, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W19",
+  "slug": "recycled-paper-notebook-seed-card",
+  "name": "Recycled Paper Notebook + Seed Paper Card",
+  "category": "Stationery",
+  "wasteStream": "PAPER",
+  "wasteInput": "Office paper",
+  "wastePerUnit": "0.2 kg",
+  "wasteKgEst": 0.2,
+  "process": "Pulp, form sheets, dry, bind",
+  "machines": [
+   "Pulping vat",
+   "Sheet former"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "249",
+  "b2bPrice": "150",
+  "moq": 100,
+  "estUnitCost": "90",
+  "estGrossMargin": "60%",
+  "segment": "Both, IT parks",
+  "feasibility": "High",
+  "marketBenchmark": {
+   "text": "\"Your paper, your notebook\" closed loop",
+   "ref": "Estimate"
+  },
+  "differentiation": "\"Your paper, your notebook\" closed loop",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/8ce9e5e54c8e698ecf5c69d3fc8f32db556f046d78899e251a8bd1a16a3e713b.jpeg"
+  ],
+  "transformationSteps": [
+   "Office paper and cardboard from IT parks and societies, kept separate per client.",
+   "Graded, de-stapled and pulped.",
+   "Pulp, form sheets, dry, bind.",
+   "Finished as the Recycled Paper Notebook + Seed Paper Card, QC checked and given a serial or batch ID."
+  ],
+  "serialised": false,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W20",
+  "slug": "recycled-board-gift-box",
+  "name": "Recycled-Board Gift Box",
+  "category": "Packaging",
+  "wasteStream": "PAPER",
+  "wasteInput": "Paper/cardboard",
+  "wastePerUnit": "0.1-0.3 kg",
+  "wasteKgEst": 0.2,
+  "process": "Pulp board, die-cut, fold",
+  "machines": [
+   "Pulping vat",
+   "Sheet former"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "-",
+  "b2bPrice": "40-120",
+  "moq": 500,
+  "estUnitCost": "30-70",
+  "estGrossMargin": "30-40%",
+  "segment": "B2B + own packaging",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "Cuts Wastree packaging COGS",
+   "ref": "Estimate"
+  },
+  "differentiation": "Cuts Wastree packaging COGS",
+  "safetyNote": "",
+  "treeTier": "₹299 Grow Billion Trees",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/8ce9e5e54c8e698ecf5c69d3fc8f32db556f046d78899e251a8bd1a16a3e713b.jpeg"
+  ],
+  "transformationSteps": [
+   "Office paper and cardboard from IT parks and societies, kept separate per client.",
+   "Graded, de-stapled and pulped.",
+   "Pulp board, die-cut, fold.",
+   "Finished as the Recycled-Board Gift Box, QC checked and given a serial or batch ID."
+  ],
+  "serialised": false,
+  "buyable": false,
+  "b2bOnly": true,
+  "pilot": false
+ },
+ {
+  "id": "W21",
+  "slug": "cast-aluminium-award",
+  "name": "Cast Aluminium Award / Trophy",
+  "category": "Corporate Gifting",
+  "wasteStream": "METAL",
+  "wasteInput": "Aluminium cans",
+  "wastePerUnit": "0.5 kg",
+  "wasteKgEst": 0.5,
+  "process": "Melt and sand-cast at partner foundry, finish",
+  "machines": [
+   "Outsourced foundry"
+  ],
+  "inHouseOrPartner": "Partner",
+  "b2cPrice": "2,499",
+  "b2bPrice": "1,800",
+  "moq": 10,
+  "estUnitCost": "800",
+  "estGrossMargin": "55%",
+  "segment": "B2B",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "Casting outsourced",
+   "ref": "Estimate"
+  },
+  "differentiation": "Cast from collected cans",
+  "safetyNote": "",
+  "treeTier": "₹299 Grow Billion Trees",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/abfd852ad043a0d8febce29f09885b2e842e44b4b551649b362381ff252c5e5f.jpeg"
+  ],
+  "transformationSteps": [
+   "Aluminium cans bought clean and crushed.",
+   "Sorted from steel, baled and sent for casting.",
+   "Melt and sand-cast at partner foundry, finish.",
+   "Finished as the Cast Aluminium Award / Trophy, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W22",
+  "slug": "upcycled-tyre-ottoman",
+  "name": "Upcycled Tyre Ottoman",
+  "category": "Furniture",
+  "wasteStream": "TYRES",
+  "wasteInput": "Car tyre + textile offcuts",
+  "wastePerUnit": "1 tyre",
+  "wasteKgEst": 7.0,
+  "process": "Clean tyre, wrap rope or textile, fit top",
+  "machines": [
+   "Hand tools",
+   "Industrial sewing machines"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "3,499",
+  "b2bPrice": "2,800",
+  "moq": 10,
+  "estUnitCost": "1,400",
+  "estGrossMargin": "55%",
+  "segment": "Both, cafés",
+  "feasibility": "Medium-High",
+  "marketBenchmark": {
+   "text": "Retail ₹1,999 to ₹7,900; wholesale ₹975",
+   "ref": [
+    "R27"
+   ]
+  },
+  "differentiation": "Textile offcut upholstery",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/18cbc01c22e46bd5eafb79ef14d775b6c4176f1081c5b9f45528fd4b7192b7b8.jpeg"
+  ],
+  "transformationSteps": [
+   "Used car tyres from tyre shops and collectors (no pyrolysis).",
+   "Washed, inspected for steel exposure, sized.",
+   "Clean tyre, wrap rope or textile, fit top.",
+   "Finished as the Upcycled Tyre Ottoman, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W23",
+  "slug": "tyre-planter-play-element",
+  "name": "Tyre Planter / Play Element",
+  "category": "Garden / Kids",
+  "wasteStream": "TYRES",
+  "wasteInput": "Tyre",
+  "wastePerUnit": "1 tyre",
+  "wasteKgEst": 7.0,
+  "process": "Clean, cut, paint with non-toxic paint",
+  "machines": [
+   "Hand tools",
+   "Industrial sewing machines"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "1,200",
+  "b2bPrice": "900",
+  "moq": 20,
+  "estUnitCost": "450",
+  "estGrossMargin": "50%",
+  "segment": "CSR schools",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "Playground kits",
+   "ref": "Estimate"
+  },
+  "differentiation": "Playground kits for schools",
+  "safetyNote": "Non-toxic paint; no exposed steel.",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/18cbc01c22e46bd5eafb79ef14d775b6c4176f1081c5b9f45528fd4b7192b7b8.jpeg"
+  ],
+  "transformationSteps": [
+   "Used car tyres from tyre shops and collectors (no pyrolysis).",
+   "Washed, inspected for steel exposure, sized.",
+   "Clean, cut, paint with non-toxic paint.",
+   "Finished as the Tyre Planter / Play Element, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W24",
+  "slug": "patchwork-cushion-cover",
+  "name": "Patchwork Cushion Cover",
+  "category": "Home Decor",
+  "wasteStream": "TEXTILES",
+  "wasteInput": "Garment offcuts",
+  "wastePerUnit": "0.3 kg",
+  "wasteKgEst": 0.3,
+  "process": "Sort offcuts, patch, stitch (SHG partner)",
+  "machines": [
+   "Industrial sewing machines",
+   "Cutting table"
+  ],
+  "inHouseOrPartner": "Artisan partner",
+  "b2cPrice": "699",
+  "b2bPrice": "450",
+  "moq": 50,
+  "estUnitCost": "250",
+  "estGrossMargin": "60%",
+  "segment": "Both",
+  "feasibility": "High",
+  "marketBenchmark": {
+   "text": "SHG-made, batch-numbered",
+   "ref": "Estimate"
+  },
+  "differentiation": "SHG-made, batch-numbered",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/6c98fe4ea110d7223215babac187e5e9315aaabb167c05773f73608cec851e8b.jpeg"
+  ],
+  "transformationSteps": [
+   "Garment offcuts and hotel linen from units and take-back drives.",
+   "Sorted by fibre and colour, washed.",
+   "Sort offcuts, patch, stitch (SHG partner).",
+   "Finished as the Patchwork Cushion Cover, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W25",
+  "slug": "rag-rug-door-mat",
+  "name": "Rag Rug / Door Mat",
+  "category": "Home Decor",
+  "wasteStream": "TEXTILES",
+  "wasteInput": "Textile waste, hotel linen",
+  "wastePerUnit": "0.8 kg",
+  "wasteKgEst": 0.8,
+  "process": "Strip, braid, stitch",
+  "machines": [
+   "Industrial sewing machines",
+   "Cutting table"
+  ],
+  "inHouseOrPartner": "Artisan partner",
+  "b2cPrice": "599",
+  "b2bPrice": "400",
+  "moq": 50,
+  "estUnitCost": "220",
+  "estGrossMargin": "60%",
+  "segment": "Both, hotels",
+  "feasibility": "High",
+  "marketBenchmark": {
+   "text": "Hotel linen take-back",
+   "ref": "Estimate"
+  },
+  "differentiation": "Hotel linen take-back",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/847db8fd71bc7d7189eadd884fb92dbb820e146643723187b14c34611d9bf8d1.jpeg"
+  ],
+  "transformationSteps": [
+   "Garment offcuts and hotel linen from units and take-back drives.",
+   "Sorted by fibre and colour, washed.",
+   "Strip, braid, stitch.",
+   "Finished as the Rag Rug / Door Mat, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W26",
+  "slug": "pet-bed",
+  "name": "Pet Bed",
+  "category": "Pets",
+  "wasteStream": "TEXTILES",
+  "wasteInput": "Textile offcuts",
+  "wastePerUnit": "1.5 kg",
+  "wasteKgEst": 1.5,
+  "process": "Offcut fill, stitch washable cover",
+  "machines": [
+   "Industrial sewing machines",
+   "Cutting table"
+  ],
+  "inHouseOrPartner": "Artisan partner",
+  "b2cPrice": "1,499",
+  "b2bPrice": "1,100",
+  "moq": 20,
+  "estUnitCost": "600",
+  "estGrossMargin": "55%",
+  "segment": "B2C",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "Washable cover",
+   "ref": "Estimate"
+  },
+  "differentiation": "Washable cover",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/a357f5c411ed916c5c664505ece5891b8fa0df9cf0a13abca2192dde02cdcb07.jpeg"
+  ],
+  "transformationSteps": [
+   "Garment offcuts and hotel linen from units and take-back drives.",
+   "Sorted by fibre and colour, washed.",
+   "Offcut fill, stitch washable cover.",
+   "Finished as the Pet Bed, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W27",
+  "slug": "pallet-coffee-table-shelf",
+  "name": "Pallet Coffee Table / Shelf",
+  "category": "Furniture",
+  "wasteStream": "WOOD",
+  "wasteInput": "Wood pallets",
+  "wastePerUnit": "1-2 pallets",
+  "wasteKgEst": 25,
+  "process": "De-nail, sand, treat, assemble",
+  "machines": [
+   "Hand and power tools"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "4,500-8,000",
+  "b2bPrice": "3,500-6,000",
+  "moq": 5,
+  "estUnitCost": "2,000-3,000",
+  "estGrossMargin": "45-55%",
+  "segment": "Cafés, offices",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "Bhiwandi warehouses as source",
+   "ref": "Estimate"
+  },
+  "differentiation": "Sourced from Bhiwandi warehouses",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/6614300fa9ff4aecb9eafe66bdd606b1a6eed82c993b142337d14ea911ce9506.jpeg"
+  ],
+  "transformationSteps": [
+   "Discarded pallets from Bhiwandi warehouses.",
+   "De-nailed, sanded and treated against pests.",
+   "De-nail, sand, treat, assemble.",
+   "Finished as the Pallet Coffee Table / Shelf, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W28",
+  "slug": "pallet-vertical-garden",
+  "name": "Pallet Vertical Garden",
+  "category": "Garden",
+  "wasteStream": "WOOD",
+  "wasteInput": "Wood pallet + HDPE liner",
+  "wastePerUnit": "1 pallet",
+  "wasteKgEst": 15,
+  "process": "De-nail, sand, treat, fit HDPE liner",
+  "machines": [
+   "Hand and power tools"
+  ],
+  "inHouseOrPartner": "In-house",
+  "b2cPrice": "2,499",
+  "b2bPrice": "1,900",
+  "moq": 10,
+  "estUnitCost": "1,000",
+  "estGrossMargin": "50%",
+  "segment": "Both",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "Estimate",
+   "ref": "Estimate"
+  },
+  "differentiation": "HDPE liner from our own sheet",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/3d4a452461eb46d49e41ce4c5d76b84d3adf4d53e3ca20874999c3996b7ccd6f.jpeg"
+  ],
+  "transformationSteps": [
+   "Discarded pallets from Bhiwandi warehouses.",
+   "De-nailed, sanded and treated against pests.",
+   "De-nail, sand, treat, fit HDPE liner.",
+   "Finished as the Pallet Vertical Garden, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W29",
+  "slug": "keycap-pcb-coaster-frame",
+  "name": "Keycap / PCB Coaster or Frame",
+  "category": "Tech Gifting",
+  "wasteStream": "EWASTE",
+  "wasteInput": "De-hazarded e-waste parts from registered recycler",
+  "wastePerUnit": "0.1 kg",
+  "wasteKgEst": 0.1,
+  "process": "Clean parts, resin-set or frame",
+  "machines": [
+   "Resin casting kit",
+   "Frame jigs"
+  ],
+  "inHouseOrPartner": "In-house (parts from registered recycler)",
+  "b2cPrice": "799",
+  "b2bPrice": "550",
+  "moq": 25,
+  "estUnitCost": "300",
+  "estGrossMargin": "55%",
+  "segment": "IT companies",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "Compliance paperwork included",
+   "ref": "Estimate"
+  },
+  "differentiation": "Compliance paperwork included",
+  "safetyNote": "Made only from de-hazarded parts bought with a registered recycler's invoice.",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/e2510ca6b77565f63843dcd6e982b608a1d00e29f6b85041ff986f660693ac97.jpeg"
+  ],
+  "transformationSteps": [
+   "De-hazarded keycaps and PCBs bought with invoices from a registered recycler. Wastree does not dismantle e-waste.",
+   "Parts are checked against the recycler invoice, cleaned and graded.",
+   "Clean parts, resin-set or frame.",
+   "Finished as the Keycap / PCB Coaster or Frame, QC checked and given a serial or batch ID."
+  ],
+  "serialised": true,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ },
+ {
+  "id": "W30",
+  "slug": "temple-flower-incense-cones",
+  "name": "Temple-Flower Incense Cones",
+  "category": "Wellness",
+  "wasteStream": "FLOWERS",
+  "wasteInput": "Temple flowers",
+  "wastePerUnit": "0.2 kg flowers",
+  "wasteKgEst": 0.2,
+  "process": "Dry, grind, bind with natural binder, mould",
+  "machines": [
+   "Grinder",
+   "Cone moulds"
+  ],
+  "inHouseOrPartner": "Artisan partner",
+  "b2cPrice": "299",
+  "b2bPrice": "180",
+  "moq": 100,
+  "estUnitCost": "110",
+  "estGrossMargin": "55%",
+  "segment": "Temples, gifting",
+  "feasibility": "Medium",
+  "marketBenchmark": {
+   "text": "Phool benchmark: revenue ₹77.2 crore FY25; avoid head-on D2C competition",
+   "ref": [
+    "R53"
+   ]
+  },
+  "differentiation": "Focus on temples and gifting, not head-on D2C",
+  "safetyNote": "",
+  "treeTier": "₹149 SankalpTaru",
+  "images": [
+   "https://static.prod-images.emergentagent.com/jobs/758e7484-68df-4149-ab91-ef90b6f5132a/images/b531ef791707a4a27d0f2b0187587e45dc8a9893aefda620fb16118d043fa2e2.jpeg"
+  ],
+  "transformationSteps": [
+   "Used temple flowers collected from partner temples.",
+   "Petals separated, dried in shade.",
+   "Dry, grind, bind with natural binder, mould.",
+   "Finished as the Temple-Flower Incense Cones, QC checked and given a serial or batch ID."
+  ],
+  "serialised": false,
+  "buyable": true,
+  "b2bOnly": false,
+  "pilot": false
+ }
+]

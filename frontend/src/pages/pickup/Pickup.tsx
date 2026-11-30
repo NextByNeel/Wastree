@@ -4,6 +4,7 @@ import { BadgeCheck, Camera, CheckCircle2, Flame, MapPin, Medal, Navigation, Pho
 import { toast } from "sonner";
 import { useWastree } from "@/store/store";
 import { HUB, WASTE_CAT_MAP, WASTE_CATS } from "@/data/constants";
+import { catRate, gradeFor, RATE_ROWS } from "@/data/ratecard";
 import type { PickupRequest, WasteCatKey } from "@/data/types";
 import { ARTISAN_PHOTOS } from "@/data/seed";
 import { fmtDate, fmtDateTime, inr, kg } from "@/lib/format";
@@ -39,8 +40,9 @@ function PickupFlow({ p, onClose }: { p: PickupRequest; onClose: () => void }) {
   const [w, setW] = useState<Partial<Record<WasteCatKey, string>>>(() => Object.fromEntries(p.categories.map((c) => [c, ""])));
   const [photo, setPhoto] = useState<string | null>(null);
   const [otp, setOtp] = useState("");
+  const [cont, setCont] = useState("2");
   const idx = photo && p.status === "Weighed" ? 5 : stepIdx(p);
-  const est = Object.entries(w).reduce((n, [k, v]) => n + (Number(v) || 0) * (s.rateCard[k] ?? 0), 0);
+  const est = Object.entries(w).reduce((n, [k, v]) => n + (Number(v) || 0) * catRate(s.rateCard, k as WasteCatKey), 0);
   const big = "h-14 w-full rounded-2xl text-base font-bold";
   return (
     <div className="mx-auto w-full max-w-md p-2">
@@ -53,17 +55,18 @@ function PickupFlow({ p, onClose }: { p: PickupRequest; onClose: () => void }) {
       {p.status === "En route" && <div className="space-y-3"><div className="rounded-2xl bg-leaf-soft p-4 text-sm"><b className="text-forest">ETA 12 min</b> • 3.4 km via Link Road<p className="mt-1 text-xs text-muted-foreground"><Phone size={11} className="mr-1 inline" />Call customer: +91 98XXX XXXXX</p></div><Button className={cn(big, "bg-forest")} onClick={() => pickupStep(p.id, "Arrived")} data-testid="flow-arrived">I've arrived</Button></div>}
       {p.status === "Arrived" && <div className="space-y-3">
         <p className="flex items-center gap-2 font-bold text-forest"><Scale size={17} />Weigh & categorise (kg)</p>
-        {[...p.categories, ...WASTE_CATS.map((c) => c.key).filter((k) => !p.categories.includes(k)).slice(0, 2)].map((k) => <div key={k} className="flex items-center gap-3"><span className="w-28 text-sm font-semibold">{WASTE_CAT_MAP[k].short}<span className="block text-[10px] text-muted-foreground">₹{s.rateCard[k]}/kg</span></span><Input inputMode="decimal" type="number" className="h-12 text-lg" value={w[k] ?? ""} onChange={(e) => setW((x) => ({ ...x, [k]: e.target.value }))} placeholder="0.0" data-testid={`flow-weight-${k.toLowerCase()}`} /></div>)}
-        <p className="text-sm">Estimated earnings: <b className="text-forest">{inr(est + 15)}</b> <span className="text-xs text-muted-foreground">(incl. ₹15 trip fee)</span></p>
-        <Button className={cn(big, "bg-forest")} onClick={() => { const weights: Partial<Record<WasteCatKey, number>> = {}; for (const [k, v] of Object.entries(w)) if (Number(v) > 0) weights[k as WasteCatKey] = Number(v); if (!Object.keys(weights).length) { toast.error("Enter at least one weight"); return; } weighPickup(p.id, weights); }} data-testid="flow-save-weights">Save weights</Button>
+        {[...p.categories, ...WASTE_CATS.map((c) => c.key).filter((k) => k !== "EWASTE" && k !== "FLOWERS" && !p.categories.includes(k)).slice(0, 2)].map((k) => <div key={k} className="flex items-center gap-3"><span className="w-28 text-sm font-semibold">{WASTE_CAT_MAP[k].short}<span className="block text-[10px] text-muted-foreground">₹{catRate(s.rateCard, k)}/kg</span></span><Input inputMode="decimal" type="number" className="h-12 text-lg" value={w[k] ?? ""} onChange={(e) => setW((x) => ({ ...x, [k]: e.target.value }))} placeholder="0.0" data-testid={`flow-weight-${k.toLowerCase()}`} /></div>)}
+        <div className="flex items-center gap-3"><span className="w-28 text-sm font-semibold">Contamination %</span><Input inputMode="decimal" type="number" className="h-12 text-lg" value={cont} onChange={(e) => setCont(e.target.value)} data-testid="flow-contamination" /></div>
+        <p className="text-sm">Grade: <b className="text-forest" data-testid="flow-grade">{gradeFor(Number(cont) || 0)}</b> • Estimated earnings: <b className="text-forest">{inr(gradeFor(Number(cont) || 0) === "Rejected" ? 0 : est * (gradeFor(Number(cont) || 0) === "Discounted" ? 1 - (Number(cont) || 0) / 100 : 1) + (gradeFor(Number(cont) || 0) === "Accepted" ? 25 : 0))}</b> <span className="text-xs text-muted-foreground">(incl. ₹25 quality bonus for clean lots)</span></p>
+        <Button className={cn(big, "bg-forest")} onClick={() => { const weights: Partial<Record<WasteCatKey, number>> = {}; for (const [k, v] of Object.entries(w)) if (Number(v) > 0) weights[k as WasteCatKey] = Number(v); if (!Object.keys(weights).length) { toast.error("Enter at least one weight"); return; } weighPickup(p.id, weights, Number(cont) || 0); }} data-testid="flow-save-weights">Save weights</Button>
       </div>}
       {p.status === "Weighed" && <div className="space-y-3">
-        <div className="rounded-xl bg-sand p-3 text-sm">{Object.entries(p.weights ?? {}).map(([k, v]) => <KV key={k} k={WASTE_CAT_MAP[k as WasteCatKey].short} v={kg(v ?? 0)} />)}<KV k="Earnings" v={inr(p.earnings ?? 0)} /></div>
+        <div className="rounded-xl bg-sand p-3 text-sm">{Object.entries(p.weights ?? {}).map(([k, v]) => <KV key={k} k={WASTE_CAT_MAP[k as WasteCatKey].short} v={kg(v ?? 0)} />)}<KV k="Contamination" v={`${p.contamination ?? 0}% (${p.grade ?? "Accepted"})`} /><KV k="QR lot tag" v={p.lotTag ?? "-"} /><KV k="Earnings" v={inr(p.earnings ?? 0)} /></div>
         <button onClick={() => setPhoto(ARTISAN_PHOTOS[0])} data-testid="flow-photo" className={cn("grid w-full place-items-center overflow-hidden rounded-2xl border-2 border-dashed", photo ? "border-leaf" : "border-forest/25 py-7")}>{photo ? <Img src={photo} alt="Waste photo" className="h-36 w-full object-cover" /> : <span className="flex flex-col items-center text-sm font-bold text-forest"><Camera size={24} />Upload photo of the waste</span>}</button>
-        {photo && <><p className="text-sm font-bold text-forest">Customer OTP (any 4 digits — mock)</p><Input inputMode="numeric" maxLength={4} className="h-14 text-center text-2xl tracking-[0.6em]" value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))} data-testid="flow-otp-input" />
-          <Button className={cn(big, "bg-leaf text-forest-deep hover:bg-[#3E8E41] hover:text-white")} data-testid="flow-complete" onClick={() => { if (!completePickup(p.id, otp, photo)) { toast.error("Enter a 4-digit OTP"); return; } toast.success(`${p.id} completed — ${inr(p.earnings ?? 0)} added to wallet`); onClose(); }}>Confirm & complete</Button></>}
+        {photo && <><p className="text-sm font-bold text-forest">Customer OTP (any 4 digits, mock)</p><Input inputMode="numeric" maxLength={4} className="h-14 text-center text-2xl tracking-[0.6em]" value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))} data-testid="flow-otp-input" />
+          <Button className={cn(big, "bg-leaf text-forest-deep hover:bg-[#3E8E41] hover:text-white")} data-testid="flow-complete" onClick={() => { if (!completePickup(p.id, otp, photo)) { toast.error("Enter a 4-digit OTP"); return; } toast.success(`${p.id} completed, ${inr(p.earnings ?? 0)} added to wallet`); onClose(); }}>Confirm & complete</Button></>}
       </div>}
-      {(p.status === "Completed" || p.status === "Dropped at hub") && <div className="rounded-2xl bg-leaf-soft p-5 text-center"><CheckCircle2 className="mx-auto text-leaf" size={36} /><p className="mt-2 font-bold text-forest">{p.status === "Completed" ? "Completed — drop it at the hub" : "Handed over at hub"}</p><p className="text-sm">{kg(kgOf(p))} • {inr(p.earnings ?? 0)}</p></div>}
+      {(p.status === "Completed" || p.status === "Dropped at hub") && <div className="rounded-2xl bg-leaf-soft p-5 text-center"><CheckCircle2 className="mx-auto text-leaf" size={36} /><p className="mt-2 font-bold text-forest">{p.status === "Completed" ? "Completed, drop it at the hub" : "Handed over at hub"}</p><p className="text-sm">{kg(kgOf(p))} • {inr(p.earnings ?? 0)}</p></div>}
     </div>
   );
 }
@@ -80,7 +83,7 @@ export function PickupToday() {
     <div className="mx-auto max-w-2xl">
       <div className="flex items-center justify-between rounded-3xl bg-forest p-5 text-sand shadow-warm-lg">
         <div><p className="text-xs text-sand/70">Hi {partner.name.split(" ")[0]} 👋</p><p className="font-heading text-2xl font-bold">{online ? "You're online" : "You're offline"}</p><p className="text-xs text-sand/70">{partner.area}, {partner.city}</p></div>
-        <Toggle checked={online} onCheckedChange={(v) => { setOnline(v); toast(v ? "You're online — new pickups will be assigned" : "You're offline"); }} testid="pickup-online-toggle" ariaLabel="Online status" />
+        <Toggle checked={online} onCheckedChange={(v) => { setOnline(v); toast(v ? "You're online, new pickups will be assigned" : "You're offline"); }} testid="pickup-online-toggle" ariaLabel="Online status" />
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3">
         <StatCard label="Earned today" value={inr(earnedToday)} icon={Wallet} tone="leaf" />
@@ -113,7 +116,7 @@ export function PickupDropoff() {
   return (
     <div className="mx-auto max-w-2xl">
       <PageTitle title="Drop at Warehouse" sub={`${HUB.name} • select completed pickups to hand over.`} />
-      {ready.length === 0 ? <EmptyState title="Nothing to hand over" body="Complete a pickup first — it will appear here." /> : <>
+      {ready.length === 0 ? <EmptyState title="Nothing to hand over" body="Complete a pickup first, it will appear here." /> : <>
         <div className="space-y-2">{ready.map((p) => <label key={p.id} className="flex items-center gap-3 rounded-2xl border border-forest/10 bg-white p-4 shadow-warm"><Checkbox checked={sel.includes(p.id)} onCheckedChange={(v) => setSel((x) => (v ? [...x, p.id] : x.filter((y) => y !== p.id)))} data-testid={`dropoff-select-${p.id}`} /><div className="flex-1"><p className="font-mono text-sm font-bold text-forest">{p.id}</p><p className="text-xs text-muted-foreground">{p.name} • {kg(kgOf(p))}</p></div></label>)}</div>
         <Button className="mt-4 h-14 w-full rounded-2xl bg-forest text-base" disabled={!sel.length} onClick={hand} data-testid="dropoff-handover-button">Hand over {sel.length} pickup(s)</Button></>}
       <Dialog open={Boolean(slip)} onOpenChange={(v) => !v && setSlip(null)}>
@@ -142,7 +145,7 @@ export function PickupEarnings() {
       </div>
       <div className="mt-4 rounded-2xl border border-forest/10 bg-white p-4 shadow-warm"><p className="mb-2 font-bold text-forest">Weekly earnings</p><ResponsiveContainer width="100%" height={200}><BarChart data={weeks}><CartesianGrid stroke={CHART.grid} vertical={false} /><XAxis dataKey="w" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} /><Tooltip formatter={(v: number) => inr(v)} /><Bar dataKey="amt" name="Earnings" fill={CHART.leaf} radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></div>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-forest/10 bg-white p-4 shadow-warm"><p className="mb-1 font-bold text-forest">Rate card (₹/kg)</p>{WASTE_CATS.map((c) => <KV key={c.key} k={c.label} v={`₹${s.rateCard[c.key]}`} />)}<p className="mt-2 text-xs text-muted-foreground">Bonuses: ₹250 for a 7-day streak • ₹500 at 500 kg/month • ₹15 trip fee per pickup</p></div>
+        <div className="rounded-2xl border border-forest/10 bg-white p-4 shadow-warm"><p className="mb-1 font-bold text-forest">Rate card (₹/kg, Estimate)</p>{RATE_ROWS.map((r) => <KV key={r.key} k={r.material} v={r.notBought ? "Not bought" : `₹${s.rateCard[r.key]}`} />)}<p className="mt-2 text-xs text-muted-foreground">₹25 quality bonus per clean lot. Full rate card and grade spec sheet in the Rates tab.</p></div>
         <div className="rounded-2xl border border-forest/10 bg-white p-4 shadow-warm"><p className="mb-1 font-bold text-forest">UPI payout history</p>{pays.map((p) => <div key={p.id} className="flex items-center justify-between border-t border-forest/8 py-2 text-sm"><div><p className="font-semibold">{p.type}</p><p className="text-[11px] text-muted-foreground">{p.ref} • {fmtDate(p.date)}</p></div><span className="font-bold">{inr(p.amount)}</span><StatusBadge status={p.status} /></div>)}</div>
       </div>
     </div>

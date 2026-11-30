@@ -3,18 +3,22 @@ import { PublicLayout } from "@/components/layout/PublicLayout";
 import { PortalLayout } from "@/components/layout/PortalLayout";
 import { GuidedDemo } from "@/components/layout/GuidedDemo";
 import Home from "@/pages/Home";
-import { Shop, ProductDetail } from "@/pages/public/Shop";
+import { Shop, ProductDetail, LegacyProductRedirect } from "@/pages/public/Shop";
+import BusinessPlan from "@/pages/public/BusinessPlan";
+import { CollectionServices, Compliance, CSR, FAQ, ForBusiness, Funding, HowItWorks, KabadiPoint, Partners } from "@/pages/public/Ecosystem";
 import Cart from "@/pages/public/Cart";
 import Track from "@/pages/public/Track";
 import BusinessModel from "@/pages/public/BusinessModel";
 import Research from "@/pages/public/Research";
-import { About, B2BPage, Impact, Login, PartnerPage, RequestPickup } from "@/pages/public/Pages";
+import { About, Impact, Login, RequestPickup } from "@/pages/public/Pages";
 import { CustomerForest, CustomerHome, CustomerImpact, CustomerOrders, CustomerProfile, CustomerWaste } from "@/pages/customer/Customer";
 import { DealerCatalogue, DealerDashboard, DealerForest, DealerOrders, DealerRFQ, DealerTools, DealerWaste } from "@/pages/dealer/Dealer";
 import { PickupDropoff, PickupEarnings, PickupLeaderboard, PickupProfile, PickupToday } from "@/pages/pickup/Pickup";
 import { WHDispatch, WHInbound, WHInventory, WHOverview, WHProduction, WHSorting } from "@/pages/warehouse/Warehouse";
 import { TPAssignments, TPDashboard, TPPayouts, TPSites, TPUpdates } from "@/pages/treepartner/TreePartner";
 import { AdminCatalogue, AdminIncentives, AdminOrders, AdminOverview, AdminPickups, AdminReports, AdminSettings, AdminTrace, AdminTrees, AdminUsers } from "@/pages/admin/Admin";
+
+import { AdminApplications, AdminKPI, AdminResearch, AdminSchemes, DealerCSR, DealerGiftKit, DealerInfra, DealerServices, PickupLot, PickupRates, PickupWelfare, WHJobWork, WHSources } from "@/pages/portal/V2";
 
 // One <Route> per page; BrowserRouter already wraps this in main.tsx.
 export default function App() {
@@ -24,14 +28,24 @@ export default function App() {
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
-          <Route path="/shop/:id" element={<ProductDetail />} />
+          <Route path="/shop/:id" element={<LegacyProductRedirect />} />
+          <Route path="/product/:slug" element={<ProductDetail />} />
+          <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/partners" element={<Partners />} />
+          <Route path="/partner" element={<Navigate to="/partners" replace />} />
+          <Route path="/kabadi-point" element={<KabadiPoint />} />
+          <Route path="/collection-services" element={<CollectionServices />} />
+          <Route path="/csr" element={<CSR />} />
+          <Route path="/funding" element={<Funding />} />
+          <Route path="/compliance" element={<Compliance />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/business-model" element={<BusinessPlan />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/track" element={<Track />} />
           <Route path="/impact" element={<Impact />} />
           <Route path="/request-pickup" element={<RequestPickup />} />
           <Route path="/about" element={<About />} />
-          <Route path="/b2b" element={<B2BPage />} />
-          <Route path="/partner" element={<PartnerPage />} />
+          <Route path="/b2b" element={<ForBusiness />} />
           <Route path="/login" element={<Login />} />
           <Route path="/research" element={<Research />} />
         </Route>
@@ -51,10 +65,17 @@ export default function App() {
           <Route path="forest" element={<DealerForest />} />
           <Route path="waste" element={<DealerWaste />} />
           <Route path="tools" element={<DealerTools />} />
+          <Route path="giftkit" element={<DealerGiftKit />} />
+          <Route path="infra" element={<DealerInfra />} />
+          <Route path="services" element={<DealerServices />} />
+          <Route path="csr" element={<DealerCSR />} />
         </Route>
         <Route path="/pickup" element={<PortalLayout role="pickup" />}>
           <Route index element={<PickupToday />} />
           <Route path="dropoff" element={<PickupDropoff />} />
+          <Route path="lot" element={<PickupLot />} />
+          <Route path="rates" element={<PickupRates />} />
+          <Route path="welfare" element={<PickupWelfare />} />
           <Route path="earnings" element={<PickupEarnings />} />
           <Route path="leaderboard" element={<PickupLeaderboard />} />
           <Route path="profile" element={<PickupProfile />} />
@@ -63,6 +84,8 @@ export default function App() {
           <Route index element={<WHOverview />} />
           <Route path="inbound" element={<WHInbound />} />
           <Route path="sorting" element={<WHSorting />} />
+          <Route path="sources" element={<WHSources />} />
+          <Route path="jobwork" element={<WHJobWork />} />
           <Route path="production" element={<WHProduction />} />
           <Route path="inventory" element={<WHInventory />} />
           <Route path="dispatch" element={<WHDispatch />} />
@@ -85,8 +108,12 @@ export default function App() {
           <Route path="users" element={<AdminUsers />} />
           <Route path="reports" element={<AdminReports />} />
           <Route path="settings" element={<AdminSettings />} />
+          <Route path="applications" element={<AdminApplications />} />
+          <Route path="schemes" element={<AdminSchemes />} />
+          <Route path="research" element={<AdminResearch />} />
+          <Route path="kpi" element={<AdminKPI />} />
         </Route>
-        <Route path="/business-model" element={<BusinessModel />} />
+        <Route path="/business-model/slide" element={<BusinessModel />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <GuidedDemo />

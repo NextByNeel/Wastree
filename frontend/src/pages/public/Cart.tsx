@@ -52,14 +52,14 @@ export default function Cart() {
   if (lines.length === 0 && !done) {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-12">
-        <EmptyState icon={ShoppingBag} title="Your cart is empty" body="Every product you add plants one tracked tree." action={<Link to="/shop"><Button className="rounded-full bg-forest" data-testid="cart-empty-shop">Browse the shop</Button></Link>} />
+        <EmptyState icon={ShoppingBag} title="Your cart is empty" body="Every order plants one tree, planted and monitored for three years." action={<Link to="/shop"><Button className="rounded-full bg-forest" data-testid="cart-empty-shop">Browse the shop</Button></Link>} />
       </div>
     );
   }
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 md:px-6">
-      <PageTitle title="Cart & checkout" sub={`${lines.length} product${lines.length === 1 ? "" : "s"} • ${lines.reduce((n, l) => n + l.qty, 0)} tree${lines.reduce((n, l) => n + l.qty, 0) === 1 ? "" : "s"} will be allocated (one per product line)`} />
+      <PageTitle title="Cart & checkout" sub={`${lines.length} product${lines.length === 1 ? "" : "s"} • This order plants 1 tree (one per order, not per item)`} />
       <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
         <div className="space-y-3">
           {lines.map((l) => (
@@ -67,7 +67,7 @@ export default function Cart() {
               <Img src={l.p.image} alt={l.p.name} className="h-20 w-20 rounded-xl object-cover" />
               <div className="min-w-0 flex-1">
                 <p className="font-heading text-base font-bold text-forest">{l.p.name}</p>
-                <p className="text-xs text-muted-foreground">{inr(l.p.b2cPrice)} each • <TreeDeciduous size={11} className="inline text-leaf" /> plants 1 tree</p>
+                <p className="text-xs text-muted-foreground">{inr(l.p.b2cPrice)} each • <TreeDeciduous size={11} className="inline text-leaf" /> counts towards this order's 1 tree</p>
                 <div className="mt-2 flex items-center gap-2">
                   <button aria-label="Decrease" className="grid h-7 w-7 place-items-center rounded-full border border-forest/20" onClick={() => setCartQty(l.productId, l.qty - 1)}><Minus size={12} /></button>
                   <span className="w-6 text-center text-sm font-bold">{l.qty}</span>
@@ -84,7 +84,7 @@ export default function Cart() {
           {!isCustomer ? (
             <div className="rounded-xl bg-leaf-soft p-4 text-sm">
               <p className="font-bold text-forest">Sign in to check out</p>
-              <p className="mt-1 text-muted-foreground">Checkout is a mock — continue as the demo customer Priya Sharma.</p>
+              <p className="mt-1 text-muted-foreground">Checkout is a mock, continue as the demo customer Priya Sharma.</p>
               <Button className="mt-3 w-full rounded-full bg-forest" data-testid="cart-login-as-customer" onClick={() => loginAs("customer")}>Continue as Priya (B2C customer)</Button>
             </div>
           ) : (
@@ -100,14 +100,14 @@ export default function Cart() {
                 </div>
               </div>
               <div>
-                <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">Payment (mock — always succeeds)</p>
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">Payment (mock, always succeeds)</p>
                 <div className="grid gap-2">
                   {PAYMENTS.map((pm) => <button key={pm.k} onClick={() => setPayment(pm.k)} data-testid={`checkout-pay-${pm.k.toLowerCase()}`} className={cn("flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors duration-200", payment === pm.k ? "border-forest bg-leaf-soft" : "border-forest/15 hover:bg-sand")}><pm.icon size={16} className="text-forest" /><span className="text-sm font-bold text-forest">{pm.k}</span><span className="text-xs text-muted-foreground">{pm.d}</span></button>)}
                 </div>
               </div>
               <label className="flex items-center gap-2.5 rounded-xl border border-dashed border-leaf/50 bg-leaf-soft/50 px-3 py-2.5 text-sm">
                 <Checkbox checked={usePoints} onCheckedChange={(v) => setUsePoints(Boolean(v))} data-testid="checkout-use-points" disabled={points === 0} />
-                <span>Redeem reward points <b className="text-forest">({points} available)</b> — 1 point = ₹1, up to 30% off</span>
+                <span>Redeem reward points <b className="text-forest">({points} available)</b>, 1 point = ₹1, up to 30% off</span>
               </label>
             </>
           )}

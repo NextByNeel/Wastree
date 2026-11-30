@@ -3,7 +3,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const inrFmt = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const numFmt = new Intl.NumberFormat("en-IN");
 
-/** ₹1,25,000 — Indian grouping. */
+/** ₹1,25,000, Indian grouping. */
 export function inr(n: number): string {
   return inrFmt.format(Math.round(n));
 }
@@ -27,23 +27,23 @@ function asDate(d: string | Date): Date {
 
 /** DD MMM YYYY, e.g. 14 Nov 2026. */
 export function fmtDate(d: string | Date | undefined | null): string {
-  if (!d) return "—";
+  if (!d) return "-";
   const dt = asDate(d);
-  if (isNaN(dt.getTime())) return "—";
+  if (isNaN(dt.getTime())) return "-";
   return `${String(dt.getDate()).padStart(2, "0")} ${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`;
 }
 
 /** DD MMM, HH:mm for field-app timestamps. */
 export function fmtDateTime(d: string | Date | undefined | null): string {
-  if (!d) return "—";
+  if (!d) return "-";
   const dt = asDate(d);
-  if (isNaN(dt.getTime())) return "—";
+  if (isNaN(dt.getTime())) return "-";
   const hh = String(dt.getHours()).padStart(2, "0");
   const mm = String(dt.getMinutes()).padStart(2, "0");
   return `${fmtDate(dt)}, ${hh}:${mm}`;
 }
 
-/** MMM 'YY — chart axis labels. */
+/** MMM 'YY, chart axis labels. */
 export function fmtMonth(d: string | Date): string {
   const dt = asDate(d);
   return `${MONTHS[dt.getMonth()]} '${String(dt.getFullYear()).slice(2)}`;

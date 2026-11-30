@@ -2,22 +2,22 @@ import type { AppState, Product } from "@/data/types";
 import { PRODUCTS, PRODUCT_MAP } from "@/data/products";
 
 /** Per-tree programme cost: planting fee + 3 growth-check fees − partner subsidy. */
-export const TREE_COST = { planting: 120, checks: 3, perCheck: 30, subsidy: 60 };
-export const TREE_COST_TOTAL = TREE_COST.planting + TREE_COST.checks * TREE_COST.perCheck - TREE_COST.subsidy; // ₹150
+export const TREE_COST = { planting: 149, checks: 4, perCheck: 0, subsidy: 0 };
+export const TREE_COST_TOTAL = TREE_COST.planting + TREE_COST.checks * TREE_COST.perCheck - TREE_COST.subsidy; // ₹149 retail tier (₹299 premium B2B)
 
 export interface UnitEcon {
   product: Product; waste: number; processing: number; packaging: number; tree: number; logistics: number;
   cost: number; price: number; margin: number; marginPct: number;
 }
 
-/** Estimated B2C unit economics — single source for Reports and the business-model slide. */
+/** Estimated B2C unit economics, single source for Reports and the business-model slide. */
 export function unitEcon(p: Product): UnitEcon {
   const waste = Math.round(p.kgDiverted * 22);
   const processing = Math.round(p.b2cPrice * 0.28);
   const packaging = Math.round(Math.min(90, p.b2cPrice * 0.06));
   // Paver tiles sell in 500s and fund one tree per order line → ≈ ₹3 per tile.
-  const tree = p.id === "P7" ? 3 : TREE_COST_TOTAL;
-  const logistics = p.id === "P7" ? 6 : Math.round(Math.max(35, p.b2cPrice * 0.07));
+  const tree = TREE_COST_TOTAL;
+  const logistics = Math.round(Math.max(35, p.b2cPrice * 0.07));
   const cost = waste + processing + packaging + tree + logistics;
   const margin = p.b2cPrice - cost;
   return { product: p, waste, processing, packaging, tree, logistics, cost, price: p.b2cPrice, margin, marginPct: (margin / p.b2cPrice) * 100 };
