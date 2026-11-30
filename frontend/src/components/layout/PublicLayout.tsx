@@ -140,6 +140,9 @@ export function PublicLayout() {
             ))}
             <span className="ml-auto text-[11px] text-sand/50">© {new Date().getFullYear()} Wastree (demo prototype)</span>
           </div>
+          <p className="mx-auto mt-4 w-full max-w-7xl border-t border-white/10 px-4 pb-24 pt-4 text-xs leading-relaxed text-sand/75 md:px-6 md:pb-6" data-testid="footer-researcher-credit">
+            MBA capstone research by <b className="text-sand">Anil Prajapati</b>, MBA (Marketing), Symbiosis International University • Project Guide: Dr. Chaitanya Shinkhede
+          </p>
         </div>
       </footer>
     </div>
