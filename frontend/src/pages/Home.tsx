@@ -8,6 +8,7 @@ import { Counter } from "@/components/common/Counter";
 import { ProductCard } from "@/components/common/ProductCard";
 import { EstimatedChip, SectionHeading } from "@/components/common/Bits";
 import { Img } from "@/components/common/Img";
+import { Citation } from "@/components/common/Citation";
 import { Button } from "@/components/ui/button";
 
 export default function Home() {
@@ -30,11 +31,11 @@ export default function Home() {
           <div className="animate-fade-up">
             <p className="overline-label inline-flex items-center gap-1.5"><Sprout size={13} className="text-leaf" /> Upcycled in India • Tracked to the tree</p>
             <h1 className="mt-4 font-heading text-5xl font-bold leading-[1.02] tracking-tight text-forest md:text-[68px]">
-              One Sale,<br /><span className="italic text-leaf">One Tree.</span>
+              Waste in. Design out.<br /><span className="italic text-leaf">A tree for every order.</span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">
-              We collect India's plastic, e-waste, glass, paper and tyres, upcycle it into designer products — and plant a
-              tracked, verified tree for every single one sold.
+              We collect waste through kabadiwalas, waste-picker collectives and bulk generators, upcycle it at our Bhiwandi hub,
+              and fund one tree planted and monitored for three years for every order.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/shop"><Button className="h-12 rounded-full bg-forest px-6 text-base hover:bg-forest-deep" data-testid="hero-shop-cta"><ShoppingBag size={17} className="mr-2" />Shop upcycled</Button></Link>
@@ -64,6 +65,19 @@ export default function Home() {
               <p className="text-[11px] text-muted-foreground">1 truck tyre → 1 seat → 1 tree</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Why this matters: cited national stats */}
+      <section className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6" data-testid="why-this-matters">
+        <SectionHeading overline="Why this matters" title="India's waste, by the numbers" sub="Every figure links to its source on our Research page." right={<Link to="/research" className="text-sm font-bold text-forest underline decoration-leaf underline-offset-4" data-testid="home-read-research">Read our research</Link>} />
+        <div className="grid gap-3 md:grid-cols-4">
+          {[
+            { v: "41,36,188 TPA", l: "Plastic waste generated, 2022-23", ids: ["R1"] },
+            { v: "13.98 lakh MT to ~6.19 MMT", l: "E-waste: CPCB FY25 vs NITI Aayog 2024 (range)", ids: ["R4", "R5"] },
+            { v: "7,073 kTPA", l: "Textile waste generated", ids: ["R7"] },
+            { v: "1.5 to 2 MT a year", l: "Waste tyres", ids: ["R10"] },
+          ].map((x) => <div key={x.l} className="rounded-2xl border border-forest/10 bg-white p-4 shadow-warm"><p className="text-xl font-extrabold text-forest">{x.v}<Citation ids={x.ids} /></p><p className="mt-1 text-xs text-muted-foreground">{x.l}</p></div>)}
         </div>
       </section>
 

@@ -17,6 +17,12 @@ deterministically by `frontend/src/data/seed.ts` and persisted in localStorage k
   `RoleSwitcher`, `GuidedDemo` (floating 8-step launcher)
 - Pages: `pages/public/*`, `pages/customer`, `pages/dealer`, `pages/pickup`, `pages/warehouse`, `pages/treepartner`, `pages/admin`
 
+## Research layer (v2, partial)
+`/research` built from `src/data/references.ts` (74 entries, exactly from the v2 brief). `Citation` component
+(`components/common/Citation.tsx`) links any stat to `/research#ref-ID`; `ClaimBadge` shows claim status.
+Dismissible capstone banner in PublicLayout (localStorage key wastree_banner_hidden). Remaining v2 work is listed
+in `/app/UPGRADE_NOTES.md`.
+
 ## Business model slide
 `/business-model` (public, no layout, Guided Demo hidden): one-page projector slide — KPIs, revenue split (B2C/B2B,
 by category), estimated unit economics per product, tree cost (₹120 + 3×₹30 − ₹60 = ₹150/tree), impact strip.

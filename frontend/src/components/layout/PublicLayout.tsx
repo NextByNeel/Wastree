@@ -13,6 +13,7 @@ const LINKS = [
   { to: "/impact", label: "Impact" },
   { to: "/about", label: "About" },
   { to: "/b2b", label: "For Business" },
+  { to: "/research", label: "Research" },
 ];
 
 const PARTNER_LOGOS = ["GreenRoots Foundation", "VanRaksha Trust", "Himalaya Green Mission", "Mumbai Recyclers Assn.", "Swachh Co."];
@@ -21,11 +22,18 @@ export function PublicLayout() {
   const { s, me } = useWastree();
   const cartCount = s.cart.reduce((n, c) => n + c.qty, 0);
   const [open, setOpen] = useState(false);
+  const [bannerHidden, setBannerHidden] = useState(() => { try { return localStorage.getItem("wastree_banner_hidden") === "1"; } catch { return false; } });
   const location = useLocation();
   useEffect(() => setOpen(false), [location.pathname]);
 
   return (
     <div className="flex min-h-svh flex-col bg-sand">
+      {!bannerHidden && (
+        <div className="bg-forest-deep px-4 py-1.5 text-center text-[11px] text-sand/90" data-testid="capstone-banner">
+          Wastree is an MBA capstone business plan and working prototype. Partner names indicate proposed or potential partners, not signed agreements. All transactions are simulated.
+          <button className="ml-3 font-bold text-leaf hover:underline" onClick={() => { setBannerHidden(true); try { localStorage.setItem("wastree_banner_hidden", "1"); } catch { /* ignore */ } }} data-testid="capstone-banner-dismiss">Dismiss</button>
+        </div>
+      )}
       <header className="glass-header sticky top-0 z-40">
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-4 px-4 md:px-6">
           <Logo />
@@ -107,7 +115,7 @@ export function PublicLayout() {
           </div>
           {[
             { h: "Shop", items: [["All products", "/shop"], ["Home décor", "/shop?c=Home+décor"], ["Tech", "/shop?c=Tech"], ["For business (B2B)", "/b2b"]] },
-            { h: "Platform", items: [["Track a tree / product", "/track"], ["Impact dashboard", "/impact"], ["Request a pickup", "/request-pickup"], ["Partner with us", "/partner"]] },
+            { h: "Platform", items: [["Track a tree / product", "/track"], ["Impact dashboard", "/impact"], ["Request a pickup", "/request-pickup"], ["Partner with us", "/partner"], ["Research & References", "/research"]] },
             { h: "Company", items: [["About Wastree", "/about"], ["B2B enquiries", "/b2b"], ["Become a pickup partner", "/partner"], ["Login / demo roles", "/login"]] },
           ].map((col) => (
             <div key={col.h}>
