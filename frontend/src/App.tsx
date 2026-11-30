@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { PortalLayout } from "@/components/layout/PortalLayout";
@@ -26,7 +27,10 @@ import SurveyResults from "@/survey/SurveyResults";
 // One <Route> per page; BrowserRouter already wraps this in main.tsx.
 export default function App() {
   const { pathname } = useLocation();
+  const { hash } = useLocation();
   const isSurvey = pathname === "/form" || pathname.startsWith("/form/");
+  // Every new page opens at the top (hash links like /research#ref-R4 scroll to their anchor instead).
+  useEffect(() => { if (!hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior }); }, [pathname, hash]);
   return (
     <>
       <Routes>

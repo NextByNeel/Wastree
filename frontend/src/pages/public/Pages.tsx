@@ -157,6 +157,15 @@ export function About() {
           <div className="grid grid-cols-2 gap-3 pt-2">
             {[[Users, "15 collection partners", "Kabadi Points, collectives, collectors"], [Factory, "1 pilot hub", "Bhiwandi, Thane district (planned)"], [Sprout, "3 tree partners", "Partner A, B and C in portal data"], [ShieldCheck, "4-level verification", "Including independent audits"]].map(([I, t, d]) => { const Icon = I as typeof Users; return <div key={t as string} className="rounded-xl bg-white p-3 shadow-warm"><Icon size={17} className="text-leaf" /><p className="mt-1 font-bold text-forest">{t as string}</p><p className="text-xs">{d as string}</p></div>; })}
           </div>
+          <div className="rounded-2xl border border-forest/10 bg-white p-4 shadow-warm" data-testid="about-researcher">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-terracotta">About this research</p>
+            <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+              <dt className="font-semibold text-forest">Researcher</dt><dd data-testid="about-researcher-name">Anil Prajapati</dd>
+              <dt className="font-semibold text-forest">Program</dt><dd>MBA (Marketing)</dd>
+              <dt className="font-semibold text-forest">Institution</dt><dd>Symbiosis International University</dd>
+              <dt className="font-semibold text-forest">Project Guide</dt><dd>Dr. Chaitanya Shinkhede</dd>
+            </dl>
+          </div>
           <Link to="/how-it-works" className="inline-block font-bold text-leaf underline">See how it works</Link>
         </div>
       </div>

@@ -124,6 +124,12 @@ export default function SurveyPage() {
           <p className="mt-2 text-sm font-semibold text-terracotta">About 6 to 8 minutes</p>
           <p className="mt-4 text-[15px] leading-relaxed">We are researching how people and organisations in India deal with waste and whether they would buy products made from it. This is an academic MBA capstone study. We do not ask your name, phone, email or company name. Your answers are anonymous and used only for research analysis.</p>
           <p className="mt-3 text-sm leading-relaxed text-forest/80">Wastree is an MBA capstone business plan (Symbiosis School for Online and Digital Learning) for an Indian start-up that collects waste through kabadiwalas, waste-picker collectives and bulk waste generators, upcycles it into design-led products for individual (B2C) and business (B2B) buyers, and funds one tree planted and monitored for three years for every order.</p>
+          <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-2xl border border-forest/10 bg-white p-4 text-sm" data-testid="survey-researcher">
+            <dt className="font-semibold text-forest">Researcher</dt><dd>Anil Prajapati</dd>
+            <dt className="font-semibold text-forest">Program</dt><dd>MBA (Marketing)</dd>
+            <dt className="font-semibold text-forest">Institution</dt><dd>Symbiosis International University</dd>
+            <dt className="font-semibold text-forest">Project Guide</dt><dd>Dr. Chaitanya Shinkhede</dd>
+          </dl>
           <label className={cn(card(consent), "mt-6 cursor-pointer")} data-testid="survey-consent">
             <input type="checkbox" className="h-5 w-5 accent-[#1F4D3A]" checked={consent} onChange={(e) => setConsent(e.target.checked)} data-testid="survey-consent-checkbox" />
             <span>I am 18 or older, I have read the above and I agree to take part voluntarily. <span className="text-terracotta">*</span></span>
