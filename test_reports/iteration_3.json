@@ -1,0 +1,94 @@
+{
+  "iteration": 3,
+  "scope": "Hidden Wastree research survey at /form and /form/results (new feature since last iteration)",
+  "passed": 14,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Under-18 and spam rules (honeypot, duration<60s)",
+      "name": "test_tscheck_survey_spam_rules.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "POST /api/survey/submit with website honeypot filled -> 400; duration_seconds=5 -> 422; valid submit (duration=90) -> 200 with response_id"
+    },
+    {
+      "criterion": "Under-18 and spam rules (backend rejects A1=under_18)",
+      "name": "test_tscheck_survey_under18_reject.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "POST /api/survey/submit with answers.A1=under_18 -> 422, detail contains '18'"
+    },
+    {
+      "criterion": "Results view /form/results auth (POST /api/survey/results key check)",
+      "name": "test_tscheck_survey_results_auth.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "Wrong key -> 401; correct key (SURVEY_RESULTS_KEY env) -> 200 with responses[]/started[] lists"
+    },
+    {
+      "criterion": "Hidden survey at /form, all three paths (B2C) + Duplicate guard",
+      "name": "survey-b2c-flow-submit-and-duplicate-guard",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Consent required to enable Start; S1=b2c routes through About you/Waste habits/Buying behaviour/Tree promise/Future intent/Closing; submit succeeds after real 65s wait (anti-spam duration); thanks screen shows WhatsApp/LinkedIn/copy-link (href to wa.me, linkedin.com); reloading /form after submit shows 'You have already responded, thank you' and NO 'Submit another response' link for B2C"
+    },
+    {
+      "criterion": "Hidden survey at /form (B2B path) + Branching rules + Duplicate guard 'submit another' link",
+      "name": "survey-b2b-branching-flow-submit-another",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "A1=Housing society/RWA hides A5 and A3 becomes 'Number of flats'; A1=School -> 'Number of students'; A1=Hotel -> 'Rooms or covers'; B4='we pay a vendor' reveals B4a; B2 including e-waste reveals B7; D1 CSR question visible for NGO segment; after B2B submit, reload shows done screen WITH visible 'Submit another response' link"
+    },
+    {
+      "criterion": "Hidden survey at /form (Collector path) + Hindi toggle",
+      "name": "survey-collector-hindi-toggle-flow",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Collector path shows English|हिंदी toggle (only path with it); toggling to hi changes Q C1 label text, toggling back to en restores original text; flow completes to thanks screen"
+    },
+    {
+      "criterion": "Under-18 and spam rules (frontend terminates without calling submit)",
+      "name": "survey-under18-terminates-no-submit",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "A1=Under 18 + Next shows 'This survey is for people aged 18 and above' ended screen; network listener confirmed no request to /survey/submit was made"
+    },
+    {
+      "criterion": "Back and autosave",
+      "name": "survey-back-and-autosave-reload",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Back from section returns to segment screen keeping S1=b2c selected; Next restores A1/A2 answers; full page reload mid-survey preserves A1/A2 answers via sessionStorage"
+    },
+    {
+      "criterion": "Results view /form/results dashboard",
+      "name": "survey-results-dashboard-wrong-and-correct-key",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Wrong key shows 'That access key is not valid.'; correct key (GhADr-DNqylB0zWhc6RFE8Rz) shows cards, filters (seg/from/to/src/age/city/org/size), Download CSV/JSON buttons, cross-tab table, per-question charts, and NPS value for B2C E4"
+    },
+    {
+      "criterion": "Hidden and private (robots.txt, sitemap, meta robots, no site chrome, no public links)",
+      "name": "survey-hidden-meta-no-public-links",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "/robots.txt contains 'Disallow: /form'; /sitemap.xml has no /form entry; /form and /form/results both carry meta[name=robots]='noindex, nofollow'; no 'Guided Demo' text on survey pages; homepage has zero <a> links to /form"
+    },
+    {
+      "criterion": "Preview-URL smoke check (ingress path)",
+      "name": "preview-url-survey-welcome-renders",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "https://tree-trace-demo--0enmc2w5.preview.emergentagent.com/form renders the welcome screen with consent checkbox at 375px viewport"
+    }
+  ],
+  "notes": [
+    "Acceptance matrix had 8 criteria; delivered 3 backend test files + 8 browser checks (one extra for the required preview-URL pass), several checks intentionally cover more than one sub-criterion (B2C/B2B/Collector path + branching + duplicate-guard variants) because they are inseparable continuations of the same survey session.",
+    "survey-b2c/b2b/collector flow checks use a real 65s page.waitForTimeout once per check (not as a substitute for element waits) because the backend intentionally rejects submissions completed in under 60 real seconds (anti-spam rule) and a mocked browser clock caused the SPA's own timers/requests to behave unreliably.",
+    "Open Graph tags and the wastree.com share domain not being live are known, briefed spec deviations -- not reported as bugs.",
+    "No seeded/global survey_responses or survey_started rows were touched; new rows created by these checks use the real submit flow (not a 'tscheck-' prefixed fixture, since the UI flow does not expose a free-text field for that) and remain in the collections as ordinary anonymous survey responses, consistent with the app's intended behavior."
+  ]
+}

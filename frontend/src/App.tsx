@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { PortalLayout } from "@/components/layout/PortalLayout";
 import { GuidedDemo } from "@/components/layout/GuidedDemo";
@@ -20,8 +20,13 @@ import { AdminCatalogue, AdminIncentives, AdminOrders, AdminOverview, AdminPicku
 
 import { AdminApplications, AdminKPI, AdminResearch, AdminSchemes, DealerCSR, DealerGiftKit, DealerInfra, DealerServices, PickupLot, PickupRates, PickupWelfare, WHJobWork, WHSources } from "@/pages/portal/V2";
 
+import SurveyPage from "@/survey/SurveyPage";
+import SurveyResults from "@/survey/SurveyResults";
+
 // One <Route> per page; BrowserRouter already wraps this in main.tsx.
 export default function App() {
+  const { pathname } = useLocation();
+  const isSurvey = pathname === "/form" || pathname.startsWith("/form/");
   return (
     <>
       <Routes>
@@ -114,9 +119,11 @@ export default function App() {
           <Route path="kpi" element={<AdminKPI />} />
         </Route>
         <Route path="/business-model/slide" element={<BusinessModel />} />
+        <Route path="/form" element={<SurveyPage />} />
+        <Route path="/form/results" element={<SurveyResults />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <GuidedDemo />
+      {!isSurvey && <GuidedDemo />}
     </>
   );
 }

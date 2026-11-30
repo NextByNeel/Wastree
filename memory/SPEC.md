@@ -41,3 +41,6 @@ Maharashtra Startup Week + MIIPS Not applied. RFQ-2026-0101 (20 benches) awaits 
 
 ## Auth (mock)
 Email+password (all `demo123`) or one-click cards on /login. Role switcher in the portal top bar.
+
+## Research survey (hidden)
+/form (anonymous survey driven by frontend/src/survey/questions.json) and /form/results (key-protected). Stored in Mongo survey_responses + survey_started via /api/survey/{start,submit,results}. Not linked anywhere; see SURVEY_NOTES.md.

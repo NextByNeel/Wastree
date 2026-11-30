@@ -1,0 +1,2763 @@
+{
+ "version": "v1",
+ "segment": {
+  "id": "S1",
+  "type": "single",
+  "label": "How are you answering this survey?",
+  "required": true,
+  "options": [
+   {
+    "code": "b2c",
+    "label": "As an individual or for my household"
+   },
+   {
+    "code": "b2b",
+    "label": "On behalf of a business, institution, housing society or government body"
+   },
+   {
+    "code": "collector",
+    "label": "I work in waste collection, scrap trade, recycling or upcycling"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "b2c_a",
+   "path": "b2c",
+   "title": "About you",
+   "questions": [
+    {
+     "id": "A1",
+     "type": "single",
+     "label": "Age group",
+     "required": true,
+     "options": [
+      {
+       "code": "under_18",
+       "label": "Under 18"
+      },
+      {
+       "code": "18_24",
+       "label": "18-24"
+      },
+      {
+       "code": "25_34",
+       "label": "25-34"
+      },
+      {
+       "code": "35_44",
+       "label": "35-44"
+      },
+      {
+       "code": "45_54",
+       "label": "45-54"
+      },
+      {
+       "code": "55_64",
+       "label": "55-64"
+      },
+      {
+       "code": "65_plus",
+       "label": "65+"
+      }
+     ],
+     "terminate": {
+      "code": "under_18",
+      "message": "Thank you for your interest. This survey is for people aged 18 and above."
+     }
+    },
+    {
+     "id": "A2",
+     "type": "dropdown",
+     "label": "Where do you live?",
+     "required": true,
+     "options": [
+      {
+       "code": "mumbai_metropolitan_region",
+       "label": "Mumbai Metropolitan Region (Mumbai, Thane, Navi Mumbai, Kalyan, Bhiwandi etc.)"
+      },
+      {
+       "code": "pune",
+       "label": "Pune"
+      },
+      {
+       "code": "delhi_ncr",
+       "label": "Delhi NCR"
+      },
+      {
+       "code": "bengaluru",
+       "label": "Bengaluru"
+      },
+      {
+       "code": "hyderabad",
+       "label": "Hyderabad"
+      },
+      {
+       "code": "chennai",
+       "label": "Chennai"
+      },
+      {
+       "code": "kolkata",
+       "label": "Kolkata"
+      },
+      {
+       "code": "ahmedabad",
+       "label": "Ahmedabad"
+      },
+      {
+       "code": "other_tier_2_city",
+       "label": "Other Tier 2 city",
+       "other": true
+      },
+      {
+       "code": "tier_3_town_or_rural_area",
+       "label": "Tier 3 town or rural area"
+      },
+      {
+       "code": "outside_india",
+       "label": "Outside India"
+      }
+     ]
+    },
+    {
+     "id": "A3",
+     "type": "single",
+     "label": "Occupation",
+     "required": true,
+     "options": [
+      {
+       "code": "student",
+       "label": "Student"
+      },
+      {
+       "code": "salaried_private_sector",
+       "label": "Salaried, private sector"
+      },
+      {
+       "code": "salaried_government_psu",
+       "label": "Salaried, government/PSU"
+      },
+      {
+       "code": "business_owner_self_employed",
+       "label": "Business owner / self-employed"
+      },
+      {
+       "code": "professional",
+       "label": "Professional (doctor, CA, lawyer, architect etc.)"
+      },
+      {
+       "code": "homemaker",
+       "label": "Homemaker"
+      },
+      {
+       "code": "retired",
+       "label": "Retired"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ]
+    },
+    {
+     "id": "A4",
+     "type": "single",
+     "label": "Type of home",
+     "required": true,
+     "options": [
+      {
+       "code": "apartment_in_a_society_gated_complex",
+       "label": "Apartment in a society/gated complex"
+      },
+      {
+       "code": "standalone_building_or_chawl",
+       "label": "Standalone building or chawl"
+      },
+      {
+       "code": "independent_house_bungalow",
+       "label": "Independent house / bungalow"
+      },
+      {
+       "code": "pg_hostel_shared_accommodation",
+       "label": "PG / hostel / shared accommodation"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ]
+    },
+    {
+     "id": "A5",
+     "type": "single",
+     "label": "Monthly household income",
+     "required": false,
+     "options": [
+      {
+       "code": "below_25_000",
+       "label": "Below ₹25,000"
+      },
+      {
+       "code": "25_000_50_000",
+       "label": "₹25,000-50,000"
+      },
+      {
+       "code": "50_001_1_00_000",
+       "label": "₹50,001-1,00,000"
+      },
+      {
+       "code": "1_00_001_2_00_000",
+       "label": "₹1,00,001-2,00,000"
+      },
+      {
+       "code": "above_2_00_000",
+       "label": "Above ₹2,00,000"
+      },
+      {
+       "code": "prefer_not_to_say",
+       "label": "Prefer not to say"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2c_b",
+   "path": "b2c",
+   "title": "Your waste habits and awareness",
+   "questions": [
+    {
+     "id": "B1",
+     "type": "multi",
+     "label": "What usually happens to your household's dry waste (paper, plastic, bottles, cartons)? Select all that apply",
+     "required": true,
+     "options": [
+      {
+       "code": "given_mixed_to_the_municipal_society_col",
+       "label": "Given mixed to the municipal/society collector"
+      },
+      {
+       "code": "segregated_and_given_to_the_municipal_so",
+       "label": "Segregated and given to the municipal/society collector"
+      },
+      {
+       "code": "sold_to_a_local_kabadiwala",
+       "label": "Sold to a local kabadiwala"
+      },
+      {
+       "code": "given_through_a_society_dry_waste_or_rec",
+       "label": "Given through a society dry-waste or recycling drive"
+      },
+      {
+       "code": "scrap_pickup_app",
+       "label": "Scrap pickup app (e.g. The Kabadiwala, ScrapUncle)"
+      },
+      {
+       "code": "dropped_at_a_recycling_point",
+       "label": "Dropped at a recycling point"
+      },
+      {
+       "code": "thrown_away_mixed",
+       "label": "Thrown away mixed"
+      },
+      {
+       "code": "not_sure_someone_else_handles_it",
+       "label": "Not sure, someone else handles it"
+      }
+     ]
+    },
+    {
+     "id": "B2",
+     "type": "single",
+     "label": "How often does your household separate wet and dry waste?",
+     "required": true,
+     "options": [
+      {
+       "code": "always",
+       "label": "Always"
+      },
+      {
+       "code": "most_of_the_time",
+       "label": "Most of the time"
+      },
+      {
+       "code": "sometimes",
+       "label": "Sometimes"
+      },
+      {
+       "code": "rarely",
+       "label": "Rarely"
+      },
+      {
+       "code": "never",
+       "label": "Never"
+      }
+     ]
+    },
+    {
+     "id": "B3",
+     "type": "multi",
+     "label": "What do you usually do with old electronics (phones, chargers, cables, laptops)? Select all that apply",
+     "required": true,
+     "options": [
+      {
+       "code": "keep_them_at_home",
+       "label": "Keep them at home"
+      },
+      {
+       "code": "exchange_in_a_buyback_offer",
+       "label": "Exchange in a buyback offer"
+      },
+      {
+       "code": "sell_to_a_kabadiwala_scrap_dealer",
+       "label": "Sell to a kabadiwala/scrap dealer"
+      },
+      {
+       "code": "give_to_an_authorised_e_waste_recycler_o",
+       "label": "Give to an authorised e-waste recycler or collection drive"
+      },
+      {
+       "code": "give_away_or_donate",
+       "label": "Give away or donate"
+      },
+      {
+       "code": "throw_in_regular_garbage",
+       "label": "Throw in regular garbage"
+      },
+      {
+       "code": "not_sure",
+       "label": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "B4",
+     "type": "multi",
+     "label": "What do you usually do with old clothes and textiles? Select all that apply",
+     "required": true,
+     "options": [
+      {
+       "code": "donate",
+       "label": "Donate"
+      },
+      {
+       "code": "give_to_house_help_or_relatives",
+       "label": "Give to house help or relatives"
+      },
+      {
+       "code": "exchange_with_a_bartan_wala_for_utensils",
+       "label": "Exchange with a bartan-wala for utensils"
+      },
+      {
+       "code": "reuse_as_cleaning_rags",
+       "label": "Reuse as cleaning rags"
+      },
+      {
+       "code": "sell_online_resale_apps",
+       "label": "Sell online / resale apps"
+      },
+      {
+       "code": "throw_away",
+       "label": "Throw away"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ]
+    },
+    {
+     "id": "B5",
+     "type": "single",
+     "label": "Before today, had you heard of \"upcycled products\", meaning products made from waste materials and redesigned for a new use?",
+     "required": true,
+     "options": [
+      {
+       "code": "yes_and_i_have_bought_one",
+       "label": "Yes, and I have bought one"
+      },
+      {
+       "code": "yes_but_never_bought_one",
+       "label": "Yes, but never bought one"
+      },
+      {
+       "code": "heard_the_term_but_not_sure_what_it_mean",
+       "label": "Heard the term but not sure what it means"
+      },
+      {
+       "code": "no_never_heard_of_it",
+       "label": "No, never heard of it"
+      }
+     ]
+    },
+    {
+     "id": "B6",
+     "type": "multi",
+     "label": "Which of these brands have you heard of? Select all that apply",
+     "required": false,
+     "options": [
+      {
+       "code": "phool",
+       "label": "Phool"
+      },
+      {
+       "code": "doodlage",
+       "label": "Doodlage"
+      },
+      {
+       "code": "ecokaari",
+       "label": "EcoKaari"
+      },
+      {
+       "code": "paaduks",
+       "label": "Paaduks"
+      },
+      {
+       "code": "zero_waste_citizen",
+       "label": "Zero Waste Citizen"
+      },
+      {
+       "code": "freitag",
+       "label": "Freitag"
+      },
+      {
+       "code": "patagonia",
+       "label": "Patagonia"
+      },
+      {
+       "code": "ecoalf",
+       "label": "Ecoalf"
+      },
+      {
+       "code": "none_of_these",
+       "label": "None of these",
+       "exclusive": true
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ]
+    },
+    {
+     "id": "B7",
+     "type": "likert",
+     "label": "How much do you agree?",
+     "required": true,
+     "options": [
+      {
+       "code": "strongly_disagree",
+       "label": "Strongly disagree"
+      },
+      {
+       "code": "disagree",
+       "label": "Disagree"
+      },
+      {
+       "code": "neutral",
+       "label": "Neutral"
+      },
+      {
+       "code": "agree",
+       "label": "Agree"
+      },
+      {
+       "code": "strongly_agree",
+       "label": "Strongly agree"
+      }
+     ],
+     "items": [
+      {
+       "id": "B7a",
+       "label": "Waste management is a serious problem in my city."
+      },
+      {
+       "id": "B7b",
+       "label": "Products made from waste can be as good in quality as new products."
+      },
+      {
+       "id": "B7c",
+       "label": "I would pay a little more for a product that helps the environment."
+      },
+      {
+       "id": "B7d",
+       "label": "I do not trust a brand's \"green\" claims unless I can see proof."
+      },
+      {
+       "id": "B7e",
+       "label": "Kabadiwalas and waste pickers should earn fairer and more stable incomes."
+      },
+      {
+       "id": "B7f",
+       "label": "Hygiene would worry me when buying products made from waste."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2c_c",
+   "path": "b2c",
+   "title": "Buying behaviour and interest",
+   "questions": [
+    {
+     "id": "C1",
+     "type": "single",
+     "label": "In the last 12 months, have you bought any product made from recycled or upcycled material?",
+     "required": true,
+     "options": [
+      {
+       "code": "yes",
+       "label": "Yes"
+      },
+      {
+       "code": "no",
+       "label": "No"
+      },
+      {
+       "code": "not_sure",
+       "label": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "C1a",
+     "type": "multi",
+     "label": "What did you buy? Select all that apply",
+     "required": false,
+     "options": [
+      {
+       "code": "home_decor",
+       "label": "Home décor"
+      },
+      {
+       "code": "bags_totes_wallets",
+       "label": "Bags / totes / wallets"
+      },
+      {
+       "code": "clothing_accessories",
+       "label": "Clothing / accessories"
+      },
+      {
+       "code": "furniture",
+       "label": "Furniture"
+      },
+      {
+       "code": "stationery",
+       "label": "Stationery"
+      },
+      {
+       "code": "kitchen_or_dining_items",
+       "label": "Kitchen or dining items"
+      },
+      {
+       "code": "gifts_for_others",
+       "label": "Gifts for others"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ],
+     "showIf": {
+      "q": "C1",
+      "eq": "yes"
+     }
+    },
+    {
+     "id": "C1b",
+     "type": "multi",
+     "label": "Where did you buy it? Select all that apply",
+     "required": false,
+     "options": [
+      {
+       "code": "brand_s_own_website",
+       "label": "Brand's own website"
+      },
+      {
+       "code": "amazon_flipkart_other_marketplace",
+       "label": "Amazon / Flipkart / other marketplace"
+      },
+      {
+       "code": "instagram_or_whatsapp_seller",
+       "label": "Instagram or WhatsApp seller"
+      },
+      {
+       "code": "exhibition_flea_market_pop_up",
+       "label": "Exhibition / flea market / pop-up"
+      },
+      {
+       "code": "physical_store",
+       "label": "Physical store"
+      },
+      {
+       "code": "office_or_college_stall",
+       "label": "Office or college stall"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ],
+     "showIf": {
+      "q": "C1",
+      "eq": "yes"
+     }
+    },
+    {
+     "id": "C2",
+     "type": "multi",
+     "label": "Which of these products made from waste would you be interested in? Select up to 4",
+     "required": true,
+     "options": [
+      {
+       "code": "coasters_trays_and_desk_organisers",
+       "label": "Coasters, trays and desk organisers (from bottle caps and plastic)"
+      },
+      {
+       "code": "planters_and_garden_pots",
+       "label": "Planters and garden pots"
+      },
+      {
+       "code": "glass_tumblers_lamps_or_candle_holders",
+       "label": "Glass tumblers, lamps or candle holders (from used bottles)"
+      },
+      {
+       "code": "bags_totes_and_laptop_sleeves",
+       "label": "Bags, totes and laptop sleeves"
+      },
+      {
+       "code": "furniture_like_ottomans_or_stools",
+       "label": "Furniture like ottomans or stools (from old tyres)"
+      },
+      {
+       "code": "cushion_covers_rugs_and_door_mats",
+       "label": "Cushion covers, rugs and door mats (from textile waste)"
+      },
+      {
+       "code": "pet_beds_and_pet_accessories",
+       "label": "Pet beds and pet accessories"
+      },
+      {
+       "code": "notebooks_and_stationery",
+       "label": "Notebooks and stationery (from recycled paper)"
+      },
+      {
+       "code": "wall_clocks_and_home_decor",
+       "label": "Wall clocks and home décor"
+      },
+      {
+       "code": "incense_made_from_temple_flowers",
+       "label": "Incense made from temple flowers"
+      },
+      {
+       "code": "gift_hampers",
+       "label": "Gift hampers"
+      },
+      {
+       "code": "none_of_these",
+       "label": "None of these",
+       "exclusive": true
+      }
+     ],
+     "max": 4
+    },
+    {
+     "id": "C3",
+     "type": "single",
+     "label": "Compared with a similar product made from new material, how much would you pay for a well-designed upcycled version?",
+     "required": true,
+     "options": [
+      {
+       "code": "less_than_the_new_product",
+       "label": "Less than the new product"
+      },
+      {
+       "code": "about_the_same",
+       "label": "About the same"
+      },
+      {
+       "code": "up_to_10pct_more",
+       "label": "Up to 10% more"
+      },
+      {
+       "code": "10pct_25pct_more",
+       "label": "10%-25% more"
+      },
+      {
+       "code": "more_than_25pct_more",
+       "label": "More than 25% more"
+      },
+      {
+       "code": "depends_on_the_product",
+       "label": "Depends on the product"
+      }
+     ]
+    },
+    {
+     "id": "C4",
+     "type": "matrix_single",
+     "label": "What would you expect to pay for each of these?",
+     "required": true,
+     "rows": [
+      {
+       "id": "C4a",
+       "label": "A set of 4 coasters made from about 150 g of recycled bottle caps",
+       "options": [
+        {
+         "code": "under_200",
+         "label": "Under ₹200"
+        },
+        {
+         "code": "200_399",
+         "label": "₹200-399"
+        },
+        {
+         "code": "400_599",
+         "label": "₹400-599"
+        },
+        {
+         "code": "600_799",
+         "label": "₹600-799"
+        },
+        {
+         "code": "800_or_more",
+         "label": "₹800 or more"
+        },
+        {
+         "code": "would_not_buy",
+         "label": "Would not buy"
+        }
+       ]
+      },
+      {
+       "id": "C4b",
+       "label": "A set of 4 drinking tumblers cut and polished from used glass bottles",
+       "options": [
+        {
+         "code": "under_500",
+         "label": "Under ₹500"
+        },
+        {
+         "code": "500_799",
+         "label": "₹500-799"
+        },
+        {
+         "code": "800_1_199",
+         "label": "₹800-1,199"
+        },
+        {
+         "code": "1_200_1_599",
+         "label": "₹1,200-1,599"
+        },
+        {
+         "code": "1_600_or_more",
+         "label": "₹1,600 or more"
+        },
+        {
+         "code": "would_not_buy",
+         "label": "Would not buy"
+        }
+       ]
+      },
+      {
+       "id": "C4c",
+       "label": "A padded ottoman (seat) built from one used car tyre",
+       "options": [
+        {
+         "code": "under_1_500",
+         "label": "Under ₹1,500"
+        },
+        {
+         "code": "1_500_2_499",
+         "label": "₹1,500-2,499"
+        },
+        {
+         "code": "2_500_3_499",
+         "label": "₹2,500-3,499"
+        },
+        {
+         "code": "3_500_4_999",
+         "label": "₹3,500-4,999"
+        },
+        {
+         "code": "5_000_or_more",
+         "label": "₹5,000 or more"
+        },
+        {
+         "code": "would_not_buy",
+         "label": "Would not buy"
+        }
+       ]
+      },
+      {
+       "id": "C4d",
+       "label": "A medium planter pot made from recycled plastic",
+       "options": [
+        {
+         "code": "under_300",
+         "label": "Under ₹300"
+        },
+        {
+         "code": "300_499",
+         "label": "₹300-499"
+        },
+        {
+         "code": "500_799",
+         "label": "₹500-799"
+        },
+        {
+         "code": "800_1_199",
+         "label": "₹800-1,199"
+        },
+        {
+         "code": "1_200_or_more",
+         "label": "₹1,200 or more"
+        },
+        {
+         "code": "would_not_buy",
+         "label": "Would not buy"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "C5",
+     "type": "multi",
+     "label": "When buying a product like this, what matters most to you? Select up to 3",
+     "required": true,
+     "options": [
+      {
+       "code": "price",
+       "label": "Price"
+      },
+      {
+       "code": "design_and_looks",
+       "label": "Design and looks"
+      },
+      {
+       "code": "quality_and_durability",
+       "label": "Quality and durability"
+      },
+      {
+       "code": "the_waste_to_product_story",
+       "label": "The waste-to-product story"
+      },
+      {
+       "code": "hygiene_and_safety",
+       "label": "Hygiene and safety"
+      },
+      {
+       "code": "brand_i_can_trust",
+       "label": "Brand I can trust"
+      },
+      {
+       "code": "good_for_gifting",
+       "label": "Good for gifting"
+      },
+      {
+       "code": "fast_delivery_and_easy_returns",
+       "label": "Fast delivery and easy returns"
+      },
+      {
+       "code": "social_impact_on_waste_workers",
+       "label": "Social impact on waste workers"
+      },
+      {
+       "code": "tree_planted_with_the_order",
+       "label": "Tree planted with the order"
+      }
+     ],
+     "max": 3
+    },
+    {
+     "id": "C6",
+     "type": "multi",
+     "label": "What would stop you from buying upcycled products? Select all that apply",
+     "required": true,
+     "options": [
+      {
+       "code": "hygiene_concerns",
+       "label": "Hygiene concerns"
+      },
+      {
+       "code": "doubts_about_durability",
+       "label": "Doubts about durability"
+      },
+      {
+       "code": "price_feels_too_high",
+       "label": "Price feels too high"
+      },
+      {
+       "code": "they_can_look_cheap_or_jugaad",
+       "label": "They can look cheap or \"jugaad\""
+      },
+      {
+       "code": "not_sure_they_are_really_made_from_waste",
+       "label": "Not sure they are really made from waste"
+      },
+      {
+       "code": "limited_choice_and_designs",
+       "label": "Limited choice and designs"
+      },
+      {
+       "code": "i_never_see_them_in_shops_or_online",
+       "label": "I never see them in shops or online"
+      },
+      {
+       "code": "worries_about_returns_or_damage",
+       "label": "Worries about returns or damage"
+      },
+      {
+       "code": "nothing_would_stop_me",
+       "label": "Nothing would stop me",
+       "exclusive": true
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ]
+    },
+    {
+     "id": "C7",
+     "type": "multi",
+     "label": "Where would you most like to buy them? Select up to 2",
+     "required": true,
+     "options": [
+      {
+       "code": "brand_s_own_website",
+       "label": "Brand's own website"
+      },
+      {
+       "code": "amazon_flipkart",
+       "label": "Amazon / Flipkart"
+      },
+      {
+       "code": "instagram",
+       "label": "Instagram"
+      },
+      {
+       "code": "quick_commerce",
+       "label": "Quick commerce (Blinkit, Zepto, Instamart)"
+      },
+      {
+       "code": "exhibitions_and_pop_ups",
+       "label": "Exhibitions and pop-ups"
+      },
+      {
+       "code": "physical_stores",
+       "label": "Physical stores"
+      },
+      {
+       "code": "office_or_society_stalls",
+       "label": "Office or society stalls"
+      }
+     ],
+     "max": 2
+    }
+   ]
+  },
+  {
+   "id": "b2c_d",
+   "path": "b2c",
+   "title": "The tree promise and trust",
+   "questions": [
+    {
+     "id": "D1",
+     "type": "single",
+     "label": "Wastree promises \"One tree planted and monitored for three years for every order.\" How does this affect your interest?",
+     "required": true,
+     "options": [
+      {
+       "code": "much_more_likely_to_buy",
+       "label": "Much more likely to buy"
+      },
+      {
+       "code": "slightly_more_likely",
+       "label": "Slightly more likely"
+      },
+      {
+       "code": "no_difference",
+       "label": "No difference"
+      },
+      {
+       "code": "slightly_less_likely",
+       "label": "Slightly less likely (sounds like marketing)"
+      },
+      {
+       "code": "much_less_likely",
+       "label": "Much less likely"
+      }
+     ]
+    },
+    {
+     "id": "D2",
+     "type": "multi",
+     "label": "What proof would make you trust that a tree was really planted for your order? Select up to 3",
+     "required": true,
+     "options": [
+      {
+       "code": "gps_location_of_the_tree",
+       "label": "GPS location of the tree"
+      },
+      {
+       "code": "dated_photo_of_my_tree",
+       "label": "Dated photo of my tree"
+      },
+      {
+       "code": "growth_updates_at_6_12_and_24_months",
+       "label": "Growth updates at 6, 12 and 24 months"
+      },
+      {
+       "code": "unique_tree_id_i_can_track_online",
+       "label": "Unique tree ID I can track online"
+      },
+      {
+       "code": "certificate_with_my_name",
+       "label": "Certificate with my name"
+      },
+      {
+       "code": "independent_third_party_audit_report",
+       "label": "Independent third-party audit report"
+      },
+      {
+       "code": "tree_planted_through_a_known_ngo_partner",
+       "label": "Tree planted through a known NGO partner"
+      },
+      {
+       "code": "i_would_not_need_proof",
+       "label": "I would not need proof"
+      },
+      {
+       "code": "i_would_not_trust_it_anyway",
+       "label": "I would not trust it anyway"
+      }
+     ],
+     "max": 3
+    },
+    {
+     "id": "D3",
+     "type": "single",
+     "label": "If you had to choose, which would you prefer with your order?",
+     "required": true,
+     "options": [
+      {
+       "code": "one_tracked_tree_planted",
+       "label": "One tracked tree planted"
+      },
+      {
+       "code": "a_5pct_discount_instead",
+       "label": "A 5% discount instead"
+      },
+      {
+       "code": "a_donation_to_waste_picker_welfare",
+       "label": "A donation to waste-picker welfare"
+      },
+      {
+       "code": "a_free_pickup_of_my_dry_waste",
+       "label": "A free pickup of my dry waste"
+      },
+      {
+       "code": "no_preference",
+       "label": "No preference"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2c_e",
+   "path": "b2c",
+   "title": "Future intent",
+   "questions": [
+    {
+     "id": "E1",
+     "type": "rating5",
+     "label": "How likely are you to buy from a brand like Wastree in the next 6 months?",
+     "required": true,
+     "low": "Very unlikely",
+     "high": "Very likely"
+    },
+    {
+     "id": "E2",
+     "type": "multi",
+     "label": "For which occasions would you buy? Select all that apply",
+     "required": false,
+     "options": [
+      {
+       "code": "for_my_own_home",
+       "label": "For my own home"
+      },
+      {
+       "code": "diwali_and_festive_gifting",
+       "label": "Diwali and festive gifting"
+      },
+      {
+       "code": "birthdays_and_weddings",
+       "label": "Birthdays and weddings"
+      },
+      {
+       "code": "house_warming_gifts",
+       "label": "House-warming gifts"
+      },
+      {
+       "code": "office_or_team_gifts",
+       "label": "Office or team gifts"
+      },
+      {
+       "code": "return_gifts",
+       "label": "Return gifts"
+      },
+      {
+       "code": "not_sure",
+       "label": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "E3",
+     "type": "single",
+     "label": "Would you give your clean, sorted dry waste to a brand that turns it into products?",
+     "required": true,
+     "options": [
+      {
+       "code": "yes_for_free_if_pickup_is_convenient",
+       "label": "Yes, for free if pickup is convenient"
+      },
+      {
+       "code": "yes_if_i_get_paid_the_kabadi_rate",
+       "label": "Yes, if I get paid the kabadi rate"
+      },
+      {
+       "code": "yes_if_i_get_reward_points_or_discounts",
+       "label": "Yes, if I get reward points or discounts"
+      },
+      {
+       "code": "maybe",
+       "label": "Maybe"
+      },
+      {
+       "code": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "E4",
+     "type": "scale10",
+     "label": "How likely are you to recommend this idea to a friend?",
+     "required": true,
+     "low": "Not at all likely",
+     "high": "Extremely likely",
+     "nps": true
+    },
+    {
+     "id": "E5",
+     "type": "text",
+     "label": "What would make you buy from Wastree, or what should we change?",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "b2b_a",
+   "path": "b2b",
+   "title": "Organisation profile",
+   "intro": "Please answer for your organisation. Do not enter your organisation's name.",
+   "questions": [
+    {
+     "id": "A1",
+     "type": "single",
+     "label": "Type of organisation",
+     "required": true,
+     "options": [
+      {
+       "code": "it_ites_company",
+       "label": "IT / ITES company"
+      },
+      {
+       "code": "bank_insurance_or_financial_services",
+       "label": "Bank, insurance or financial services"
+      },
+      {
+       "code": "manufacturing_industrial",
+       "label": "Manufacturing / industrial"
+      },
+      {
+       "code": "real_estate_developer",
+       "label": "Real-estate developer"
+      },
+      {
+       "code": "housing_society_rwa",
+       "label": "Housing society / RWA"
+      },
+      {
+       "code": "hotel_restaurant_or_cafe",
+       "label": "Hotel, restaurant or café"
+      },
+      {
+       "code": "school_college_or_university",
+       "label": "School, college or university"
+      },
+      {
+       "code": "hospital_or_healthcare",
+       "label": "Hospital or healthcare"
+      },
+      {
+       "code": "retail_store_or_mall",
+       "label": "Retail store or mall"
+      },
+      {
+       "code": "government_psu_or_municipal_body",
+       "label": "Government, PSU or municipal body"
+      },
+      {
+       "code": "ngo_or_csr_foundation",
+       "label": "NGO or CSR foundation"
+      },
+      {
+       "code": "start_up_or_sme_other_sectors",
+       "label": "Start-up or SME (other sectors)"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ]
+    },
+    {
+     "id": "A2",
+     "type": "single",
+     "label": "Your role",
+     "required": true,
+     "options": [
+      {
+       "code": "founder_owner_director",
+       "label": "Founder / owner / director"
+      },
+      {
+       "code": "admin_or_facilities",
+       "label": "Admin or facilities"
+      },
+      {
+       "code": "procurement_purchase",
+       "label": "Procurement / purchase"
+      },
+      {
+       "code": "hr_or_employee_engagement",
+       "label": "HR or employee engagement"
+      },
+      {
+       "code": "csr_esg_or_sustainability",
+       "label": "CSR, ESG or sustainability"
+      },
+      {
+       "code": "marketing_or_brand",
+       "label": "Marketing or brand"
+      },
+      {
+       "code": "society_committee_member",
+       "label": "Society committee member"
+      },
+      {
+       "code": "finance",
+       "label": "Finance"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ]
+    },
+    {
+     "id": "A3",
+     "type": "single",
+     "label": "Number of employees",
+     "required": true,
+     "options": [
+      {
+       "code": "below_50",
+       "label": "Below 50"
+      },
+      {
+       "code": "50_249",
+       "label": "50-249"
+      },
+      {
+       "code": "250_999",
+       "label": "250-999"
+      },
+      {
+       "code": "1_000_4_999",
+       "label": "1,000-4,999"
+      },
+      {
+       "code": "5_000_plus",
+       "label": "5,000+"
+      }
+     ],
+     "variants": [
+      {
+       "when": {
+        "q": "A1",
+        "eq": "housing_society_rwa"
+       },
+       "label": "Number of flats",
+       "options": [
+        {
+         "code": "below_50_flats",
+         "label": "Below 50 flats"
+        },
+        {
+         "code": "50_149_flats",
+         "label": "50-149 flats"
+        },
+        {
+         "code": "150_299_flats",
+         "label": "150-299 flats"
+        },
+        {
+         "code": "300_599_flats",
+         "label": "300-599 flats"
+        },
+        {
+         "code": "600_plus_flats",
+         "label": "600+ flats"
+        }
+       ]
+      },
+      {
+       "when": {
+        "q": "A1",
+        "eq": "school_college_or_university"
+       },
+       "label": "Number of students",
+       "options": [
+        {
+         "code": "below_500_students",
+         "label": "Below 500 students"
+        },
+        {
+         "code": "500_1_999_students",
+         "label": "500-1,999 students"
+        },
+        {
+         "code": "2_000_4_999_students",
+         "label": "2,000-4,999 students"
+        },
+        {
+         "code": "5_000_plus_students",
+         "label": "5,000+ students"
+        }
+       ]
+      },
+      {
+       "when": {
+        "q": "A1",
+        "eq": "hotel_restaurant_or_cafe"
+       },
+       "label": "Rooms or covers per day",
+       "options": [
+        {
+         "code": "small_under_50",
+         "label": "Small (under 50)"
+        },
+        {
+         "code": "medium_50_200",
+         "label": "Medium (50-200)"
+        },
+        {
+         "code": "large_200_plus",
+         "label": "Large (200+)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "A4",
+     "type": "single",
+     "label": "Location",
+     "required": true,
+     "options": [
+      {
+       "code": "mumbai_metropolitan_region",
+       "label": "Mumbai Metropolitan Region"
+      },
+      {
+       "code": "pune",
+       "label": "Pune"
+      },
+      {
+       "code": "other_metro",
+       "label": "Other metro",
+       "other": true
+      },
+      {
+       "code": "tier_2_tier_3_city",
+       "label": "Tier 2 / Tier 3 city"
+      },
+      {
+       "code": "multiple_locations_across_india",
+       "label": "Multiple locations across India"
+      }
+     ]
+    },
+    {
+     "id": "A5",
+     "type": "single",
+     "label": "Is your organisation required to spend on CSR (Section 135, Companies Act)?",
+     "required": true,
+     "options": [
+      {
+       "code": "yes",
+       "label": "Yes"
+      },
+      {
+       "code": "no",
+       "label": "No"
+      },
+      {
+       "code": "not_sure",
+       "label": "Not sure"
+      }
+     ],
+     "hideIf": {
+      "q": "A1",
+      "eq": "housing_society_rwa"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b2b_b",
+   "path": "b2b",
+   "title": "Waste generation and handling",
+   "questions": [
+    {
+     "id": "B1",
+     "type": "single",
+     "label": "Approximately how much waste does your site generate per day?",
+     "required": true,
+     "options": [
+      {
+       "code": "below_10_kg",
+       "label": "Below 10 kg"
+      },
+      {
+       "code": "10_50_kg",
+       "label": "10-50 kg"
+      },
+      {
+       "code": "51_100_kg",
+       "label": "51-100 kg"
+      },
+      {
+       "code": "101_500_kg",
+       "label": "101-500 kg"
+      },
+      {
+       "code": "above_500_kg",
+       "label": "Above 500 kg"
+      },
+      {
+       "code": "don_t_know",
+       "label": "Don't know"
+      }
+     ]
+    },
+    {
+     "id": "B2",
+     "type": "multi",
+     "label": "Main types of waste you generate. Select all that apply",
+     "required": true,
+     "options": [
+      {
+       "code": "paper_and_cardboard",
+       "label": "Paper and cardboard"
+      },
+      {
+       "code": "pet_bottles",
+       "label": "PET bottles"
+      },
+      {
+       "code": "other_plastic_and_packaging",
+       "label": "Other plastic and packaging",
+       "other": true
+      },
+      {
+       "code": "glass_bottles",
+       "label": "Glass bottles"
+      },
+      {
+       "code": "food_wet_waste",
+       "label": "Food / wet waste"
+      },
+      {
+       "code": "e_waste_and_old_it_assets",
+       "label": "E-waste and old IT assets"
+      },
+      {
+       "code": "textiles_linen_or_uniforms",
+       "label": "Textiles, linen or uniforms"
+      },
+      {
+       "code": "tyres",
+       "label": "Tyres"
+      },
+      {
+       "code": "wooden_pallets",
+       "label": "Wooden pallets"
+      },
+      {
+       "code": "metal_and_cans",
+       "label": "Metal and cans"
+      },
+      {
+       "code": "flowers_organic_decor",
+       "label": "Flowers / organic décor"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ]
+    },
+    {
+     "id": "B3",
+     "type": "multi",
+     "label": "Who handles your dry waste today? Select all that apply",
+     "required": true,
+     "options": [
+      {
+       "code": "municipal_body",
+       "label": "Municipal body"
+      },
+      {
+       "code": "private_waste_management_vendor",
+       "label": "Private waste management vendor"
+      },
+      {
+       "code": "local_kabadiwala_scrap_dealer",
+       "label": "Local kabadiwala / scrap dealer"
+      },
+      {
+       "code": "ngo_or_waste_picker_collective",
+       "label": "NGO or waste-picker collective"
+      },
+      {
+       "code": "in_house_recycling_or_composting",
+       "label": "In-house recycling or composting"
+      },
+      {
+       "code": "no_structured_process",
+       "label": "No structured process"
+      }
+     ]
+    },
+    {
+     "id": "B4",
+     "type": "single",
+     "label": "Financially, how does your dry waste work today?",
+     "required": true,
+     "options": [
+      {
+       "code": "we_pay_a_vendor_to_take_it",
+       "label": "We pay a vendor to take it"
+      },
+      {
+       "code": "we_earn_money_by_selling_scrap",
+       "label": "We earn money by selling scrap"
+      },
+      {
+       "code": "neither_it_is_free",
+       "label": "Neither, it is free"
+      },
+      {
+       "code": "don_t_know",
+       "label": "Don't know"
+      }
+     ]
+    },
+    {
+     "id": "B4a",
+     "type": "single",
+     "label": "Approximate monthly cost",
+     "required": false,
+     "options": [
+      {
+       "code": "below_5_000",
+       "label": "Below ₹5,000"
+      },
+      {
+       "code": "5_000_15_000",
+       "label": "₹5,000-15,000"
+      },
+      {
+       "code": "15_001_50_000",
+       "label": "₹15,001-50,000"
+      },
+      {
+       "code": "above_50_000",
+       "label": "Above ₹50,000"
+      },
+      {
+       "code": "don_t_know",
+       "label": "Don't know"
+      }
+     ],
+     "showIf": {
+      "q": "B4",
+      "eq": "we_pay_a_vendor_to_take_it"
+     }
+    },
+    {
+     "id": "B5",
+     "type": "single",
+     "label": "The Solid Waste Management Rules 2026 (in force from 1 April 2026) add obligations for bulk waste generators. Which best describes your organisation?",
+     "required": true,
+     "options": [
+      {
+       "code": "aware_and_already_compliant",
+       "label": "Aware and already compliant"
+      },
+      {
+       "code": "aware_and_working_on_it",
+       "label": "Aware and working on it"
+      },
+      {
+       "code": "heard_of_it_but_not_sure_what_applies",
+       "label": "Heard of it but not sure what applies"
+      },
+      {
+       "code": "not_aware",
+       "label": "Not aware"
+      },
+      {
+       "code": "not_applicable_to_us",
+       "label": "Not applicable to us"
+      }
+     ]
+    },
+    {
+     "id": "B6",
+     "type": "single",
+     "label": "Do you receive documentation for your waste (quantities collected, recycling certificates, monthly reports)?",
+     "required": true,
+     "options": [
+      {
+       "code": "yes_regularly",
+       "label": "Yes, regularly"
+      },
+      {
+       "code": "sometimes",
+       "label": "Sometimes"
+      },
+      {
+       "code": "no_but_we_would_like_to",
+       "label": "No, but we would like to"
+      },
+      {
+       "code": "no_not_needed",
+       "label": "No, not needed"
+      }
+     ]
+    },
+    {
+     "id": "B7",
+     "type": "single",
+     "label": "How do you dispose of old IT assets and electronics?",
+     "required": false,
+     "options": [
+      {
+       "code": "authorised_e_waste_recycler_with_certifi",
+       "label": "Authorised e-waste recycler with certificate"
+      },
+      {
+       "code": "buyback_by_vendor_oem",
+       "label": "Buyback by vendor/OEM"
+      },
+      {
+       "code": "auction_or_sale_to_scrap_dealer",
+       "label": "Auction or sale to scrap dealer"
+      },
+      {
+       "code": "stored_in_office_storeroom",
+       "label": "Stored in office/storeroom"
+      },
+      {
+       "code": "don_t_know",
+       "label": "Don't know"
+      }
+     ],
+     "showIf": {
+      "q": "B2",
+      "includes": "e_waste_and_old_it_assets"
+     }
+    },
+    {
+     "id": "B8",
+     "type": "multi",
+     "label": "Your biggest waste-management challenges. Select up to 3",
+     "required": true,
+     "options": [
+      {
+       "code": "staff_or_residents_do_not_segregate",
+       "label": "Staff or residents do not segregate"
+      },
+      {
+       "code": "unreliable_vendor_or_pickups",
+       "label": "Unreliable vendor or pickups"
+      },
+      {
+       "code": "no_proper_documentation_for_esg_brsr",
+       "label": "No proper documentation for ESG/BRSR"
+      },
+      {
+       "code": "cost",
+       "label": "Cost"
+      },
+      {
+       "code": "lack_of_storage_space",
+       "label": "Lack of storage space"
+      },
+      {
+       "code": "finding_certified_recyclers",
+       "label": "Finding certified recyclers"
+      },
+      {
+       "code": "low_awareness_among_people",
+       "label": "Low awareness among people"
+      },
+      {
+       "code": "no_major_challenge",
+       "label": "No major challenge",
+       "exclusive": true
+      }
+     ],
+     "max": 3
+    }
+   ]
+  },
+  {
+   "id": "b2b_c",
+   "path": "b2b",
+   "title": "Purchasing: gifting, infrastructure, services",
+   "questions": [
+    {
+     "id": "C1",
+     "type": "single",
+     "label": "Does your organisation buy corporate gifts?",
+     "required": true,
+     "options": [
+      {
+       "code": "yes_regularly",
+       "label": "Yes, regularly"
+      },
+      {
+       "code": "occasionally",
+       "label": "Occasionally"
+      },
+      {
+       "code": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "id": "C1a",
+     "type": "multi",
+     "label": "Occasions. Select all that apply",
+     "required": false,
+     "options": [
+      {
+       "code": "diwali_festive",
+       "label": "Diwali / festive"
+      },
+      {
+       "code": "employee_onboarding_kits",
+       "label": "Employee onboarding kits"
+      },
+      {
+       "code": "client_and_partner_gifts",
+       "label": "Client and partner gifts"
+      },
+      {
+       "code": "events_and_conferences",
+       "label": "Events and conferences"
+      },
+      {
+       "code": "employee_awards_milestones",
+       "label": "Employee awards / milestones"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ],
+     "showIf": {
+      "q": "C1",
+      "neq": "no"
+     }
+    },
+    {
+     "id": "C1b",
+     "type": "single",
+     "label": "Approximate annual gifting budget",
+     "required": false,
+     "options": [
+      {
+       "code": "below_1_lakh",
+       "label": "Below ₹1 lakh"
+      },
+      {
+       "code": "1_5_lakh",
+       "label": "₹1-5 lakh"
+      },
+      {
+       "code": "5_25_lakh",
+       "label": "₹5-25 lakh"
+      },
+      {
+       "code": "above_25_lakh",
+       "label": "Above ₹25 lakh"
+      },
+      {
+       "code": "don_t_know",
+       "label": "Don't know"
+      }
+     ],
+     "showIf": {
+      "q": "C1",
+      "neq": "no"
+     }
+    },
+    {
+     "id": "C1c",
+     "type": "single",
+     "label": "Typical budget per gift",
+     "required": false,
+     "options": [
+      {
+       "code": "below_500",
+       "label": "Below ₹500"
+      },
+      {
+       "code": "500_999",
+       "label": "₹500-999"
+      },
+      {
+       "code": "1_000_2_499",
+       "label": "₹1,000-2,499"
+      },
+      {
+       "code": "2_500_4_999",
+       "label": "₹2,500-4,999"
+      },
+      {
+       "code": "5_000_or_more",
+       "label": "₹5,000 or more"
+      }
+     ],
+     "showIf": {
+      "q": "C1",
+      "neq": "no"
+     }
+    },
+    {
+     "id": "C2",
+     "type": "single",
+     "label": "Has your organisation bought sustainable or upcycled products before?",
+     "required": true,
+     "options": [
+      {
+       "code": "yes_regularly",
+       "label": "Yes, regularly"
+      },
+      {
+       "code": "yes_once_or_twice",
+       "label": "Yes, once or twice"
+      },
+      {
+       "code": "considered_it_but_did_not_buy",
+       "label": "Considered it but did not buy"
+      },
+      {
+       "code": "never_considered_it",
+       "label": "Never considered it"
+      }
+     ]
+    },
+    {
+     "id": "C3",
+     "type": "rating_grid",
+     "label": "How interested would your organisation be in each of these? (1 = not at all, 5 = very)",
+     "required": true,
+     "items": [
+      {
+       "id": "C3a",
+       "label": "Corporate gift kits made from waste, with a tracked tree per kit and an impact card"
+      },
+      {
+       "id": "C3b",
+       "label": "Recycled-plastic benches and outdoor furniture"
+      },
+      {
+       "id": "C3c",
+       "label": "4-stream waste segregation bin stations (SWM 2026 ready)"
+      },
+      {
+       "id": "C3d",
+       "label": "Recycled-plastic tree guards"
+      },
+      {
+       "id": "C3e",
+       "label": "Signage and wayfinding boards from recycled plastic"
+      },
+      {
+       "id": "C3f",
+       "label": "Dry-waste collection service with monthly reports and handover records"
+      },
+      {
+       "id": "C3g",
+       "label": "CSR packages (employee upcycling workshops, society collection drives, benches for schools)"
+      },
+      {
+       "id": "C3h",
+       "label": "Brand take-back programme for your own packaging or products"
+      }
+     ]
+    },
+    {
+     "id": "C4",
+     "type": "multi",
+     "label": "Most important when choosing such a vendor. Select up to 3",
+     "required": true,
+     "options": [
+      {
+       "code": "price",
+       "label": "Price"
+      },
+      {
+       "code": "quality_and_durability",
+       "label": "Quality and durability"
+      },
+      {
+       "code": "logo_customisation",
+       "label": "Logo customisation"
+      },
+      {
+       "code": "impact_proof_and_reporting",
+       "label": "Impact proof and reporting"
+      },
+      {
+       "code": "delivery_on_time",
+       "label": "Delivery on time"
+      },
+      {
+       "code": "compliance_documents",
+       "label": "Compliance documents (GST, registrations, invoices)"
+      },
+      {
+       "code": "payment_terms_30_60_days",
+       "label": "Payment terms (30-60 days)"
+      },
+      {
+       "code": "low_minimum_order_quantity",
+       "label": "Low minimum order quantity"
+      },
+      {
+       "code": "design",
+       "label": "Design"
+      }
+     ],
+     "max": 3
+    },
+    {
+     "id": "C5",
+     "type": "single",
+     "label": "Compared with conventional products, what price premium is acceptable for upcycled products?",
+     "required": true,
+     "options": [
+      {
+       "code": "no_premium",
+       "label": "No premium"
+      },
+      {
+       "code": "up_to_10pct",
+       "label": "Up to 10%"
+      },
+      {
+       "code": "10pct_20pct",
+       "label": "10%-20%"
+      },
+      {
+       "code": "more_than_20pct",
+       "label": "More than 20%"
+      },
+      {
+       "code": "depends_on_the_impact_reporting_provided",
+       "label": "Depends on the impact reporting provided"
+      }
+     ]
+    },
+    {
+     "id": "C6",
+     "type": "single",
+     "label": "Typical time from first enquiry to purchase order for such purchases",
+     "required": true,
+     "options": [
+      {
+       "code": "under_2_weeks",
+       "label": "Under 2 weeks"
+      },
+      {
+       "code": "2_6_weeks",
+       "label": "2-6 weeks"
+      },
+      {
+       "code": "6_12_weeks",
+       "label": "6-12 weeks"
+      },
+      {
+       "code": "more_than_3_months",
+       "label": "More than 3 months"
+      },
+      {
+       "code": "don_t_know",
+       "label": "Don't know"
+      }
+     ]
+    },
+    {
+     "id": "C7",
+     "type": "multi",
+     "label": "How does your organisation usually buy? Select all that apply",
+     "required": true,
+     "options": [
+      {
+       "code": "directly_from_vendors",
+       "label": "Directly from vendors"
+      },
+      {
+       "code": "gem_government_e_marketplace",
+       "label": "GeM (Government e-Marketplace)"
+      },
+      {
+       "code": "tender_e_procurement_portal",
+       "label": "Tender / e-procurement portal"
+      },
+      {
+       "code": "corporate_gifting_platforms",
+       "label": "Corporate gifting platforms"
+      },
+      {
+       "code": "amazon_business_marketplaces",
+       "label": "Amazon Business / marketplaces"
+      },
+      {
+       "code": "through_csr_implementing_agencies",
+       "label": "Through CSR implementing agencies"
+      }
+     ]
+    },
+    {
+     "id": "C8",
+     "type": "single",
+     "label": "Who has the final say on such purchases?",
+     "required": true,
+     "options": [
+      {
+       "code": "me",
+       "label": "Me"
+      },
+      {
+       "code": "my_manager_department_head",
+       "label": "My manager / department head"
+      },
+      {
+       "code": "procurement_committee",
+       "label": "Procurement committee"
+      },
+      {
+       "code": "csr_committee_board",
+       "label": "CSR committee / board"
+      },
+      {
+       "code": "society_managing_committee",
+       "label": "Society managing committee"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2b_d",
+   "path": "b2b",
+   "title": "CSR, impact and trust",
+   "questions": [
+    {
+     "id": "D1",
+     "type": "multi",
+     "label": "Which CSR areas does your organisation fund? Select all that apply",
+     "required": false,
+     "options": [
+      {
+       "code": "environment_and_sustainability",
+       "label": "Environment and sustainability"
+      },
+      {
+       "code": "education",
+       "label": "Education"
+      },
+      {
+       "code": "health",
+       "label": "Health"
+      },
+      {
+       "code": "livelihood_and_skill_development",
+       "label": "Livelihood and skill development"
+      },
+      {
+       "code": "women_empowerment",
+       "label": "Women empowerment"
+      },
+      {
+       "code": "sanitation_and_waste",
+       "label": "Sanitation and waste"
+      },
+      {
+       "code": "rural_development",
+       "label": "Rural development"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "other": true
+      }
+     ],
+     "showIf": {
+      "any": [
+       {
+        "q": "A5",
+        "eq": "yes"
+       },
+       {
+        "q": "A1",
+        "eq": "ngo_or_csr_foundation"
+       }
+      ]
+     }
+    },
+    {
+     "id": "D2",
+     "type": "multi",
+     "label": "What impact proof would your organisation need from a vendor like Wastree? Select all that apply",
+     "required": true,
+     "options": [
+      {
+       "code": "kg_of_waste_diverted_certificate",
+       "label": "Kg of waste diverted certificate"
+      },
+      {
+       "code": "gps_tagged_tree_records_with_photos",
+       "label": "GPS-tagged tree records with photos"
+      },
+      {
+       "code": "independent_third_party_audit",
+       "label": "Independent third-party audit"
+      },
+      {
+       "code": "brsr_esg_ready_report",
+       "label": "BRSR / ESG-ready report"
+      },
+      {
+       "code": "photos_and_videos_for_internal_and_exter",
+       "label": "Photos and videos for internal and external communication"
+      },
+      {
+       "code": "stories_of_waste_workers_or_artisans_inv",
+       "label": "Stories of waste workers or artisans involved"
+      },
+      {
+       "code": "none_needed",
+       "label": "None needed",
+       "exclusive": true
+      }
+     ]
+    },
+    {
+     "id": "D3",
+     "type": "likert",
+     "label": "How much do you agree?",
+     "required": true,
+     "options": [
+      {
+       "code": "strongly_disagree",
+       "label": "Strongly disagree"
+      },
+      {
+       "code": "disagree",
+       "label": "Disagree"
+      },
+      {
+       "code": "neutral",
+       "label": "Neutral"
+      },
+      {
+       "code": "agree",
+       "label": "Agree"
+      },
+      {
+       "code": "strongly_agree",
+       "label": "Strongly agree"
+      }
+     ],
+     "items": [
+      {
+       "id": "D3a",
+       "label": "Most tree-planting programmes we have seen are properly verified."
+      },
+      {
+       "id": "D3b",
+       "label": "A tracked tree per order would influence our choice of vendor."
+      },
+      {
+       "id": "D3c",
+       "label": "We would prefer to buy from a vendor that works with kabadiwalas and waste-picker groups."
+      },
+      {
+       "id": "D3d",
+       "label": "We need waste and recycling data for our ESG/BRSR reporting."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2b_e",
+   "path": "b2b",
+   "title": "Future intent",
+   "questions": [
+    {
+     "id": "E1",
+     "type": "rating5",
+     "label": "How likely is your organisation to pilot with a vendor like Wastree in the next 12 months?",
+     "required": true,
+     "low": "Very unlikely",
+     "high": "Very likely"
+    },
+    {
+     "id": "E2",
+     "type": "single",
+     "label": "Which would you pilot first?",
+     "required": true,
+     "options": [
+      {
+       "code": "corporate_gift_kits",
+       "label": "Corporate gift kits"
+      },
+      {
+       "code": "benches_outdoor_furniture",
+       "label": "Benches / outdoor furniture"
+      },
+      {
+       "code": "segregation_bin_stations",
+       "label": "Segregation bin stations"
+      },
+      {
+       "code": "tree_guards",
+       "label": "Tree guards"
+      },
+      {
+       "code": "dry_waste_collection_service",
+       "label": "Dry-waste collection service"
+      },
+      {
+       "code": "csr_package",
+       "label": "CSR package"
+      },
+      {
+       "code": "brand_take_back",
+       "label": "Brand take-back"
+      },
+      {
+       "code": "none",
+       "label": "None"
+      }
+     ]
+    },
+    {
+     "id": "E3",
+     "type": "single",
+     "label": "Likely size of a first pilot order",
+     "required": false,
+     "options": [
+      {
+       "code": "below_50_000",
+       "label": "Below ₹50,000"
+      },
+      {
+       "code": "50_000_1_50_000",
+       "label": "₹50,000-1,50,000"
+      },
+      {
+       "code": "1_50_001_5_00_000",
+       "label": "₹1,50,001-5,00,000"
+      },
+      {
+       "code": "above_5_00_000",
+       "label": "Above ₹5,00,000"
+      },
+      {
+       "code": "don_t_know",
+       "label": "Don't know"
+      }
+     ]
+    },
+    {
+     "id": "E4",
+     "type": "text",
+     "label": "What would stop your organisation from working with Wastree, or what should we offer?",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "col_a",
+   "path": "collector",
+   "title": "Your work",
+   "title_hi": "आपका काम",
+   "questions": [
+    {
+     "id": "C1",
+     "type": "single",
+     "label": "What best describes your work?",
+     "required": true,
+     "options": [
+      {
+       "code": "kabadiwala_scrap_shop_owner",
+       "label": "Kabadiwala / scrap shop owner",
+       "label_hi": "कबाड़ीवाला / भंगार दुकान मालिक"
+      },
+      {
+       "code": "waste_picker",
+       "label": "Waste picker",
+       "label_hi": "कचरा बीनने वाले"
+      },
+      {
+       "code": "member_of_a_waste_picker_collective_or_s",
+       "label": "Member of a waste-picker collective or SHG",
+       "label_hi": "कचरा बीनने वालों के समूह या SHG के सदस्य"
+      },
+      {
+       "code": "scrap_aggregator_wholesaler",
+       "label": "Scrap aggregator / wholesaler",
+       "label_hi": "भंगार इकट्ठा करने वाले / थोक व्यापारी"
+      },
+      {
+       "code": "recycler",
+       "label": "Recycler",
+       "label_hi": "रीसाइक्लर"
+      },
+      {
+       "code": "artisan_or_upcycling_maker",
+       "label": "Artisan or upcycling maker",
+       "label_hi": "कारीगर या अपसाइक्लिंग से चीज़ें बनाने वाले"
+      },
+      {
+       "code": "ngo_working_with_waste_workers",
+       "label": "NGO working with waste workers",
+       "label_hi": "कचरा कर्मियों के साथ काम करने वाली संस्था (NGO)"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "label_hi": "अन्य",
+       "other": true
+      }
+     ],
+     "label_hi": "आपके काम का सबसे सही वर्णन क्या है?"
+    },
+    {
+     "id": "C2",
+     "type": "multi",
+     "label": "Which materials do you handle? Select all that apply",
+     "required": true,
+     "options": [
+      {
+       "code": "paper_cardboard",
+       "label": "Paper / cardboard",
+       "label_hi": "कागज़ / गत्ता"
+      },
+      {
+       "code": "pet_bottles",
+       "label": "PET bottles",
+       "label_hi": "PET बोतलें"
+      },
+      {
+       "code": "other_plastic",
+       "label": "Other plastic",
+       "label_hi": "दूसरा प्लास्टिक",
+       "other": true
+      },
+      {
+       "code": "glass_bottles",
+       "label": "Glass bottles",
+       "label_hi": "कांच की बोतलें"
+      },
+      {
+       "code": "metal_cans",
+       "label": "Metal / cans",
+       "label_hi": "धातु / डिब्बे"
+      },
+      {
+       "code": "e_waste",
+       "label": "E-waste",
+       "label_hi": "ई-कचरा"
+      },
+      {
+       "code": "textiles",
+       "label": "Textiles",
+       "label_hi": "कपड़ा"
+      },
+      {
+       "code": "tyres",
+       "label": "Tyres",
+       "label_hi": "टायर"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "label_hi": "अन्य",
+       "other": true
+      }
+     ],
+     "label_hi": "आप कौन-कौन सा सामान संभालते हैं? जितने लागू हों, सब चुनें"
+    },
+    {
+     "id": "C3",
+     "type": "single",
+     "label": "Approximately how much material do you handle per month?",
+     "required": true,
+     "options": [
+      {
+       "code": "below_500_kg",
+       "label": "Below 500 kg",
+       "label_hi": "500 किलो से कम"
+      },
+      {
+       "code": "500_kg_2_tonnes",
+       "label": "500 kg-2 tonnes",
+       "label_hi": "500 किलो से 2 टन"
+      },
+      {
+       "code": "2_10_tonnes",
+       "label": "2-10 tonnes",
+       "label_hi": "2 से 10 टन"
+      },
+      {
+       "code": "above_10_tonnes",
+       "label": "Above 10 tonnes",
+       "label_hi": "10 टन से ज़्यादा"
+      },
+      {
+       "code": "don_t_know",
+       "label": "Don't know",
+       "label_hi": "पता नहीं"
+      }
+     ],
+     "label_hi": "आप हर महीने लगभग कितना सामान संभालते हैं?"
+    },
+    {
+     "id": "C4",
+     "type": "multi",
+     "label": "Your biggest problems. Select up to 3",
+     "required": true,
+     "options": [
+      {
+       "code": "prices_go_up_and_down",
+       "label": "Prices go up and down",
+       "label_hi": "दाम ऊपर-नीचे होते रहते हैं"
+      },
+      {
+       "code": "late_or_uncertain_payment",
+       "label": "Late or uncertain payment",
+       "label_hi": "पैसा देर से या पक्का नहीं मिलता"
+      },
+      {
+       "code": "dirty_mixed_material",
+       "label": "Dirty / mixed material",
+       "label_hi": "गंदा / मिला-जुला सामान"
+      },
+      {
+       "code": "no_fixed_buyers",
+       "label": "No fixed buyers",
+       "label_hi": "कोई पक्का खरीदार नहीं"
+      },
+      {
+       "code": "harassment_or_no_id_card",
+       "label": "Harassment or no ID card",
+       "label_hi": "परेशान किया जाना या पहचान पत्र नहीं"
+      },
+      {
+       "code": "health_and_safety",
+       "label": "Health and safety",
+       "label_hi": "सेहत और सुरक्षा"
+      },
+      {
+       "code": "no_storage_space",
+       "label": "No storage space",
+       "label_hi": "रखने की जगह नहीं"
+      },
+      {
+       "code": "transport_cost",
+       "label": "Transport cost",
+       "label_hi": "ढुलाई का खर्च"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "label_hi": "अन्य",
+       "other": true
+      }
+     ],
+     "max": 3,
+     "label_hi": "आपकी सबसे बड़ी परेशानियाँ। ज़्यादा से ज़्यादा 3 चुनें"
+    }
+   ]
+  },
+  {
+   "id": "col_b",
+   "path": "collector",
+   "title": "Working with Wastree",
+   "title_hi": "Wastree के साथ काम",
+   "questions": [
+    {
+     "id": "C5",
+     "type": "single",
+     "label": "If a buyer paid a higher, fixed rate for clean and sorted material, would you sort it more carefully?",
+     "required": true,
+     "options": [
+      {
+       "code": "yes_definitely",
+       "label": "Yes, definitely",
+       "label_hi": "हाँ, ज़रूर"
+      },
+      {
+       "code": "maybe_depends_on_the_rate",
+       "label": "Maybe, depends on the rate",
+       "label_hi": "शायद, रेट पर निर्भर है"
+      },
+      {
+       "code": "no",
+       "label": "No",
+       "label_hi": "नहीं"
+      }
+     ],
+     "label_hi": "अगर कोई खरीदार साफ़ और छँटे हुए सामान का ज़्यादा और पक्का रेट दे, तो क्या आप ज़्यादा ध्यान से छँटाई करेंगे?"
+    },
+    {
+     "id": "C6",
+     "type": "single",
+     "label": "How do you prefer to get paid?",
+     "required": true,
+     "options": [
+      {
+       "code": "cash",
+       "label": "Cash",
+       "label_hi": "नकद"
+      },
+      {
+       "code": "upi",
+       "label": "UPI",
+       "label_hi": "UPI"
+      },
+      {
+       "code": "bank_transfer",
+       "label": "Bank transfer",
+       "label_hi": "बैंक ट्रांसफ़र"
+      },
+      {
+       "code": "any",
+       "label": "Any",
+       "label_hi": "कोई भी"
+      }
+     ],
+     "label_hi": "आप पैसा किस तरह लेना पसंद करते हैं?"
+    },
+    {
+     "id": "C7",
+     "type": "single",
+     "label": "Would you be interested in becoming a Wastree Kabadi Point (fixed weekly pickup, posted rates, same-day UPI payment, co-branded board)?",
+     "required": true,
+     "options": [
+      {
+       "code": "very_interested",
+       "label": "Very interested",
+       "label_hi": "बहुत रुचि है"
+      },
+      {
+       "code": "interested_want_to_know_more",
+       "label": "Interested, want to know more",
+       "label_hi": "रुचि है, और जानना चाहते हैं"
+      },
+      {
+       "code": "not_interested",
+       "label": "Not interested",
+       "label_hi": "रुचि नहीं है"
+      }
+     ],
+     "label_hi": "क्या आप Wastree कबाड़ी पॉइंट बनना चाहेंगे (हर हफ़्ते तय पिकअप, लिखे हुए रेट, उसी दिन UPI भुगतान, साझा ब्रांड वाला बोर्ड)?"
+    },
+    {
+     "id": "C8",
+     "type": "multi",
+     "label": "What support would help you most? Select up to 3",
+     "required": true,
+     "options": [
+      {
+       "code": "occupational_id_card",
+       "label": "Occupational ID card",
+       "label_hi": "पेशे का पहचान पत्र"
+      },
+      {
+       "code": "safety_gear_ppe",
+       "label": "Safety gear (PPE)",
+       "label_hi": "सुरक्षा का सामान (PPE)"
+      },
+      {
+       "code": "health_insurance_ayushman_bharat",
+       "label": "Health insurance / Ayushman Bharat",
+       "label_hi": "स्वास्थ्य बीमा / आयुष्मान भारत"
+      },
+      {
+       "code": "accident_insurance",
+       "label": "Accident insurance",
+       "label_hi": "दुर्घटना बीमा"
+      },
+      {
+       "code": "fixed_pickup_schedule",
+       "label": "Fixed pickup schedule",
+       "label_hi": "तय पिकअप समय"
+      },
+      {
+       "code": "better_rates",
+       "label": "Better rates",
+       "label_hi": "बेहतर रेट"
+      },
+      {
+       "code": "loan_or_vehicle_support",
+       "label": "Loan or vehicle support",
+       "label_hi": "कर्ज़ या गाड़ी में मदद"
+      },
+      {
+       "code": "training",
+       "label": "Training",
+       "label_hi": "प्रशिक्षण"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "label_hi": "अन्य",
+       "other": true
+      }
+     ],
+     "max": 3,
+     "label_hi": "आपको किस मदद से सबसे ज़्यादा फ़ायदा होगा? ज़्यादा से ज़्यादा 3 चुनें"
+    }
+   ]
+  },
+  {
+   "id": "z",
+   "path": "all",
+   "title": "Closing",
+   "title_hi": "आख़िरी सवाल",
+   "questions": [
+    {
+     "id": "Z1",
+     "type": "single",
+     "label": "How did you get this survey?",
+     "required": false,
+     "options": [
+      {
+       "code": "whatsapp",
+       "label": "WhatsApp",
+       "label_hi": "WhatsApp"
+      },
+      {
+       "code": "linkedin",
+       "label": "LinkedIn",
+       "label_hi": "LinkedIn"
+      },
+      {
+       "code": "instagram",
+       "label": "Instagram",
+       "label_hi": "Instagram"
+      },
+      {
+       "code": "email",
+       "label": "Email",
+       "label_hi": "ईमेल"
+      },
+      {
+       "code": "housing_society_group",
+       "label": "Housing society group",
+       "label_hi": "हाउसिंग सोसाइटी ग्रुप"
+      },
+      {
+       "code": "college_mba_group",
+       "label": "College / MBA group",
+       "label_hi": "कॉलेज / MBA ग्रुप"
+      },
+      {
+       "code": "office_colleague",
+       "label": "Office colleague",
+       "label_hi": "ऑफ़िस के साथी"
+      },
+      {
+       "code": "other",
+       "label": "Other",
+       "label_hi": "अन्य",
+       "other": true
+      }
+     ],
+     "label_hi": "आपको यह सर्वे कैसे मिला?"
+    },
+    {
+     "id": "Z2",
+     "type": "text",
+     "label": "Anything else you would like to tell us?",
+     "required": false,
+     "label_hi": "क्या आप हमें कुछ और बताना चाहेंगे?"
+    }
+   ]
+  }
+ ],
+ "ui_hi": {
+  "next": "आगे",
+  "back": "पीछे",
+  "submit": "मेरे जवाब भेजें",
+  "required": "ज़रूरी",
+  "other": "कृपया लिखें",
+  "optional": "वैकल्पिक"
+ }
+}
