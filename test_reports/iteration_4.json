@@ -1,0 +1,79 @@
+{
+  "iteration": 4,
+  "scope": "Scroll-to-top bug fix verification + researcher attribution details (new briefing: customer-reported 'opens mid-page' bug)",
+  "passed": 7,
+  "failed": 2,
+  "bugs": [
+    {
+      "severity": "medium",
+      "criterion": "Also browser Back/Forward lands at top of the new page",
+      "description": "Browser native scroll restoration overrides the SPA's scroll-to-top fix on history Back/Forward navigation. App.tsx's useEffect (keyed on pathname/hash) runs and scrolls to 0, but the browser's default history.scrollRestoration='auto' then restores the previous scroll offset for that history entry, landing the user mid-page again on Back/Forward (the exact customer complaint, just via browser history buttons instead of in-app links).",
+      "evidence": "scroll-to-top-browser-back-forward check: navigated /shop (scrollY=800) -> clicked product card -> on product page scrollY=0 (correct) -> scrolled product page to 500 -> page.goBack() to /shop -> scrollY=215 (expected 0) -> scrolled to 500 -> page.goForward() to product -> scrollY likely restored too. Fix needed: set `window.history.scrollRestoration = 'manual'` once at app start (e.g. in main.tsx) alongside the existing pathname/hash effect."
+    },
+    {
+      "severity": "medium",
+      "criterion": "Shop filters do not jump to top",
+      "description": "Clicking a shop filter chip (changes only the `?c=`/`?w=`/etc. query string via setSearchParams, same pathname) resets window.scrollY to 0 instead of preserving the user's scroll position.",
+      "evidence": "shop-filter-chip-preserves-scroll check: on /shop, scrolled to y=700, attached a scroll listener, clicked category chip 'Home & Dining' (URL became /shop?c=Home+%26+Dining, pathname unchanged) -> scroll event log captured [700, 0] -> final scrollY=0. App.tsx's top-level useEffect is keyed on [pathname, hash] only, so this reset is not coming from that effect as currently read; regardless, the observed behavior violates the criterion. Needs investigation of what is calling scrollTo(0,0) on searchParams change (e.g. a remount via Outlet/key, or a layout effect reacting to the full location object) and a fix so query-string-only updates do not scroll."
+    }
+  ],
+  "action_items": [],
+  "retest_needed": true,
+  "checks": [
+    {
+      "criterion": "Opening a new page lands at top (header nav, footer nav, Home 'See every stage', shop product card, portal sidebar link after demo login)",
+      "name": "scroll-to-top-on-navigation",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Scrolled far down on /, /shop, /impact before each navigation; after clicking public-nav-shop, footer Impact link, home-how-it-works, a shop product card, and (after demo-role-admin login) nav-admin-orders in the portal sidebar, window.scrollY===0 on every resulting page. Also re-ran successfully against the public preview URL https://tree-trace-demo--0enmc2w5.preview.emergentagent.com."
+    },
+    {
+      "criterion": "Also browser Back/Forward lands at top of the new page",
+      "name": "scroll-to-top-browser-back-forward",
+      "lane": "browser",
+      "status": "failed",
+      "evidence": "page.goBack() from /product/... to /shop (previously scrolled to 800) landed at scrollY=215, not 0; see bugs[] for full repro."
+    },
+    {
+      "criterion": "Hash links still scroll to their anchor (citation-R7 -> /research#ref-R7)",
+      "name": "citation-hash-link-scrolls-to-anchor",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Clicked data-testid=citation-R7 on Home, landed on /research#ref-R7, data-testid=ref-row-R7 visible in viewport, window.scrollY>50 (not reset to top) confirming hash-anchor scroll still works alongside the new top-scroll fix."
+    },
+    {
+      "criterion": "Shop filters do not jump to top",
+      "name": "shop-filter-chip-preserves-scroll",
+      "lane": "browser",
+      "status": "failed",
+      "evidence": "Scrolled /shop to y=700, clicked a category filter chip (query-string-only change), scroll listener recorded reset to 0; see bugs[]."
+    },
+    {
+      "criterion": "Researcher details on About page (/about data-testid about-researcher)",
+      "name": "about-page-researcher-details",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "/about shows data-testid=about-researcher containing 'Anil Prajapati', 'MBA'+'Marketing', 'Symbiosis International University', 'Dr. Chaitanya Shinkhede'. Also re-verified against the public preview URL (preview-url-about-researcher-check)."
+    },
+    {
+      "criterion": "Researcher details in survey intro (/form welcome, data-testid survey-researcher) + survey still starts after consent",
+      "name": "survey-welcome-researcher-details",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Cleared localStorage key wastree_survey_done and sessionStorage, loaded /form: survey-welcome shows survey-researcher block with the same 4 details; checked survey-consent-checkbox and clicked survey-next -> survey-segment screen appeared (survey still starts)."
+    },
+    {
+      "criterion": "Mobile check (375px): navigating via mobile menu lands at top",
+      "name": "mobile-nav-scroll-to-top",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "At 375x700 viewport, scrolled Home down, opened public-mobile-menu sheet, clicked 'Impact' -> /impact scrollY=0; repeated scroll-down + mobile menu -> 'How it Works' -> /how-it-works scrollY=0."
+    }
+  ],
+  "notes": [
+    "No backend tests were added this iteration: all 6 acceptance-matrix criteria are purely client-side scroll/DOM behavior and static researcher text with no new API surface; prior iterations already cover the app's API-bearing criteria (survey submit/results, etc.) and were left untouched.",
+    "7 browser checks cover the 6 matrix criteria (the scroll-to-top criterion was split into an in-app-navigation check, which passed, and a separate browser-Back/Forward check, which failed) plus one additional preview-URL cross-check per the method's mandatory ingress-path requirement.",
+    "Both failures are real, reproducible frontend bugs in the scroll-to-top fix described in the briefing's spec_deviations/customer_case, not test flakiness -- each was confirmed with scrollY telemetry (scroll event log / before-after values), not a single flaky read.",
+    "No seeded or pre-existing data was touched; checks that logged into the demo admin role did not modify any orders/records, only navigated."
+  ]
+}

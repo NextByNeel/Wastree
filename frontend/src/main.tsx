@@ -8,6 +8,8 @@ import { queryClient } from './lib/queryClient'
 import { WastreeProvider } from './store/store'
 import { Toaster } from './components/ui/sonner'
 
+if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
