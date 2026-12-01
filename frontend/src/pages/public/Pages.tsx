@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis, Legend } from "recharts";
-import { Building2, CheckCircle2, ClipboardCheck, Factory, HandCoins, Leaf, Lock, Mail, Recycle, ShieldCheck, Sprout, Truck, UploadCloud, Users } from "lucide-react";
+import { ArrowRight, Building2, CheckCircle2, ClipboardCheck, Factory, HandCoins, Leaf, Lock, Mail, MousePointerClick, Recycle, ShieldCheck, Sprout, Truck, UploadCloud, Users } from "lucide-react";
 import { toast } from "sonner";
 import { useWastree } from "@/store/store";
 import { metrics, monthly, catRows, CHART } from "@/lib/metrics";
@@ -198,21 +198,28 @@ export function Login() {
           <Button className="h-11 w-full rounded-full bg-leaf text-forest-deep hover:bg-[#3E8E41] hover:text-white" onClick={submit} data-testid="login-submit-button">Sign in</Button>
         </div>
       </div>
-      <div>
+      <div className="order-first lg:order-none">
         <p className="overline-label">Explore as…</p>
         <h2 className="mt-1 font-heading text-3xl font-bold text-forest">Pick a role: one click, no password</h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground" data-testid="demo-role-hint"><MousePointerClick size={16} className="text-terracotta" />Tap any card below to open that portal instantly. Six roles, each with its own live dashboard.</p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {DEMO_USERS.map((u) => {
             const Icon = ROLE_ICON[u.role];
             return (
-              <button key={u.role} data-testid={`demo-role-${u.role}`} onClick={() => { loginAs(u.role); toast.success(`Exploring as ${u.name}`); navigate(ROLE_HOME[u.role]); }}
-                className="group flex items-start gap-3 rounded-2xl border border-forest/12 bg-white p-4 text-left shadow-warm transition-all duration-200 hover:-translate-y-1 hover:border-leaf hover:shadow-warm-lg">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-leaf-soft text-forest transition-colors duration-200 group-hover:bg-forest group-hover:text-leaf"><Icon size={20} /></span>
-                <span className="min-w-0">
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-terracotta">{ROLE_LABEL[u.role]}</span>
-                  <span className="block font-heading text-lg font-bold text-forest">{u.name}</span>
-                  <span className="block text-xs text-muted-foreground">{u.blurb}</span>
-                  <span className="mt-1 block font-mono text-[10px] text-forest/50">{u.email} • {u.city}</span>
+              <button key={u.role} type="button" data-testid={`demo-role-${u.role}`} aria-label={`Enter demo as ${ROLE_LABEL[u.role]}`} onClick={() => { loginAs(u.role); toast.success(`Exploring as ${u.name}`); navigate(ROLE_HOME[u.role]); }}
+                className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-forest/15 bg-white text-left shadow-warm transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-leaf hover:shadow-warm-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf active:translate-y-0">
+                <span className="flex items-start gap-3 p-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-leaf-soft text-forest transition-colors duration-200 group-hover:bg-forest group-hover:text-leaf"><Icon size={20} /></span>
+                  <span className="min-w-0">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-terracotta">{ROLE_LABEL[u.role]}</span>
+                    <span className="block font-heading text-lg font-bold text-forest">{u.name}</span>
+                    <span className="block text-xs text-muted-foreground">{u.blurb}</span>
+                    <span className="mt-1 block font-mono text-[10px] text-forest/50">{u.email} • {u.city}</span>
+                  </span>
+                </span>
+                <span className="mt-auto flex items-center justify-between border-t border-forest/10 bg-leaf-soft/60 px-4 py-2.5 text-sm font-bold text-forest transition-colors duration-200 group-hover:bg-forest group-hover:text-sand" data-testid={`demo-role-${u.role}-cta`}>
+                  Enter {ROLE_LABEL[u.role]} demo
+                  <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
                 </span>
               </button>
             );
